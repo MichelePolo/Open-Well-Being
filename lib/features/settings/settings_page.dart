@@ -79,6 +79,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(ctx).colorScheme.error,
+            ),
             child: const Text('Elimina'),
           ),
         ],
@@ -131,7 +134,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ListTile(
             title: const Text('Esporta i miei dati'),
             trailing: const Icon(Icons.download_outlined),
-            onTap: _exportData,
+            onTap: _profile == null ? null : _exportData,
           ),
           // Delete all
           ListTile(
@@ -140,7 +143,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               style: TextStyle(color: Colors.red),
             ),
             trailing: const Icon(Icons.delete_forever, color: Colors.red),
-            onTap: _confirmDeleteAll,
+            onTap: _profile == null ? null : _confirmDeleteAll,
           ),
         ],
       ),
