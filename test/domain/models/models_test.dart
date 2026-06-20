@@ -68,4 +68,24 @@ void main() {
     expect(back.history['2026-06-16'], true);
     expect(back.history['2026-06-17'], false);
   });
+
+  test('MoodEntry porta schemaVersion (default kSchemaVersion) e round-trip', () {
+    final e = MoodEntry.create(moodScore: MoodScore.good);
+    expect(e.schemaVersion, kSchemaVersion);
+    final back = MoodEntry.fromJson(e.toJson());
+    expect(back.schemaVersion, kSchemaVersion);
+  });
+
+  test('MoodEntry.fromJson defaulta schemaVersion=1 se assente (retrocompat)', () {
+    final legacy = {
+      'logId': 'x',
+      'timestamp': DateTime.utc(2026, 6, 20).toIso8601String(),
+      'moodScore': 4,
+      'triggers': <String>[],
+      'journalNote': null,
+      'sentimentAnalyzed': null,
+    };
+    final e = MoodEntry.fromJson(legacy);
+    expect(e.schemaVersion, 1);
+  });
 }

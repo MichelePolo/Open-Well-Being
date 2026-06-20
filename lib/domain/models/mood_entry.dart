@@ -1,5 +1,6 @@
 import 'package:uuid/uuid.dart';
 
+import '../schema.dart';
 import '../vocab/mood_score.dart';
 import '../vocab/trigger_tag.dart';
 
@@ -11,6 +12,7 @@ class MoodEntry {
     required this.triggers,
     this.journalNote,
     this.sentimentAnalyzed,
+    this.schemaVersion = kSchemaVersion,
   });
 
   final String logId;
@@ -19,6 +21,7 @@ class MoodEntry {
   final List<TriggerTag> triggers;
   final String? journalNote;
   final String? sentimentAnalyzed; // calcolato localmente (mai via LLM esterno)
+  final int schemaVersion;
 
   factory MoodEntry.create({
     required MoodScore moodScore,
@@ -41,6 +44,7 @@ class MoodEntry {
         'triggers': triggers.map((t) => t.name).toList(),
         'journalNote': journalNote,
         'sentimentAnalyzed': sentimentAnalyzed,
+        'schemaVersion': schemaVersion,
       };
 
   factory MoodEntry.fromJson(Map<String, dynamic> j) => MoodEntry(
@@ -52,5 +56,6 @@ class MoodEntry {
             .toList(),
         journalNote: j['journalNote'] as String?,
         sentimentAnalyzed: j['sentimentAnalyzed'] as String?,
+        schemaVersion: j['schemaVersion'] as int? ?? 1,
       );
 }
