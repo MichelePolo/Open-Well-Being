@@ -7,12 +7,14 @@ import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
+import 'package:open_well_being/data/profile_repository.dart';
 import 'package:open_well_being/features/shell/app_shell.dart';
 
 void main() {
   late Directory tmp;
   late Box<String> moodBox;
   late Box<String> habitBox;
+  late Box<String> profileBox;
   late MoodRepository repo;
   late HabitRepository habitRepo;
 
@@ -21,6 +23,7 @@ void main() {
     Hive.init(tmp.path);
     moodBox = await Hive.openBox<String>('mood_logs');
     habitBox = await Hive.openBox<String>('habit_tracker');
+    profileBox = await Hive.openBox<String>('user_profile');
     repo = MoodRepository(moodBox);
     habitRepo = HabitRepository(habitBox);
   });
@@ -77,5 +80,26 @@ void main() {
     await tester.tap(find.byTooltip('Statistiche'));
     await tester.pumpAndSettle();
     expect(find.text('Progressi'), findsOneWidget);
+  });
+
+  testWidgets('toccando Profilo si apre Impostazioni', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          moodRepositoryProvider.overrideWithValue(repo),
+          habitRepositoryProvider.overrideWithValue(habitRepo),
+          profileRepositoryProvider
+              .overrideWithValue(ProfileRepository(profileBox)),
+        ],
+        child: const MaterialApp(home: AppShell()),
+      ));
+      await tester.pump();
+      await tester.tap(find.byTooltip('Profilo'));
+      await tester.pump();
+      // Wait for SettingsPage._loadProfile() async Hive I/O to complete
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await tester.pump();
+    });
+    expect(find.text('Impostazioni'), findsOneWidget);
   });
 }
