@@ -48,26 +48,27 @@ void main() {
       );
 
   testWidgets('mostra le abitudini di oggi', (tester) async {
-    await repo.upsert(daily('h1', 'Bere acqua'));
-    await repo.upsert(daily('h2', 'Meditazione'));
-    await tester.pumpWidget(harness());
+    await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua'));
+      await repo.upsert(daily('h2', 'Meditazione'));
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
     await tester.pump();
     expect(find.text('Bere acqua'), findsOneWidget);
     expect(find.text('Meditazione'), findsOneWidget);
   });
 
   testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
-    await repo.upsert(daily('h1', 'Bere acqua'));
-    await tester.pumpWidget(harness());
-    await tester.pump();
-
     await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua'));
+      await tester.pumpWidget(harness());
+      await tester.pump();
       await tester.tap(find.byType(Checkbox).first);
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump();
-
     final reread = HabitRepository(box).getById('h1');
     expect(reread!.history[dateKey(DateTime.now())], true);
   });
