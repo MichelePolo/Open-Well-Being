@@ -4,6 +4,7 @@ import '../core/notifications/notification_scheduler.dart';
 import '../data/habit_repository.dart';
 import '../data/mood_repository.dart';
 import '../data/profile_repository.dart';
+import '../features/chat/ai_provider.dart';
 
 /// Slot dei repository: il `main()` reale li sovrascrive dopo aver aperto i box
 /// cifrati; i test li sovrascrivono con finti in memoria.
@@ -21,6 +22,8 @@ final habitRepositoryProvider = Provider<HabitRepository>(
 
 final notificationSchedulerProvider =
     Provider<NotificationScheduler>((ref) => const NoopNotificationScheduler());
+
+final aiProviderProvider = Provider<AIProvider>((ref) => EchoAIProvider());
 
 /// True se l'onboarding è già stato completato.
 final appStartProvider = FutureProvider<bool>((ref) async {
