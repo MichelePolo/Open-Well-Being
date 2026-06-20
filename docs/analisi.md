@@ -92,6 +92,13 @@ Vedi `docs/design/ai-provider-abstraction.md`.
 **BYO-key cloud: confermato IN SCOPE come opt-in** (committente, 2026-06-20) — disattivato di
 default, attivabile dall'utente dietro consenso esplicito; non fa parte del percorso local-first di default.
 
+### ADR-005 — Frontend in Flutter
+**Contesto:** scelta cross-platform che condiziona runtime AI, DB, audio e notifiche.
+**Decisione (2026-06-20):** **Flutter** (Dart). Stack conseguente: Hive (cifrato con `HiveAesCipher` +
+`flutter_secure_storage`), `flutter_gemma` per l'on-device, `just_audio`+`audio_service` per l'audio
+background/lock screen, `flutter_local_notifications` per i promemoria, state management Riverpod/Bloc.
+**Conseguenze:** ✅ minor attrito sulle feature richieste; sblocca il piano di implementazione.
+
 ## 5. Rischi e questioni aperte
 
 | # | Rischio / questione | Impatto | Note |
@@ -102,7 +109,7 @@ default, attivabile dall'utente dietro consenso esplicito; non fa parte del perc
 | R3 | ~~**Sostenibilità costi AI**~~ | 🟢 Risolto | Chiuso da ADR-003: inferenza on-device = zero costi server. (Resta R9: download modello.) |
 | R9 | **Download/peso modello on-device** | 🟠 Medio | ~1–2 GB al primo avvio (G5) + impatto batteria/device datati (G6). Prevedere download su Wi-Fi e fallback. |
 | R10 | **Validità statistica degli insight locali** | 🟠 Medio | Correlazioni/percentuali su campioni piccoli sono fuorvianti (U3). Soglia minima di campioni prima di mostrare un insight; niente dati "stimati" presentati come reali (U2). |
-| R11 | **Architettura dell'informazione non allineata** | 🟠 Medio | Navigazione 4 tab (§2) vs 3 tab + icone in alto (Home wireframe), e doppia destinazione Profilo/Statistiche (H1/H2). Da riconciliare e fissare in `specifiche.md` prima di codificare la navigazione. |
+| R11 | ~~**Architettura dell'informazione non allineata**~~ | 🟢 Risolto | Deciso (2026-06-20): **3 tab** (Home/Chat/Libreria) + Profilo e Statistiche come icone in header. Banner chat: **solo umore basso 1-2** (chiude anche H3). `specifiche.md` allineato. |
 | R12 | **Costo banda streaming audio** | 🔴 Alto | L'egress free di Supabase/Firebase si esaurisce con pochi utenti (AU1): l'audio è l'unica feature che rompe "costo zero + offline". Valutare CDN a egress gratuito, bitrate basso, download-and-cache. |
 | R13 | **Licenze contenuti audio** | 🔴 Alto | Tracce devono essere royalty-free/CC (AU2). Tracciare fonte e licenza per ogni brano. |
 | R4 | **Sync ospite→account** | 🟠 Medio | Migrazione dati locali al primo login; gestione conflitti. |

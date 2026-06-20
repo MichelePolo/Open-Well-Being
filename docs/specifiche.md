@@ -23,8 +23,8 @@ Principi guida:
 
 - Look **minimale e rilassante**: toni pastello caldi, sfumature tramonto, sfondi crema/bianco
   sporco per ridurre l'affaticamento visivo.
-- **Bottom Navigation Bar** fissa a 4 tab: **Routine · Companion · Learn · Progressi**
-  (+ accesso a Profilo/Impostazioni).
+- **Bottom Navigation Bar** fissa a **3 tab**: **Home (Routine/Mood) · Chat (Companion) · Libreria (Learn)**.
+  **Profilo** e **Statistiche/Progressi** sono icone nell'header (in alto). _(deciso 2026-06-20 — vedi R11)_
 - Nessun elemento commerciale (banner, countdown, pop-up).
 
 ## 3. Onboarding semplificato (3 passaggi)
