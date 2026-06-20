@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/util/dates.dart';
 import '../../domain/models/mood_entry.dart';
+import '../habits/add_habit_screen.dart';
+import '../habits/habit_checklist.dart';
 import '../mood/mood_check_in.dart';
 
 class HomePage extends ConsumerWidget {
@@ -32,6 +34,16 @@ class HomePage extends ConsumerWidget {
               '${latest.timestamp.minute.toString().padLeft(2, '0')})',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+          const SizedBox(height: 24),
+          HabitChecklist(
+            onAddHabit: () async {
+              await Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => const Scaffold(body: SafeArea(child: AddHabitScreen())),
+                ),
+              );
+            },
+          ),
           const SizedBox(height: 24),
           const Card(
             child: ListTile(
