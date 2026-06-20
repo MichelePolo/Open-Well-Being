@@ -40,8 +40,11 @@ void main() {
   });
 
   testWidgets('con un mood di oggi mostra il riepilogo', (tester) async {
-    await repo.add(MoodEntry.create(moodScore: MoodScore.good));
-    await tester.pumpWidget(harness());
+    await tester.runAsync(() async {
+      await repo.add(MoodEntry.create(moodScore: MoodScore.good));
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
     await tester.pump();
     expect(find.textContaining('Umore di oggi'), findsOneWidget);
   });

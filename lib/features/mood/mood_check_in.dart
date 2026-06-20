@@ -56,7 +56,7 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
                   icon: Icon(_moodIcons[score]),
                   iconSize: 36,
                   tooltip: moodLabels[score],
-                  onPressed: () => _select(score),
+                  onPressed: _saved == null ? () => _select(score) : null,
                 ),
               ),
           ],
