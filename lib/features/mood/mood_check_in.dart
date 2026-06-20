@@ -36,7 +36,6 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
   Future<void> _select(MoodScore score) async {
     final entry = MoodEntry.create(moodScore: score);
     await ref.read(moodRepositoryProvider).add(entry);
-    ref.read(refreshTickProvider.notifier).state++;
     if (!mounted) return;
     setState(() => _saved = entry);
   }
