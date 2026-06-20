@@ -18,8 +18,9 @@ const Map<TriggerTag, String> triggerLabels = {
 };
 
 class AddDetailsScreen extends ConsumerStatefulWidget {
-  const AddDetailsScreen({super.key, required this.moodScore});
+  const AddDetailsScreen({super.key, required this.moodScore, this.existingLogId});
   final MoodScore moodScore;
+  final String? existingLogId;
 
   @override
   ConsumerState<AddDetailsScreen> createState() => _AddDetailsScreenState();
@@ -36,11 +37,22 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
   }
 
   Future<void> _save() async {
-    await ref.read(moodRepositoryProvider).add(MoodEntry.create(
-          moodScore: widget.moodScore,
-          triggers: _triggers.toList(),
-          journalNote: _note.text.isEmpty ? null : _note.text,
-        ));
+    final repo = ref.read(moodRepositoryProvider);
+    final note = _note.text.isEmpty ? null : _note.text;
+    final existingId = widget.existingLogId;
+    if (existingId != null) {
+      final existing = repo.getById(existingId);
+      if (existing != null) {
+        await repo.add(existing.copyWith(triggers: _triggers.toList(), journalNote: note));
+      } else {
+        await repo.add(MoodEntry.create(
+            moodScore: widget.moodScore, triggers: _triggers.toList(), journalNote: note));
+      }
+    } else {
+      await repo.add(MoodEntry.create(
+          moodScore: widget.moodScore, triggers: _triggers.toList(), journalNote: note));
+    }
+    ref.read(refreshTickProvider.notifier).state++;
     if (!mounted) return;
     Navigator.of(context).pop(true);
   }

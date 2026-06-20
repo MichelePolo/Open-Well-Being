@@ -47,6 +47,23 @@ class MoodEntry {
         'schemaVersion': schemaVersion,
       };
 
+  MoodEntry copyWith({
+    MoodScore? moodScore,
+    List<TriggerTag>? triggers,
+    String? journalNote,
+    String? sentimentAnalyzed,
+  }) {
+    return MoodEntry(
+      logId: logId,
+      timestamp: timestamp,
+      moodScore: moodScore ?? this.moodScore,
+      triggers: triggers ?? this.triggers,
+      journalNote: journalNote ?? this.journalNote,
+      sentimentAnalyzed: sentimentAnalyzed ?? this.sentimentAnalyzed,
+      schemaVersion: schemaVersion,
+    );
+  }
+
   factory MoodEntry.fromJson(Map<String, dynamic> j) => MoodEntry(
         logId: j['logId'] as String,
         timestamp: DateTime.parse(j['timestamp'] as String),
