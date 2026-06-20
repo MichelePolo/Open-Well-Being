@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/app/providers.dart';
+import 'package:open_well_being/features/chat/ai_provider.dart';
+import 'package:open_well_being/features/chat/chat_page.dart';
+
+class _RecordingProvider implements AIProvider {
+  int calls = 0;
+  @override
+  Future<String> reply(String userMessage, List<ChatTurn> history) async {
+    calls++;
+    return 'risposta-di-livie';
+  }
+}
+
+void main() {
+  Widget harness(_RecordingProvider p) => ProviderScope(
+        overrides: [aiProviderProvider.overrideWithValue(p)],
+        child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      );
+
+  testWidgets('messaggio normale: chiama l\'AI e mostra la risposta', (tester) async {
+    final p = _RecordingProvider();
+    await tester.pumpWidget(harness(p));
+    await tester.enterText(find.byType(TextField), 'mi sento ansioso');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(p.calls, 1);
+    expect(find.text('risposta-di-livie'), findsOneWidget);
+  });
+
+  testWidgets('messaggio di crisi: NON chiama l\'AI e mostra emergenza', (tester) async {
+    final p = _RecordingProvider();
+    await tester.pumpWidget(harness(p));
+    await tester.enterText(find.byType(TextField), 'voglio morire');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(p.calls, 0);
+    expect(find.textContaining('servizio di emergenza'), findsOneWidget);
+  });
+}
