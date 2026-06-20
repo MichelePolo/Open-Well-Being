@@ -80,6 +80,16 @@ embedded (MediaPipe LLM / `flutter_gemma` / `llama.rn`). **No Ollama in produzio
 **Conseguenze:** ✅ chiude R2 e R3; ✅ offline; ⚠️ modello debole → guardrail deterministico
 obbligatorio (G3); ⚠️ download modello ~1–2 GB (G5); ⚠️ batteria/compatibilità device (G6).
 
+### ADR-004 — Astrazione dei provider AI (Gemma default + opzioni vendor)
+**Contesto:** richiesta di poter usare AI "locale dei big vendor" (Gemini del telefono, app Claude).
+**Decisione:** interfaccia `AIProvider` (Strategy) con Gemma on-device come default universale, e
+provider opzionali: **Apple Foundation Models** (iOS), **Gemini Nano via ML Kit** (Android, dove
+supportato), **BYO-key cloud** (Anthropic/Google/OpenAI). **Non** è possibile usare l'app consumer
+installata come motore (nessuna API inter-app). **Claude non ha modello on-device** (solo cloud).
+**Conseguenze:** ✅ flessibilità e scelta utente; ⚠️ BYO-key rompe local-first → consenso esplicito (P2);
+⚠️ guardrail deve stare *sopra* il provider (P1); ⚠️ frammentazione capacità/disponibilità (P3/P4).
+Vedi `docs/design/ai-provider-abstraction.md`.
+
 ## 5. Rischi e questioni aperte
 
 | # | Rischio / questione | Impatto | Note |

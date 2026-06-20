@@ -10,6 +10,7 @@
   - [`database-locale.md`](docs/design/database-locale.md) — Schema DB locale + note di revisione.
   - [`companion-ai.md`](docs/design/companion-ai.md) — System prompt AI + note di revisione.
   - [`ai-integration-gemma.md`](docs/design/ai-integration-gemma.md) — Inferenza Gemma on-device + note di revisione.
+  - [`ai-provider-abstraction.md`](docs/design/ai-provider-abstraction.md) — Backend AI intercambiabili (Gemma/Apple FM/Gemini Nano/BYO-key).
   - [`ui-chat-mood-tracker.md`](docs/design/ui-chat-mood-tracker.md) — UI chat + logica visiva Mood Tracker + note di revisione.
   - [`home-screen.md`](docs/design/home-screen.md) — Wireframe Home/Dashboard + note di revisione.
   - [`habits-and-audio-library.md`](docs/design/habits-and-audio-library.md) — Creazione abitudini + libreria audio + note di revisione.
