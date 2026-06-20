@@ -43,6 +43,27 @@ void main() {
     expect(insights.any((s) => s.contains('Meditazione')), true);
   });
 
+  test('nessun insight quando completati hanno umore <= non-completati (baseline onesto)', () {
+    final moods = <MoodEntry>[];
+    final history = <String, bool>{};
+    // 5 giorni con abitudine completata, umore neutro (3)
+    for (var i = 1; i <= 5; i++) {
+      final d = DateTime(2026, 6, i);
+      moods.add(mood(d, MoodScore.neutral));
+      history['2026-06-${i.toString().padLeft(2, '0')}'] = true;
+    }
+    // 5 giorni senza abitudine, umore alto (5)
+    for (var i = 6; i <= 10; i++) {
+      moods.add(mood(DateTime(2026, 6, i), MoodScore.amazing));
+    }
+    final insights = generateInsights(
+      moods: moods,
+      habits: [habitWithDays('Corsa', history)],
+    );
+    // avgCompleted=3, avgNotCompleted=5 → 3 > 5 è falso → nessun insight
+    expect(insights, isEmpty);
+  });
+
   test('nessun insight sotto la soglia minima di campioni', () {
     final moods = <MoodEntry>[];
     final history = <String, bool>{};

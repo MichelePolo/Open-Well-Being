@@ -26,17 +26,19 @@ List<String> generateInsights({
     return vals.reduce((a, b) => a + b) / vals.length;
   }
 
-  final overall = avgOf(byDay.keys);
   final out = <String>[];
 
   for (final habit in habits) {
     final completedDays = habit.history.entries
         .where((e) => e.value == true && byDay.containsKey(e.key))
         .map((e) => e.key)
-        .toList();
+        .toSet();
     if (completedDays.length < minSample) continue;
+    final notCompletedDays = byDay.keys.where((k) => !completedDays.contains(k)).toList();
+    if (notCompletedDays.isEmpty) continue;
     final avgCompleted = avgOf(completedDays);
-    if (avgCompleted > overall) {
+    final avgNotCompleted = avgOf(notCompletedDays);
+    if (avgCompleted > avgNotCompleted) {
       out.add('Nei giorni in cui completi «${habit.title}», il tuo umore medio è più alto.');
     }
   }
