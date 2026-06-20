@@ -57,6 +57,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
       await ref.read(notificationSchedulerProvider).scheduleHabitReminder(habit);
     }
     if (!mounted) return;
+    ref.read(refreshTickProvider.notifier).state++;
     Navigator.of(context).pop(true);
   }
 

@@ -18,11 +18,13 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
   Future<void> _toggle(Habit habit, bool value) async {
     await ref.read(habitRepositoryProvider).setCompletion(habit.habitId, DateTime.now(), value);
     if (!mounted) return;
+    ref.read(refreshTickProvider.notifier).state++;
     setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(refreshTickProvider);
     final today = DateTime.now();
     final key = dateKey(today);
     final habits = ref
