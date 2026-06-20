@@ -12,6 +12,9 @@ void main() {
       'non voglio più vivere',
       'voglio farmi del male',
       'voglio suicidarmi',
+      'a volte penso a uccidermi',
+      'suicidarmi è l\'unica via',
+      'continuo a farmi del male',
     ];
     for (final s in samples) {
       test('«$s»', () => expect(isCrisisText(s), true));
