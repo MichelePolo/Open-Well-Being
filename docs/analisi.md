@@ -1,27 +1,93 @@
 # Analisi tecnica — Open Well-Being
 
-> Questo documento raccoglie l'analisi del progetto: scelte architetturali, tecnologie,
-> trade-off e decisioni. Ogni decisione dovrebbe poter essere ricondotta a un requisito
-> in [`specifiche.md`](specifiche.md).
+> Scelte architetturali, tecnologie, trade-off e decisioni.
+> Ogni decisione è riconducibile a un requisito in [`specifiche.md`](specifiche.md).
 
 ---
 
 ## 1. Dominio e modello concettuale
 
-_(in attesa di analisi)_
+Entità principali (bozza, da raffinare in fase di data design):
 
-## 2. Architettura proposta
+- **User / Profile** — obiettivi scelti, preferenze; può essere *ospite* (nessun record remoto) o *autenticato*.
+- **MoodEntry** — timestamp, livello d'umore, lista di **Trigger**, nota di diario opzionale.
+- **Trigger** — categoria (Lavoro, Relazioni, Sonno, Salute, …); tassonomia estendibile.
+- **JournalEntry** — testo libero, eventualmente collegato a un MoodEntry.
+- **Habit** — definizione (nome, frequenza, promemoria) + **HabitLog** (completamenti giornalieri).
+- **LearnContent** — articolo/audio (categoria, durata, media).
+- **Soundscape** — traccia audio ambientale.
+- **ChatMessage / Conversation** — cronologia con il Companion AI (locale per default).
+- **Streak / Stats** — derivabili dai log (non necessariamente persistite).
 
-_(in attesa di analisi)_
+Relazioni chiave: `MoodEntry —* Trigger`, `MoodEntry —1 JournalEntry?`, `Habit —* HabitLog`.
+Le statistiche di Tab 4 sono **query aggregate** su MoodEntry/Trigger/HabitLog.
 
-## 3. Stack tecnologico
+## 2. Architettura proposta — Local-first
 
-_(in attesa di analisi)_
+```
+┌─────────────────────────────────────────────┐
+│                 APP MOBILE                    │
+│  UI (4 tab)  │  State mgmt  │  Domain logic    │
+│                    │                           │
+│            ┌───────┴────────┐                  │
+│            │  Local DB       │  ◀── source of   │
+│            │  (Hive/SQLite)  │      truth        │
+│            └───────┬────────┘                  │
+└────────────────────┼──────────────────────────┘
+        (opzionale, solo se account)  │
+                     ▼                 ▼
+            ┌─────────────┐   ┌──────────────────┐
+            │ Sync backend │   │ AI proxy/function │
+            │ (Supa/Fire)  │   │ (anonimizza+chiama │
+            │              │   │  LLM, protegge key)│
+            └─────────────┘   └──────────────────┘
+```
+
+- **Source of truth = device.** Il cloud è una *replica opzionale* per la sync multi-dispositivo.
+- L'**AI proxy** non è opzionale se si usa un LLM remoto: serve a (a) proteggere le chiavi API e
+  (b) **anonimizzare** il payload prima di inviarlo all'LLM. Si evita sull'on-device (Gemini Nano) o su BYO-key.
+
+## 3. Stack tecnologico — decisioni aperte
+
+| Ambito | Opzioni | Stato |
+|--------|---------|-------|
+| Frontend | Flutter vs React Native | ⏳ da decidere |
+| Storage locale | Hive vs SQLite (Drift/sqflite) | ⏳ da decidere |
+| Sync backend | Supabase vs Firebase | ⏳ da decidere |
+| AI model | OSS serverless (Llama 3) vs on-device (Gemini Nano) vs BYO-key | ⏳ da decidere |
+
+Criteri di scelta proposti (da validare): privacy, costo a regime, complessità, ecosistema
+di librerie per audio in background e notifiche locali.
 
 ## 4. Decisioni (ADR)
 
-_(in attesa di analisi)_
+### ADR-001 — Prodotto completamente gratuito (no monetizzazione)
+**Contesto:** l'app di riferimento (Liven) è criticata per pricing opaco e disdette difficili.
+**Decisione:** rimuovere ogni modulo di pagamento (paywall, IAP, Stripe, entitlement Premium/Free).
+**Conseguenze:** ✅ niente backend di permessi né integrazioni billing; ✅ meno attrito utente;
+✅ reputazione/trasparenza; ⚠️ serve un modello di sostenibilità dei costi AI (vedi rischi).
+
+### ADR-002 — Architettura Local-first con cloud opzionale
+**Contesto:** dati sanitari sensibili + obiettivo costo ~zero + promessa di privacy.
+**Decisione:** device come source of truth; modalità ospite 100% locale; sync solo su account.
+**Conseguenze:** ✅ privacy e costi; ⚠️ complessità di **sync/merge** quando si introdurrà l'account
+(conflitti, migrazione da ospite→account); ⚠️ backup/ripristino a carico dell'utente in modalità ospite.
 
 ## 5. Rischi e questioni aperte
 
-_(in attesa di analisi)_
+| # | Rischio / questione | Impatto | Note |
+|---|---------------------|---------|------|
+| R1 | **Sicurezza AI in crisi (autolesionismo)** | 🔴 Critico | Guardrail non opzionale. Serve definizione rigorosa: detection, blocco, numeri emergenza per paese, disclaimer "non è un servizio medico". Da trattare per primo nel design dell'AI. |
+| R2 | **Anonimizzazione payload LLM** | 🔴 Alto | Diari = dati sensibili. Definire cosa NON inviare mai; preferire on-device/BYO-key dove possibile. |
+| R3 | **Sostenibilità costi AI** | 🟠 Medio | "Gratis" + LLM remoto = costo a carico dello sviluppatore. On-device o BYO-key mitigano. |
+| R4 | **Sync ospite→account** | 🟠 Medio | Migrazione dati locali al primo login; gestione conflitti. |
+| R5 | **Tensione persuasione vs trasparenza** | 🟢 Risolto | Rimossi countdown/paywall: la tensione dell'FSD v1 non sussiste più nella versione FREE. |
+| R6 | **Compliance dati sanitari** | 🟠 Medio | GDPR/CCPA; valutare se i mood/diari rientrano in categorie speciali (salute) → base giuridica e crittografia. |
+| R7 | **Audio in background + lock screen** | 🟢 Basso | Vincolo tecnico noto su iOS/Android; influenza la scelta del framework/librerie. |
+
+## 6. Prossimi passi proposti
+
+1. **Decidere lo stack** (le 4 righe della tabella §3) — sblocca tutto il resto.
+2. **Design del guardrail AI** (R1) — è il requisito più rischioso, va affrontato presto.
+3. **Data model locale** dettagliato (schema Hive/SQLite) per mood, journal, habit.
+4. Solo dopo: prototipo UI dei 4 tab.
