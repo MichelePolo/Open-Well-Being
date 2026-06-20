@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/habit_repository.dart';
+import '../data/mood_repository.dart';
+import '../data/profile_repository.dart';
+
+/// Slot dei repository: il `main()` reale li sovrascrive dopo aver aperto i box
+/// cifrati; i test li sovrascrivono con finti in memoria.
+final profileRepositoryProvider = Provider<ProfileRepository>(
+  (ref) => throw UnimplementedError('profileRepositoryProvider va sovrascritto'),
+);
+
+final moodRepositoryProvider = Provider<MoodRepository>(
+  (ref) => throw UnimplementedError('moodRepositoryProvider va sovrascritto'),
+);
+
+final habitRepositoryProvider = Provider<HabitRepository>(
+  (ref) => throw UnimplementedError('habitRepositoryProvider va sovrascritto'),
+);
+
+/// True se l'onboarding è già stato completato.
+final appStartProvider = FutureProvider<bool>((ref) async {
+  final profile = await ref.watch(profileRepositoryProvider).loadOrCreateGuest();
+  return profile.onboardingCompleted;
+});
