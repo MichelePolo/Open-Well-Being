@@ -25,35 +25,27 @@ void main() {
     await tmp.delete(recursive: true);
   });
 
-  testWidgets('completa l\'onboarding salva il profilo come ospite', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        profileRepositoryProvider.overrideWithValue(repo),
-        // override appStartProvider per evitare che ref.invalidate() in _finish()
-        // avvii operazioni async reali nel contesto fake-async del widget test
-        appStartProvider.overrideWith((_) async => false),
-      ],
-      child: const MaterialApp(home: OnboardingFlow()),
-    ));
+  testWidgets('completa onboarding e PERSISTE il profilo ospite', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [profileRepositoryProvider.overrideWithValue(repo)],
+        child: const MaterialApp(home: OnboardingFlow()),
+      ));
+      await tester.tap(find.text('Inizia'));
+      await tester.pump();
+      await tester.tap(find.text('Ansia'));
+      await tester.tap(find.text('Continua'));
+      await tester.pump();
+      await tester.tap(find.text('Continua come ospite'));
+      await tester.pump();
+      // lascia completare l'I/O reale di Hive (save) fuori da FakeAsync
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
 
-    // Step 1: Benvenuto -> Inizia
-    await tester.tap(find.text('Inizia'));
-    await tester.pumpAndSettle();
-
-    // Step 2: scegli un obiettivo -> Continua
-    await tester.tap(find.text('Ansia'));
-    await tester.tap(find.text('Continua'));
-    await tester.pumpAndSettle();
-
-    // Step 3: Continua come ospite
-    // save() aggiorna _cache sincronamente; il flush Hive va in root zone (non FakeAsync)
-    await tester.tap(find.text('Continua come ospite'));
-    await tester.pump();
-    await tester.pump();
-
-    final profile = await repo.loadOrCreateGuest();
-    expect(profile.onboardingCompleted, true);
-    expect(profile.userId, 'local_user');
-    expect(profile.selectedGoals, isNotEmpty);
+    // Verifica la persistenza da una NUOVA istanza sullo stesso box
+    final reread = await ProfileRepository(box).loadOrCreateGuest();
+    expect(reread.onboardingCompleted, true);
+    expect(reread.userId, 'local_user');
+    expect(reread.selectedGoals, isNotEmpty);
   });
 }
