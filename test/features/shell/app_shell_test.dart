@@ -53,7 +53,15 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Libreria'));
     await tester.pumpAndSettle();
-    expect(find.text('Contenuto: Libreria'), findsOneWidget);
+    expect(find.text('Tutti'), findsOneWidget);
+  });
+
+  testWidgets('tab Libreria mostra una sola AppBar (no doppia AppBar)', (tester) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.tap(find.text('Libreria'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBar), findsOneWidget); // niente doppia AppBar
   });
 
   testWidgets('header ha le icone Profilo e Statistiche (con tooltip)', (tester) async {

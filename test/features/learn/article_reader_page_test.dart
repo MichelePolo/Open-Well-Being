@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/features/learn/article_reader_page.dart';
+import 'package:open_well_being/features/learn/learn_article.dart';
+
+void main() {
+  testWidgets('mostra titolo, corpo, durata e disclaimer', (tester) async {
+    const article = LearnArticle(
+      id: 'x',
+      title: 'Titolo Test',
+      category: LearnCategory.anxiety,
+      minutes: 3,
+      body: 'Corpo dell\'articolo di prova.',
+    );
+    await tester.pumpWidget(const MaterialApp(home: ArticleReaderPage(article: article)));
+    expect(find.text('Titolo Test'), findsWidgets);
+    expect(find.text('Corpo dell\'articolo di prova.'), findsOneWidget);
+    expect(find.textContaining('3 min'), findsOneWidget);
+    expect(find.textContaining('non sostituisce un consiglio medico'), findsOneWidget);
+  });
+}
