@@ -1,0 +1,80 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:open_well_being/app/providers.dart';
+import 'package:open_well_being/core/util/dates.dart';
+import 'package:open_well_being/data/habit_repository.dart';
+import 'package:open_well_being/domain/models/habit.dart';
+import 'package:open_well_being/domain/schema.dart';
+import 'package:open_well_being/domain/vocab/habit_enums.dart';
+import 'package:open_well_being/features/habits/habit_checklist.dart';
+
+void main() {
+  late Directory tmp;
+  late Box<String> box;
+  late HabitRepository repo;
+
+  setUp(() async {
+    tmp = await Directory.systemTemp.createTemp('owb_checklist');
+    Hive.init(tmp.path);
+    box = await Hive.openBox<String>('habit_tracker');
+    repo = HabitRepository(box);
+  });
+
+  tearDown(() async {
+    await Hive.close();
+    await tmp.delete(recursive: true);
+  });
+
+  Habit daily(String id, String title) => Habit(
+        habitId: id,
+        title: title,
+        category: HabitCategory.body,
+        frequency: HabitFrequency.daily,
+        daysOfWeek: const {},
+        createdAt: DateTime.utc(2026, 6, 1),
+        reminderEnabled: false,
+        reminderTime: null,
+        history: const {},
+        schemaVersion: kSchemaVersion,
+      );
+
+  Widget harness() => ProviderScope(
+        overrides: [habitRepositoryProvider.overrideWithValue(repo)],
+        child: const MaterialApp(home: Scaffold(body: HabitChecklist())),
+      );
+
+  testWidgets('mostra le abitudini di oggi', (tester) async {
+    await repo.upsert(daily('h1', 'Bere acqua'));
+    await repo.upsert(daily('h2', 'Meditazione'));
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    expect(find.text('Bere acqua'), findsOneWidget);
+    expect(find.text('Meditazione'), findsOneWidget);
+  });
+
+  testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
+    await repo.upsert(daily('h1', 'Bere acqua'));
+    await tester.pumpWidget(harness());
+    await tester.pump();
+
+    await tester.runAsync(() async {
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump();
+
+    final reread = HabitRepository(box).getById('h1');
+    expect(reread!.history[dateKey(DateTime.now())], true);
+  });
+
+  testWidgets('mostra il bottone aggiungi abitudine', (tester) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    expect(find.text('Aggiungi abitudine'), findsOneWidget);
+  });
+}
