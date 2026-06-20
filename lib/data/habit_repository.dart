@@ -42,4 +42,6 @@ class HabitRepository {
     }
     return streak;
   }
+
+  Future<void> clear() => _box.clear();
 }

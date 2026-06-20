@@ -22,4 +22,6 @@ class ProfileRepository {
 
   Future<void> save(UserProfile profile) =>
       _box.put(_key, jsonEncode(profile.toJson()));
+
+  Future<void> clear() => _box.clear();
 }

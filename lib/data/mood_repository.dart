@@ -26,4 +26,6 @@ class MoodRepository {
       ..sort((a, b) => a.timestamp.compareTo(b.timestamp));
     return list;
   }
+
+  Future<void> clear() => _box.clear();
 }
