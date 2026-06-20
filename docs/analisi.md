@@ -77,7 +77,8 @@ di librerie per audio in background e notifiche locali.
 
 | # | Rischio / questione | Impatto | Note |
 |---|---------------------|---------|------|
-| R1 | **Sicurezza AI in crisi (autolesionismo)** | 🔴 Critico | Guardrail non opzionale. Serve definizione rigorosa: detection, blocco, numeri emergenza per paese, disclaimer "non è un servizio medico". Da trattare per primo nel design dell'AI. |
+| R1 | **Sicurezza AI in crisi (autolesionismo)** | 🔴 Critico | Guardrail non opzionale. **Non può dipendere solo dall'LLM** (single point of failure, vedi A1): serve filtro deterministico client-side + schermata emergenza nativa con numeri localizzati. Disclaimer "non è un servizio medico". Da trattare per primo. |
+| R8 | **Cifratura a riposo non automatica** | 🔴 Alto | Hive/MMKV in chiaro di default: il requisito AES-256 (NFR §6) richiede `HiveAesCipher`/SQLCipher con chiave in secure storage. Vedi D1. |
 | R2 | **Anonimizzazione payload LLM** | 🔴 Alto | Diari = dati sensibili. Definire cosa NON inviare mai; preferire on-device/BYO-key dove possibile. |
 | R3 | **Sostenibilità costi AI** | 🟠 Medio | "Gratis" + LLM remoto = costo a carico dello sviluppatore. On-device o BYO-key mitigano. |
 | R4 | **Sync ospite→account** | 🟠 Medio | Migrazione dati locali al primo login; gestione conflitti. |

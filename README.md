@@ -6,6 +6,9 @@
 
 - [`docs/specifiche.md`](docs/specifiche.md) — Specifiche e requisiti del progetto (il *cosa*).
 - [`docs/analisi.md`](docs/analisi.md) — Analisi tecnica, scelte architetturali e trade-off (il *come* e il *perché*).
+- [`docs/design/`](docs/design/) — Design tecnico di dettaglio dei moduli.
+  - [`database-locale.md`](docs/design/database-locale.md) — Schema DB locale + note di revisione.
+  - [`companion-ai.md`](docs/design/companion-ai.md) — System prompt AI + note di revisione.
 - [`docs/riferimenti/`](docs/riferimenti/) — Analisi di app di riferimento / benchmark competitivi.
   - [`liven.md`](docs/riferimenti/liven.md) — App Liven (competitor di riferimento).
 
