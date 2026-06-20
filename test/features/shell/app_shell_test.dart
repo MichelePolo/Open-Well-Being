@@ -5,19 +5,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
+import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/features/shell/app_shell.dart';
 
 void main() {
   late Directory tmp;
-  late Box<String> box;
+  late Box<String> moodBox;
+  late Box<String> habitBox;
   late MoodRepository repo;
+  late HabitRepository habitRepo;
 
   setUp(() async {
     tmp = await Directory.systemTemp.createTemp('owb_shell');
     Hive.init(tmp.path);
-    box = await Hive.openBox<String>('mood_logs');
-    repo = MoodRepository(box);
+    moodBox = await Hive.openBox<String>('mood_logs');
+    habitBox = await Hive.openBox<String>('habit_tracker');
+    repo = MoodRepository(moodBox);
+    habitRepo = HabitRepository(habitBox);
   });
 
   tearDown(() async {
@@ -26,7 +31,10 @@ void main() {
   });
 
   Widget harness() => ProviderScope(
-        overrides: [moodRepositoryProvider.overrideWithValue(repo)],
+        overrides: [
+          moodRepositoryProvider.overrideWithValue(repo),
+          habitRepositoryProvider.overrideWithValue(habitRepo),
+        ],
         child: const MaterialApp(home: AppShell()),
       );
 

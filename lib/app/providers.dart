@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/notifications/notification_scheduler.dart';
 import '../data/habit_repository.dart';
 import '../data/mood_repository.dart';
 import '../data/profile_repository.dart';
@@ -17,6 +18,9 @@ final moodRepositoryProvider = Provider<MoodRepository>(
 final habitRepositoryProvider = Provider<HabitRepository>(
   (ref) => throw UnimplementedError('habitRepositoryProvider va sovrascritto'),
 );
+
+final notificationSchedulerProvider =
+    Provider<NotificationScheduler>((ref) => const NoopNotificationScheduler());
 
 /// True se l'onboarding è già stato completato.
 final appStartProvider = FutureProvider<bool>((ref) async {
