@@ -1,21 +1,48 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:open_well_being/app/providers.dart';
+import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/features/shell/app_shell.dart';
 
 void main() {
-  Widget harness() => const MaterialApp(home: AppShell());
+  late Directory tmp;
+  late Box<String> box;
+  late MoodRepository repo;
+
+  setUp(() async {
+    tmp = await Directory.systemTemp.createTemp('owb_shell');
+    Hive.init(tmp.path);
+    box = await Hive.openBox<String>('mood_logs');
+    repo = MoodRepository(box);
+  });
+
+  tearDown(() async {
+    await Hive.close();
+    await tmp.delete(recursive: true);
+  });
+
+  Widget harness() => ProviderScope(
+        overrides: [moodRepositoryProvider.overrideWithValue(repo)],
+        child: const MaterialApp(home: AppShell()),
+      );
 
   testWidgets('mostra 3 tab e parte dalla Home', (tester) async {
     await tester.pumpWidget(harness());
+    await tester.pump();
     expect(find.text('Home'), findsWidgets);
     expect(find.text('Chat'), findsWidgets);
     expect(find.text('Libreria'), findsWidgets);
-    // Body iniziale = Home
-    expect(find.text('Home', skipOffstage: false), findsWidgets);
+    // Body iniziale = HomePage (mostra il check-in se non c'è un mood di oggi)
+    expect(find.text('Come ti senti?'), findsOneWidget);
   });
 
   testWidgets('toccando Libreria cambia il body', (tester) async {
     await tester.pumpWidget(harness());
+    await tester.pump();
     await tester.tap(find.text('Libreria'));
     await tester.pumpAndSettle();
     expect(find.text('Contenuto: Libreria'), findsOneWidget);
@@ -23,6 +50,7 @@ void main() {
 
   testWidgets('header ha le icone Profilo e Statistiche (con tooltip)', (tester) async {
     await tester.pumpWidget(harness());
+    await tester.pump();
     expect(find.byTooltip('Profilo'), findsOneWidget);
     expect(find.byTooltip('Statistiche'), findsOneWidget);
   });
