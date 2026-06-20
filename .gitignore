@@ -1,0 +1,22 @@
+# Dipendenze
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+
+# Build / output
+dist/
+build/
+*.log
+
+# Ambiente / segreti
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
