@@ -20,3 +20,11 @@ build/
 .idea/
 .vscode/
 *.swp
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+*.iml
