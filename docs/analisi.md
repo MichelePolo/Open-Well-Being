@@ -89,6 +89,8 @@ installata come motore (nessuna API inter-app). **Claude non ha modello on-devic
 **Conseguenze:** ✅ flessibilità e scelta utente; ⚠️ BYO-key rompe local-first → consenso esplicito (P2);
 ⚠️ guardrail deve stare *sopra* il provider (P1); ⚠️ frammentazione capacità/disponibilità (P3/P4).
 Vedi `docs/design/ai-provider-abstraction.md`.
+**BYO-key cloud: confermato IN SCOPE come opt-in** (committente, 2026-06-20) — disattivato di
+default, attivabile dall'utente dietro consenso esplicito; non fa parte del percorso local-first di default.
 
 ## 5. Rischi e questioni aperte
 

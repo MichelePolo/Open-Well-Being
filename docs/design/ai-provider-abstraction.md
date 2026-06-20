@@ -40,7 +40,7 @@ disponibilità e preferenza utente:
 
 - **Default**: Gemma on-device (ADR-003) — funziona ovunque, offline, privato.
 - **Opt-in "usa l'AI di sistema"**: Apple Foundation Models (iOS) / Gemini Nano (Android) dove disponibile — on-device, gratis, privato.
-- **Opt-in "usa la mia chiave"** (BYO-key): cloud, potente, ma con **avviso privacy esplicito** (i dati escono dal dispositivo).
+- **Opt-in "usa la mia chiave"** (BYO-key): cloud, potente, ma con **avviso privacy esplicito** (i dati escono dal dispositivo). ✅ **Confermato in scope come opt-in** (committente): off di default, attivabile dall'utente con consenso.
 - Selezione automatica del miglior provider disponibile + override manuale in Impostazioni.
 
 ## Vincoli e implicazioni
