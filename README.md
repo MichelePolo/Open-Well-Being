@@ -10,6 +10,7 @@
   - [`database-locale.md`](docs/design/database-locale.md) — Schema DB locale + note di revisione.
   - [`companion-ai.md`](docs/design/companion-ai.md) — System prompt AI + note di revisione.
   - [`ai-integration-gemma.md`](docs/design/ai-integration-gemma.md) — Inferenza Gemma on-device + note di revisione.
+  - [`ui-chat-mood-tracker.md`](docs/design/ui-chat-mood-tracker.md) — UI chat + logica visiva Mood Tracker + note di revisione.
 - [`docs/riferimenti/`](docs/riferimenti/) — Analisi di app di riferimento / benchmark competitivi.
   - [`liven.md`](docs/riferimenti/liven.md) — App Liven (competitor di riferimento).
 
