@@ -73,14 +73,22 @@ di librerie per audio in background e notifiche locali.
 **Conseguenze:** ✅ privacy e costi; ⚠️ complessità di **sync/merge** quando si introdurrà l'account
 (conflitti, migrazione da ospite→account); ⚠️ backup/ripristino a carico dell'utente in modalità ospite.
 
+### ADR-003 — AI Companion con Gemma on-device
+**Contesto:** servizio AI gratuito, privato, sostenibile a costo zero.
+**Decisione:** inferenza Gemma (2B, quantizzato INT4) eseguita **sul dispositivo** tramite runtime
+embedded (MediaPipe LLM / `flutter_gemma` / `llama.rn`). **No Ollama in produzione** (vedi G1).
+**Conseguenze:** ✅ chiude R2 e R3; ✅ offline; ⚠️ modello debole → guardrail deterministico
+obbligatorio (G3); ⚠️ download modello ~1–2 GB (G5); ⚠️ batteria/compatibilità device (G6).
+
 ## 5. Rischi e questioni aperte
 
 | # | Rischio / questione | Impatto | Note |
 |---|---------------------|---------|------|
 | R1 | **Sicurezza AI in crisi (autolesionismo)** | 🔴 Critico | Guardrail non opzionale. **Non può dipendere solo dall'LLM** (single point of failure, vedi A1): serve filtro deterministico client-side + schermata emergenza nativa con numeri localizzati. Disclaimer "non è un servizio medico". Da trattare per primo. |
 | R8 | **Cifratura a riposo non automatica** | 🔴 Alto | Hive/MMKV in chiaro di default: il requisito AES-256 (NFR §6) richiede `HiveAesCipher`/SQLCipher con chiave in secure storage. Vedi D1. |
-| R2 | **Anonimizzazione payload LLM** | 🔴 Alto | Diari = dati sensibili. Definire cosa NON inviare mai; preferire on-device/BYO-key dove possibile. |
-| R3 | **Sostenibilità costi AI** | 🟠 Medio | "Gratis" + LLM remoto = costo a carico dello sviluppatore. On-device o BYO-key mitigano. |
+| R2 | ~~**Anonimizzazione payload LLM**~~ | 🟢 Risolto | Chiuso da ADR-003: con Gemma on-device i dati non lasciano il dispositivo, niente payload verso LLM esterni. |
+| R3 | ~~**Sostenibilità costi AI**~~ | 🟢 Risolto | Chiuso da ADR-003: inferenza on-device = zero costi server. (Resta R9: download modello.) |
+| R9 | **Download/peso modello on-device** | 🟠 Medio | ~1–2 GB al primo avvio (G5) + impatto batteria/device datati (G6). Prevedere download su Wi-Fi e fallback. |
 | R4 | **Sync ospite→account** | 🟠 Medio | Migrazione dati locali al primo login; gestione conflitti. |
 | R5 | **Tensione persuasione vs trasparenza** | 🟢 Risolto | Rimossi countdown/paywall: la tensione dell'FSD v1 non sussiste più nella versione FREE. |
 | R6 | **Compliance dati sanitari** | 🟠 Medio | GDPR/CCPA; valutare se i mood/diari rientrano in categorie speciali (salute) → base giuridica e crittografia. |
