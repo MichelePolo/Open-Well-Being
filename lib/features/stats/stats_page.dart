@@ -24,6 +24,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(refreshTickProvider);
     final today = DateTime.now();
     final start = statsRangeStart(_range, today);
     final moods = ref.read(moodRepositoryProvider).getInRange(start, today);

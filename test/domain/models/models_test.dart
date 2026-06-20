@@ -88,4 +88,14 @@ void main() {
     final e = MoodEntry.fromJson(legacy);
     expect(e.schemaVersion, 1);
   });
+
+  test('MoodEntry.copyWith mantiene logId/timestamp e aggiorna i campi', () {
+    final e = MoodEntry.create(moodScore: MoodScore.no);
+    final c = e.copyWith(triggers: [TriggerTag.work], journalNote: 'nota');
+    expect(c.logId, e.logId);
+    expect(c.timestamp, e.timestamp);
+    expect(c.triggers, [TriggerTag.work]);
+    expect(c.journalNote, 'nota');
+    expect(c.moodScore, MoodScore.no);
+  });
 }

@@ -63,4 +63,18 @@ void main() {
     expect(find.text('Le tue abitudini'), findsOneWidget);
     expect(find.text('Aggiungi abitudine'), findsOneWidget);
   });
+
+  testWidgets('check-in basso nella Home: MoodCheckIn resta e mostra banner + Aggiungi dettagli', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(harness());
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('No')); // umore basso
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump();
+    expect(find.text('Come ti senti?'), findsOneWidget); // MoodCheckIn ANCORA montato
+    expect(find.textContaining('Livie'), findsOneWidget); // banner low-mood
+    expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
+  });
 }

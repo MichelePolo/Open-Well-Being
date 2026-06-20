@@ -61,4 +61,21 @@ void main() {
     expect(all.first.reminderEnabled, true);
     expect(scheduler.scheduled, contains(all.first.habitId));
   });
+
+  testWidgets('non salva con titolo vuoto', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+      ));
+      // nessun titolo inserito
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    expect(HabitRepository(box).getAll(), isEmpty);
+  });
 }

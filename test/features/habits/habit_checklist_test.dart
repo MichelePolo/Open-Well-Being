@@ -78,4 +78,20 @@ void main() {
     await tester.pump();
     expect(find.text('Aggiungi abitudine'), findsOneWidget);
   });
+
+  testWidgets('si aggiorna quando il refresh tick cambia', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(harness());
+      await tester.pump();
+      // aggiungo un'abitudine DOPO il primo render
+      await repo.upsert(daily('h1', 'Bere acqua'));
+      // bump del tick tramite il container del widget
+      final ctx = tester.element(find.byType(HabitChecklist));
+      final container = ProviderScope.containerOf(ctx);
+      container.read(refreshTickProvider.notifier).state++;
+      await tester.pump();
+    });
+    await tester.pump();
+    expect(find.text('Bere acqua'), findsOneWidget);
+  });
 }

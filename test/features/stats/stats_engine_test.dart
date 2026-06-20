@@ -41,4 +41,21 @@ void main() {
     ];
     expect(currentMoodStreak(entries, today), 2);
   });
+
+  test('streak con grazia: oggi non registrato, conta fino a ieri', () {
+    final today = DateTime(2026, 6, 21, 10); // oggi NON registrato
+    final entries = [
+      at(DateTime(2026, 6, 20, 9), MoodScore.good),
+      at(DateTime(2026, 6, 19, 9), MoodScore.no),
+      // 18 mancante
+      at(DateTime(2026, 6, 17, 9), MoodScore.good),
+    ];
+    expect(currentMoodStreak(entries, today), 2); // 20 e 19
+  });
+
+  test('streak 0 se mancano sia oggi sia ieri', () {
+    final today = DateTime(2026, 6, 21, 10);
+    final entries = [at(DateTime(2026, 6, 19, 9), MoodScore.good)]; // 21 e 20 mancanti
+    expect(currentMoodStreak(entries, today), 0);
+  });
 }

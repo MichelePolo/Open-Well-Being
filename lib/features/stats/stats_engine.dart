@@ -44,11 +44,16 @@ List<({DateTime day, double? average})> moodSeries(
 
 int currentMoodStreak(List<MoodEntry> entries, DateTime today) {
   final days = entries.map((e) => dateKey(e.timestamp)).toSet();
-  var day = DateTime(today.year, today.month, today.day);
+  var cursor = DateTime(today.year, today.month, today.day);
+  // Grazia: se oggi non è registrato, parti da ieri.
+  if (!days.contains(dateKey(cursor))) {
+    cursor = cursor.subtract(const Duration(days: 1));
+    if (!days.contains(dateKey(cursor))) return 0; // saltati sia oggi sia ieri
+  }
   var streak = 0;
-  while (days.contains(dateKey(day))) {
+  while (days.contains(dateKey(cursor))) {
     streak++;
-    day = day.subtract(const Duration(days: 1));
+    cursor = cursor.subtract(const Duration(days: 1));
   }
   return streak;
 }

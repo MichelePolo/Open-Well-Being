@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/mood_repository.dart';
+import 'package:open_well_being/domain/models/mood_entry.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
 import 'package:open_well_being/domain/vocab/trigger_tag.dart';
 import 'package:open_well_being/features/mood/add_details_screen.dart';
@@ -46,5 +47,28 @@ void main() {
     expect(all.length, 1);
     expect(all.first.triggers, contains(TriggerTag.work));
     expect(all.first.journalNote, 'giornata pesante');
+  });
+
+  testWidgets('con existingLogId aggiorna l\'entry esistente (no duplicati)', (tester) async {
+    final entry = MoodEntry.create(moodScore: MoodScore.no);
+    await tester.runAsync(() async {
+      await repo.add(entry); // entry iniziale del check-in
+      await tester.pumpWidget(ProviderScope(
+        overrides: [moodRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+          home: Scaffold(
+            body: AddDetailsScreen(moodScore: MoodScore.no, existingLogId: entry.logId),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('Lavoro'));
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    final all = MoodRepository(box).getInRange(DateTime(2000), DateTime(2100));
+    expect(all.length, 1); // aggiornata, non duplicata
+    expect(all.first.logId, entry.logId);
+    expect(all.first.triggers, contains(TriggerTag.work));
   });
 }

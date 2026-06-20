@@ -27,15 +27,22 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
   bool _reminder = false;
 
   @override
+  void initState() {
+    super.initState();
+    _title.addListener(() => setState(() {}));
+  }
+
+  @override
   void dispose() {
     _title.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
+    if (_title.text.trim().isEmpty) return;
     final habit = Habit(
       habitId: const Uuid().v4(),
-      title: _title.text,
+      title: _title.text.trim(),
       category: _category,
       frequency: HabitFrequency.daily,
       daysOfWeek: const {},
@@ -50,6 +57,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
       await ref.read(notificationSchedulerProvider).scheduleHabitReminder(habit);
     }
     if (!mounted) return;
+    ref.read(refreshTickProvider.notifier).state++;
     Navigator.of(context).pop(true);
   }
 
@@ -86,7 +94,10 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
             onChanged: (v) => setState(() => _reminder = v),
           ),
           const SizedBox(height: 16),
-          FilledButton(onPressed: _save, child: const Text('Salva')),
+          FilledButton(
+            onPressed: _title.text.trim().isEmpty ? null : _save,
+            child: const Text('Salva'),
+          ),
         ],
       ),
     );

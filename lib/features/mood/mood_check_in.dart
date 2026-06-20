@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
+import 'add_details_screen.dart';
 
 const Map<MoodScore, String> moodLabels = {
   MoodScore.bad: 'Pessimo',
@@ -30,17 +31,17 @@ class MoodCheckIn extends ConsumerStatefulWidget {
 }
 
 class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
-  MoodScore? _saved;
+  MoodEntry? _saved;
 
   Future<void> _select(MoodScore score) async {
-    await ref.read(moodRepositoryProvider).add(MoodEntry.create(moodScore: score));
+    final entry = MoodEntry.create(moodScore: score);
+    await ref.read(moodRepositoryProvider).add(entry);
     if (!mounted) return;
-    setState(() => _saved = score);
+    setState(() => _saved = entry);
   }
 
   @override
   Widget build(BuildContext context) {
-    final saved = _saved;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -61,10 +62,27 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
               ),
           ],
         ),
-        if (saved != null) ...[
+        if (_saved != null) ...[
           const SizedBox(height: 12),
-          Text('Umore registrato: ${moodLabels[saved]}'),
-          if (saved == MoodScore.bad || saved == MoodScore.no) ...[
+          Text('Umore registrato: ${moodLabels[_saved!.moodScore]}'),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.edit_note),
+            label: const Text('Aggiungi dettagli'),
+            onPressed: () async {
+              await Navigator.of(context).push<bool>(MaterialPageRoute(
+                builder: (_) => Scaffold(
+                  appBar: AppBar(title: const Text('Dettagli')),
+                  body: AddDetailsScreen(
+                    moodScore: _saved!.moodScore,
+                    existingLogId: _saved!.logId,
+                  ),
+                ),
+              ));
+              ref.read(refreshTickProvider.notifier).state++;
+            },
+          ),
+          if (_saved!.moodScore == MoodScore.bad || _saved!.moodScore == MoodScore.no) ...[
             const SizedBox(height: 8),
             Card(
               child: ListTile(

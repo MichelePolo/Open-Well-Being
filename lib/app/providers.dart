@@ -25,6 +25,10 @@ final notificationSchedulerProvider =
 
 final aiProviderProvider = Provider<AIProvider>((ref) => EchoAIProvider());
 
+/// Contatore incrementato a ogni mutazione locale dei dati; le viste di lettura
+/// lo osservano per rigenerarsi (reattività leggera senza repository stream).
+final refreshTickProvider = StateProvider<int>((ref) => 0);
+
 /// True se l'onboarding è già stato completato.
 final appStartProvider = FutureProvider<bool>((ref) async {
   final profile = await ref.watch(profileRepositoryProvider).loadOrCreateGuest();

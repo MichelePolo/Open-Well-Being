@@ -72,4 +72,15 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Livie'), findsNothing);
   });
+
+  testWidgets('dopo il check-in mostra "Aggiungi dettagli"', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(harness());
+      await tester.tap(find.bySemanticsLabel('Buono'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump();
+    expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
+  });
 }

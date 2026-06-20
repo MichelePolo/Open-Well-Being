@@ -14,6 +14,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(refreshTickProvider);
     final bounds = dayBounds(DateTime.now());
     final todays = ref.watch(moodRepositoryProvider).getInRange(bounds.start, bounds.end);
     final MoodEntry? latest = todays.isEmpty ? null : todays.last;
