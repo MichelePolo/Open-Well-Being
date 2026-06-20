@@ -12,6 +12,7 @@
   - [`ai-integration-gemma.md`](docs/design/ai-integration-gemma.md) — Inferenza Gemma on-device + note di revisione.
   - [`ui-chat-mood-tracker.md`](docs/design/ui-chat-mood-tracker.md) — UI chat + logica visiva Mood Tracker + note di revisione.
   - [`home-screen.md`](docs/design/home-screen.md) — Wireframe Home/Dashboard + note di revisione.
+  - [`habits-and-audio-library.md`](docs/design/habits-and-audio-library.md) — Creazione abitudini + libreria audio + note di revisione.
 - [`docs/riferimenti/`](docs/riferimenti/) — Analisi di app di riferimento / benchmark competitivi.
   - [`liven.md`](docs/riferimenti/liven.md) — App Liven (competitor di riferimento).
 
