@@ -62,4 +62,12 @@ void main() {
     expect(find.byTooltip('Profilo'), findsOneWidget);
     expect(find.byTooltip('Statistiche'), findsOneWidget);
   });
+
+  testWidgets('toccando Statistiche si apre la pagina Progressi', (tester) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.tap(find.byTooltip('Statistiche'));
+    await tester.pumpAndSettle();
+    expect(find.text('Progressi'), findsOneWidget);
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../home/home_page.dart';
+import '../stats/stats_page.dart';
 import 'placeholder_page.dart';
 
 class AppShell extends StatefulWidget {
@@ -28,7 +29,9 @@ class _AppShellState extends State<AppShell> {
           IconButton(
             icon: const Icon(Icons.insights_outlined),
             tooltip: 'Statistiche',
-            onPressed: () {},
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const StatsPage()),
+            ),
           ),
         ],
         title: Text(_labels[_index]),
