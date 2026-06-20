@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../soundscapes/mini_player.dart';
+import '../soundscapes/soundscape_list.dart';
 import 'article_reader_page.dart';
 import 'learn_article.dart';
 import 'learn_catalog.dart';
@@ -12,6 +14,7 @@ class LibraryPage extends StatefulWidget {
 }
 
 class _LibraryPageState extends State<LibraryPage> {
+  int _section = 0; // 0 = Articoli, 1 = Suoni
   LearnCategory? _category; // null = Tutti
 
   @override
@@ -26,35 +29,57 @@ class _LibraryPageState extends State<LibraryPage> {
             spacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('Tutti'),
-                selected: _category == null,
-                onSelected: (_) => setState(() => _category = null),
+                label: const Text('Articoli'),
+                selected: _section == 0,
+                onSelected: (_) => setState(() => _section = 0),
               ),
-              for (final c in LearnCategory.values)
-                ChoiceChip(
-                  label: Text(learnCategoryLabels[c]!),
-                  selected: _category == c,
-                  onSelected: (_) => setState(() => _category = c),
-                ),
+              ChoiceChip(
+                label: const Text('Suoni'),
+                selected: _section == 1,
+                onSelected: (_) => setState(() => _section = 1),
+              ),
             ],
           ),
         ),
-        Expanded(
-          child: ListView(
-            children: [
-              for (final a in articles)
-                Card(
-                  child: ListTile(
-                    title: Text(a.title),
-                    subtitle: Text('${learnCategoryLabels[a.category]} · ${a.minutes} min'),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
+        if (_section == 0) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Wrap(
+              spacing: 8,
+              children: [
+                ChoiceChip(
+                  label: const Text('Tutti'),
+                  selected: _category == null,
+                  onSelected: (_) => setState(() => _category = null),
+                ),
+                for (final c in LearnCategory.values)
+                  ChoiceChip(
+                    label: Text(learnCategoryLabels[c]!),
+                    selected: _category == c,
+                    onSelected: (_) => setState(() => _category = c),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              children: [
+                for (final a in articles)
+                  Card(
+                    child: ListTile(
+                      title: Text(a.title),
+                      subtitle: Text('${learnCategoryLabels[a.category]} · ${a.minutes} min'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ] else
+          const Expanded(child: SoundscapeList()),
+        const MiniPlayer(),
       ],
     );
   }

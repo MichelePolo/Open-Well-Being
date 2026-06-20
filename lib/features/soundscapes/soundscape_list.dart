@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'playback_controller.dart';
+import 'soundscape_catalog.dart';
+import 'soundscape_track.dart';
+
+class SoundscapeList extends ConsumerWidget {
+  const SoundscapeList({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(playbackControllerProvider);
+    final ctrl = ref.read(playbackControllerProvider.notifier);
+    return ListView(
+      children: [
+        for (final t in soundscapes())
+          Card(
+            child: ListTile(
+              title: Text(t.title),
+              subtitle: Text('${soundscapeCategoryLabels[t.category]} · ${t.minutes} min'),
+              trailing: IconButton(
+                icon: Icon(
+                  (state.track?.id == t.id && state.isPlaying)
+                      ? Icons.pause
+                      : Icons.play_arrow,
+                ),
+                onPressed: () {
+                  if (state.track?.id == t.id && state.isPlaying) {
+                    ctrl.pause();
+                  } else {
+                    ctrl.play(t);
+                  }
+                },
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
