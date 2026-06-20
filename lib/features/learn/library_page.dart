@@ -17,48 +17,45 @@ class _LibraryPageState extends State<LibraryPage> {
   @override
   Widget build(BuildContext context) {
     final articles = learnArticles(category: _category);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Libreria')),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Wrap(
-              spacing: 8,
-              children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                label: const Text('Tutti'),
+                selected: _category == null,
+                onSelected: (_) => setState(() => _category = null),
+              ),
+              for (final c in LearnCategory.values)
                 ChoiceChip(
-                  label: const Text('Tutti'),
-                  selected: _category == null,
-                  onSelected: (_) => setState(() => _category = null),
+                  label: Text(learnCategoryLabels[c]!),
+                  selected: _category == c,
+                  onSelected: (_) => setState(() => _category = c),
                 ),
-                for (final c in LearnCategory.values)
-                  ChoiceChip(
-                    label: Text(learnCategoryLabels[c]!),
-                    selected: _category == c,
-                    onSelected: (_) => setState(() => _category = c),
-                  ),
-              ],
-            ),
+            ],
           ),
-          Expanded(
-            child: ListView(
-              children: [
-                for (final a in articles)
-                  Card(
-                    child: ListTile(
-                      title: Text(a.title),
-                      subtitle: Text('${learnCategoryLabels[a.category]} · ${a.minutes} min'),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
-                      ),
+        ),
+        Expanded(
+          child: ListView(
+            children: [
+              for (final a in articles)
+                Card(
+                  child: ListTile(
+                    title: Text(a.title),
+                    subtitle: Text('${learnCategoryLabels[a.category]} · ${a.minutes} min'),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
