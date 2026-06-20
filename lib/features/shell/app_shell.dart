@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../chat/chat_page.dart';
 import '../home/home_page.dart';
 import '../stats/stats_page.dart';
 import 'placeholder_page.dart';
@@ -36,9 +37,11 @@ class _AppShellState extends State<AppShell> {
         ],
         title: Text(_labels[_index]),
       ),
-      body: _index == 0
-          ? HomePage(onTalkToLivie: () => setState(() => _index = 1))
-          : PlaceholderPage(_labels[_index]),
+      body: switch (_index) {
+        0 => HomePage(onTalkToLivie: () => setState(() => _index = 1)),
+        1 => const ChatPage(),
+        _ => PlaceholderPage(_labels[_index]),
+      },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
