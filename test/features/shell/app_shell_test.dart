@@ -53,7 +53,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Libreria'));
     await tester.pumpAndSettle();
-    expect(find.text('Contenuto: Libreria'), findsOneWidget);
+    expect(find.text('Tutti'), findsOneWidget);
   });
 
   testWidgets('header ha le icone Profilo e Statistiche (con tooltip)', (tester) async {
