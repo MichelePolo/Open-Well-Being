@@ -90,6 +90,7 @@ obbligatorio (G3); ⚠️ download modello ~1–2 GB (G5); ⚠️ batteria/compa
 | R3 | ~~**Sostenibilità costi AI**~~ | 🟢 Risolto | Chiuso da ADR-003: inferenza on-device = zero costi server. (Resta R9: download modello.) |
 | R9 | **Download/peso modello on-device** | 🟠 Medio | ~1–2 GB al primo avvio (G5) + impatto batteria/device datati (G6). Prevedere download su Wi-Fi e fallback. |
 | R10 | **Validità statistica degli insight locali** | 🟠 Medio | Correlazioni/percentuali su campioni piccoli sono fuorvianti (U3). Soglia minima di campioni prima di mostrare un insight; niente dati "stimati" presentati come reali (U2). |
+| R11 | **Architettura dell'informazione non allineata** | 🟠 Medio | Navigazione 4 tab (§2) vs 3 tab + icone in alto (Home wireframe), e doppia destinazione Profilo/Statistiche (H1/H2). Da riconciliare e fissare in `specifiche.md` prima di codificare la navigazione. |
 | R4 | **Sync ospite→account** | 🟠 Medio | Migrazione dati locali al primo login; gestione conflitti. |
 | R5 | **Tensione persuasione vs trasparenza** | 🟢 Risolto | Rimossi countdown/paywall: la tensione dell'FSD v1 non sussiste più nella versione FREE. |
 | R6 | **Compliance dati sanitari** | 🟠 Medio | GDPR/CCPA; valutare se i mood/diari rientrano in categorie speciali (salute) → base giuridica e crittografia. |
