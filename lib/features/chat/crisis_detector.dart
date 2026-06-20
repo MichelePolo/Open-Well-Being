@@ -14,9 +14,8 @@ const List<String> crisisPhrases = [
   'farla finita',
   'togliermi la vita',
   'togliere la vita',
-  'non voglio più vivere',
   'non voglio piu vivere',
-  'non ce la faccio più a vivere',
+  'non ce la faccio piu a vivere',
   'uccidermi',
   'suicidarmi',
   'farmi del male',
@@ -27,15 +26,22 @@ const List<String> crisisPhrases = [
   'meglio se sparisco',
 ];
 
+String _foldDiacritics(String s) => s
+    .replaceAll('à', 'a').replaceAll('á', 'a')
+    .replaceAll('è', 'e').replaceAll('é', 'e')
+    .replaceAll('ì', 'i').replaceAll('í', 'i')
+    .replaceAll('ò', 'o').replaceAll('ó', 'o')
+    .replaceAll('ù', 'u').replaceAll('ú', 'u');
+
 String _normalize(String input) =>
-    input.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+    _foldDiacritics(input.toLowerCase()).replaceAll(RegExp(r'\s+'), ' ').trim();
 
 /// True se [input] contiene un segnale di crisi. Conservativo per design.
 bool isCrisisText(String input) {
   final text = _normalize(input);
   if (text.isEmpty) return false;
   for (final phrase in crisisPhrases) {
-    if (text.contains(phrase)) return true;
+    if (text.contains(_foldDiacritics(phrase.toLowerCase()))) return true;
   }
   return false;
 }
