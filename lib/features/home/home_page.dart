@@ -6,6 +6,8 @@ import '../../core/util/dates.dart';
 import '../../domain/models/mood_entry.dart';
 import '../habits/add_habit_screen.dart';
 import '../habits/habit_checklist.dart';
+import '../learn/article_reader_page.dart';
+import '../learn/learn_catalog.dart';
 import '../mood/mood_check_in.dart';
 
 class HomePage extends ConsumerWidget {
@@ -46,12 +48,18 @@ class HomePage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 24),
-          const Card(
-            child: ListTile(
-              title: Text('Suggerimento del giorno'),
-              subtitle: Text('Gestire l\'ansia da prestazione · 3 min'),
-            ),
-          ),
+          Builder(builder: (context) {
+            final suggestion = dailySuggestion(DateTime.now());
+            return Card(
+              child: ListTile(
+                title: const Text('Suggerimento del giorno'),
+                subtitle: Text('${suggestion.title} · ${suggestion.minutes} min'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => ArticleReaderPage(article: suggestion)),
+                ),
+              ),
+            );
+          }),
         ],
       ),
     );
