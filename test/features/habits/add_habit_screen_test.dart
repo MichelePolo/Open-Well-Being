@@ -1,0 +1,64 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:open_well_being/app/providers.dart';
+import 'package:open_well_being/core/notifications/notification_scheduler.dart';
+import 'package:open_well_being/data/habit_repository.dart';
+import 'package:open_well_being/domain/models/habit.dart';
+import 'package:open_well_being/features/habits/add_habit_screen.dart';
+
+class _FakeScheduler implements NotificationScheduler {
+  final List<String> scheduled = [];
+  @override
+  Future<void> scheduleHabitReminder(Habit habit) async => scheduled.add(habit.habitId);
+  @override
+  Future<void> cancelHabitReminder(String habitId) async {}
+}
+
+void main() {
+  late Directory tmp;
+  late Box<String> box;
+  late HabitRepository repo;
+  late _FakeScheduler scheduler;
+
+  setUp(() async {
+    tmp = await Directory.systemTemp.createTemp('owb_addhabit');
+    Hive.init(tmp.path);
+    box = await Hive.openBox<String>('habit_tracker');
+    repo = HabitRepository(box);
+    scheduler = _FakeScheduler();
+  });
+
+  tearDown(() async {
+    await Hive.close();
+    await tmp.delete(recursive: true);
+  });
+
+  testWidgets('crea abitudine con promemoria e la schedula', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+      ));
+      await tester.enterText(find.byType(TextField), 'Bere acqua');
+      await tester.tap(find.text('Corpo'));
+      await tester.tap(find.byType(Switch));
+      await tester.pump();
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+
+    final all = HabitRepository(box).getAll();
+    expect(all.length, 1);
+    expect(all.first.title, 'Bere acqua');
+    expect(all.first.reminderEnabled, true);
+    expect(scheduler.scheduled, contains(all.first.habitId));
+  });
+}
