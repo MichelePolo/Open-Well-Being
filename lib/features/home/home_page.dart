@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../app/providers.dart';
+import '../../core/util/dates.dart';
+import '../../domain/models/mood_entry.dart';
+import '../mood/mood_check_in.dart';
+
+class HomePage extends ConsumerWidget {
+  const HomePage({super.key, this.onTalkToLivie});
+  final VoidCallback? onTalkToLivie;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bounds = dayBounds(DateTime.now());
+    final todays = ref.watch(moodRepositoryProvider).getInRange(bounds.start, bounds.end);
+    final MoodEntry? latest = todays.isEmpty ? null : todays.last;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Ciao 👋', style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 16),
+          if (latest == null)
+            MoodCheckIn(onTalkToLivie: onTalkToLivie)
+          else
+            Text(
+              'Umore di oggi: ${moodLabels[latest.moodScore]} '
+              '(${latest.timestamp.hour.toString().padLeft(2, '0')}:'
+              '${latest.timestamp.minute.toString().padLeft(2, '0')})',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          const SizedBox(height: 24),
+          const Card(
+            child: ListTile(
+              title: Text('Suggerimento del giorno'),
+              subtitle: Text('Gestire l\'ansia da prestazione · 3 min'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

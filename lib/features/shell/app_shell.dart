@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../home/home_page.dart';
 import 'placeholder_page.dart';
 
 class AppShell extends StatefulWidget {
@@ -32,7 +33,9 @@ class _AppShellState extends State<AppShell> {
         ],
         title: Text(_labels[_index]),
       ),
-      body: PlaceholderPage(_labels[_index]),
+      body: _index == 0
+          ? HomePage(onTalkToLivie: () => setState(() => _index = 1))
+          : PlaceholderPage(_labels[_index]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
