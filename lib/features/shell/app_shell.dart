@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+import 'placeholder_page.dart';
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  int _index = 0;
+
+  static const _labels = ['Home', 'Chat', 'Libreria'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.person_outline),
+          tooltip: 'Profilo',
+          onPressed: () {},
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.insights_outlined),
+            tooltip: 'Statistiche',
+            onPressed: () {},
+          ),
+        ],
+        title: Text(_labels[_index]),
+      ),
+      body: PlaceholderPage(_labels[_index]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
+          NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Libreria'),
+        ],
+      ),
+    );
+  }
+}
