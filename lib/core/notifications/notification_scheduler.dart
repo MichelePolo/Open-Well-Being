@@ -1,4 +1,5 @@
 import '../../domain/models/habit.dart';
+import '../../domain/vocab/habit_enums.dart';
 
 abstract class NotificationScheduler {
   Future<void> scheduleHabitReminder(Habit habit);
@@ -15,4 +16,22 @@ class NoopNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<void> cancelHabitReminder(String habitId) async {}
+}
+
+/// Genera un elenco di promemoria (weekday, hour, minute) per un'abitudine.
+/// Se `reminderEnabled == false` o `reminderTime` è null, ritorna `[]`.
+/// Parse `reminderTime` come "HH:mm".
+/// Se `frequency == daily` → un'entry per ogni weekday 1..7;
+/// se `custom` → un'entry per ciascun giorno in `daysOfWeek`.
+List<({int weekday, int hour, int minute})> habitReminderSchedule(Habit habit) {
+  if (!habit.reminderEnabled || habit.reminderTime == null) return const [];
+  final parts = habit.reminderTime!.split(':');
+  if (parts.length != 2) return const [];
+  final hour = int.tryParse(parts[0]);
+  final minute = int.tryParse(parts[1]);
+  if (hour == null || minute == null) return const [];
+  final days = habit.frequency == HabitFrequency.daily
+      ? {1, 2, 3, 4, 5, 6, 7}
+      : habit.daysOfWeek;
+  return [for (final w in days) (weekday: w, hour: hour, minute: minute)];
 }
