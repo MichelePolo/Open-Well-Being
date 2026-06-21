@@ -1,5 +1,4 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -20,11 +19,7 @@ class LocalNotificationScheduler implements NotificationScheduler {
   /// Inizializza timezone, plugin e permesso notifiche (Android 13+).
   static Future<LocalNotificationScheduler> create() async {
     tzdata.initializeTimeZones();
-    try {
-      tz.setLocalLocation(tz.getLocation(await FlutterTimezone.getLocalTimezone()));
-    } catch (_) {
-      // fallback: resta UTC se il nome del fuso non è risolvibile.
-    }
+    _setLocalTimezone();
 
     final plugin = FlutterLocalNotificationsPlugin();
     const init = InitializationSettings(
@@ -36,6 +31,24 @@ class LocalNotificationScheduler implements NotificationScheduler {
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
     return LocalNotificationScheduler(plugin);
+  }
+
+  /// Imposta `tz.local` su una zona con l'offset corrente del device (senza
+  /// plugin nativi). Sufficiente per schedulare i promemoria all'ora locale;
+  /// nota: dopo un cambio DST la zona scelta potrebbe divergere finché l'app
+  /// non viene riavviata (follow-up: nome IANA esatto via plugin di sistema).
+  static void _setLocalTimezone() {
+    try {
+      final offsetMs = DateTime.now().timeZoneOffset.inMilliseconds;
+      for (final loc in tz.timeZoneDatabase.locations.values) {
+        if (loc.currentTimeZone.offset == offsetMs) {
+          tz.setLocalLocation(loc);
+          return;
+        }
+      }
+    } catch (_) {
+      // fallback: resta UTC.
+    }
   }
 
   int _id(String habitId, int weekday) =>
