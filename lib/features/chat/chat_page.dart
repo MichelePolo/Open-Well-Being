@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
 import 'emergency.dart';
+import 'phone_dialer.dart';
 import 'pii_redactor.dart';
 
 class ChatPage extends ConsumerStatefulWidget {
@@ -72,7 +73,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                 ),
               if (_crisis) ...[
                 const SizedBox(height: 8),
-                const EmergencySupport(),
+                EmergencySupport(
+                  onCall: (phone) => ref.read(phoneDialerProvider).dial(phone),
+                ),
               ],
             ],
           ),
