@@ -16,9 +16,19 @@ class MiniPlayer extends ConsumerWidget {
       elevation: 8,
       child: ListTile(
         title: Text(track.title),
-        trailing: IconButton(
-          icon: Icon(state.isPlaying ? Icons.pause : Icons.play_arrow),
-          onPressed: () => state.isPlaying ? ctrl.pause() : ctrl.resume(),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              icon: Icon(state.isPlaying ? Icons.pause : Icons.play_arrow),
+              onPressed: () => state.isPlaying ? ctrl.pause() : ctrl.resume(),
+            ),
+            IconButton(
+              icon: const Icon(Icons.stop),
+              tooltip: 'Ferma',
+              onPressed: ctrl.stop,
+            ),
+          ],
         ),
       ),
     );
