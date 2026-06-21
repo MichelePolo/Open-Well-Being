@@ -41,11 +41,12 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       return; // NON chiamare l'AI.
     }
 
-    setState(() => _turns.add(ChatTurn(ChatRole.user, text))); // mostra l'originale
-    final safeMessage = redactPii(text);
+    // Storia = SOLO i turni precedenti (redatti), senza il messaggio corrente.
     final safeHistory = [
       for (final t in _turns) ChatTurn(t.role, redactPii(t.text)),
     ];
+    setState(() => _turns.add(ChatTurn(ChatRole.user, text))); // mostra l'originale
+    final safeMessage = redactPii(text);
     final reply = await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
     if (!mounted) return;
     setState(() => _turns.add(ChatTurn(ChatRole.livie, reply)));
