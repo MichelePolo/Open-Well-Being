@@ -17,6 +17,8 @@ import 'core/notifications/local_notification_scheduler.dart';
 import 'features/chat/gemma_llm_engine.dart';
 import 'features/chat/phone_dialer.dart';
 import 'features/chat/url_launcher_phone_dialer.dart';
+import 'features/soundscapes/just_audio_backend.dart';
+import 'features/soundscapes/playback_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +53,7 @@ Future<void> main() async {
         llmEngineProvider.overrideWithValue(gemmaEngine),
         notificationSchedulerProvider.overrideWithValue(notifications),
         phoneDialerProvider.overrideWithValue(const UrlLauncherPhoneDialer()),
+        audioBackendProvider.overrideWithValue(JustAudioBackend()),
       ],
       child: const OpenWellBeingApp(),
     ),

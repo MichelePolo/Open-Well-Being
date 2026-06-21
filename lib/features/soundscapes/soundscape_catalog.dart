@@ -1,28 +1,28 @@
 import 'soundscape_track.dart';
 
-/// Catalogo dei soundscapes. Gli `asset` sono path placeholder: i file audio
-/// CC0 e il backend reale (just_audio/audio_service) sono un follow-up.
+/// Catalogo dei soundscapes. I file audio (`.wav` in `assets/audio/`) sono
+/// placeholder generati (pubblico dominio), sostituibili con brani CC0 curati.
 const List<SoundscapeTrack> soundscapeCatalog = [
   SoundscapeTrack(
     id: 'pioggia',
     title: 'Pioggia d\'autunno',
     category: SoundscapeCategory.sleep,
     minutes: 30,
-    asset: 'assets/audio/pioggia.ogg',
+    asset: 'assets/audio/pioggia.wav',
   ),
   SoundscapeTrack(
     id: 'onde-focus',
     title: 'Onde per il focus',
     category: SoundscapeCategory.focus,
     minutes: 20,
-    asset: 'assets/audio/onde-focus.ogg',
+    asset: 'assets/audio/onde-focus.wav',
   ),
   SoundscapeTrack(
     id: 'respiro-guidato',
     title: 'Respiro guidato',
     category: SoundscapeCategory.meditation,
     minutes: 10,
-    asset: 'assets/audio/respiro-guidato.ogg',
+    asset: 'assets/audio/respiro-guidato.wav',
   ),
 ];
 
