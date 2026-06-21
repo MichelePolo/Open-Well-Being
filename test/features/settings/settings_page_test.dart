@@ -8,8 +8,31 @@ import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/data/profile_repository.dart';
+import 'package:open_well_being/features/chat/llm_engine.dart';
+import 'package:open_well_being/features/chat/ai_provider.dart';
 import 'package:open_well_being/features/settings/info_page.dart';
 import 'package:open_well_being/features/settings/settings_page.dart';
+
+/// Fake LLM engine che simula un download con progresso e poi diventa ready.
+class _FakeLlmEngine implements LlmEngine {
+  @override
+  LlmModelStatus get status => LlmModelStatus.absent;
+
+  @override
+  Future<void> downloadModel({void Function(double progress)? onProgress}) async {
+    onProgress?.call(0.5);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    onProgress?.call(1.0);
+  }
+
+  @override
+  Future<String> generate({
+    required String system,
+    required List<ChatTurn> history,
+    required String message,
+  }) async =>
+      throw UnsupportedError('not used in tests');
+}
 
 void main() {
   late Directory tmp;
@@ -114,6 +137,42 @@ void main() {
       // Preference must be persisted
       final saved = await repo.loadOrCreateGuest();
       expect(saved.aiProviderId, 'byo_key');
+    });
+  });
+
+  testWidgets(
+      'sezione AI: mostra stato modello e bottone download; dopo tap diventa pronto',
+      (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          profileRepositoryProvider
+              .overrideWithValue(ProfileRepository(profileBox)),
+          llmEngineProvider.overrideWithValue(_FakeLlmEngine()),
+        ],
+        child: const MaterialApp(home: SettingsPage()),
+      ));
+      await tester.pump();
+      // Let _loadProfile() complete
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await tester.pump();
+
+      // Initial state: model absent → label + download button visible
+      expect(find.text('Modello non scaricato'), findsOneWidget);
+      expect(find.text('Scarica modello AI'), findsOneWidget);
+      expect(find.text('Modello pronto'), findsNothing);
+
+      // Tap download button
+      await tester.tap(find.text('Scarica modello AI'));
+      await tester.pump();
+
+      // Let the fake download complete
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await tester.pump();
+
+      // After download: model ready → label changes, button gone
+      expect(find.text('Modello pronto'), findsOneWidget);
+      expect(find.text('Scarica modello AI'), findsNothing);
     });
   });
 

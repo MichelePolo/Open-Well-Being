@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../domain/models/user_profile.dart';
+import '../chat/gemma_model_controller.dart';
+import '../chat/llm_engine.dart';
 import 'data_portability.dart';
 import 'info_page.dart';
 
@@ -165,6 +167,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
               ),
             ),
+          _ModelStatusSection(),
           const Divider(),
           // Info page
           ListTile(
@@ -190,6 +193,53 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             trailing: const Icon(Icons.delete_forever, color: Colors.red),
             onTap: _profile == null ? null : _confirmDeleteAll,
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ModelStatusSection extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final modelState = ref.watch(gemmaModelControllerProvider);
+    final status = modelState.status;
+    final progress = modelState.progress;
+
+    final String statusLabel;
+    switch (status) {
+      case LlmModelStatus.absent:
+      case LlmModelStatus.error:
+        statusLabel = 'Modello non scaricato';
+      case LlmModelStatus.downloading:
+        final pct = (progress * 100).round();
+        statusLabel = 'Download… $pct%';
+      case LlmModelStatus.ready:
+        statusLabel = 'Modello pronto';
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(statusLabel, style: Theme.of(context).textTheme.bodySmall),
+          if (status == LlmModelStatus.downloading)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: LinearProgressIndicator(value: progress),
+            ),
+          if (status == LlmModelStatus.absent || status == LlmModelStatus.error)
+            TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(0, 32),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () =>
+                  ref.read(gemmaModelControllerProvider.notifier).download(),
+              child: const Text('Scarica modello AI'),
+            ),
         ],
       ),
     );
