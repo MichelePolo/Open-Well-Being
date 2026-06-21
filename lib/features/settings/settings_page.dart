@@ -37,6 +37,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     setState(() => _profile = updated);
   }
 
+  Future<void> _selectAiProvider(String providerId) async {
+    if (_profile == null) return;
+    final updated = _profile!.copyWith(aiProviderId: providerId);
+    await ref.read(profileRepositoryProvider).save(updated);
+    if (!mounted) return;
+    setState(() => _profile = updated);
+  }
+
   Future<void> _exportData() async {
     try {
       final json =
@@ -120,6 +128,43 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             value: profile?.notificationsEnabled ?? true,
             onChanged: profile == null ? null : _toggleNotifications,
           ),
+          const Divider(),
+          // AI Provider section
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: Text(
+              'Assistente AI',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          RadioGroup<String>(
+            groupValue: profile?.aiProviderId ?? 'on_device',
+            onChanged: profile == null ? (_) {} : (v) => _selectAiProvider(v!),
+            child: const Column(
+              children: [
+                RadioListTile<String>(
+                  title: Text('On-device (consigliato)'),
+                  value: 'on_device',
+                ),
+                RadioListTile<String>(
+                  title: Text('Usa la mia chiave (BYO)'),
+                  value: 'byo_key',
+                ),
+              ],
+            ),
+          ),
+          if (profile?.aiProviderId == 'byo_key')
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Card(
+                child: Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Text(
+                    'I tuoi messaggi verranno inviati al provider cloud scelto — fuori dal tuo dispositivo.',
+                  ),
+                ),
+              ),
+            ),
           const Divider(),
           // Info page
           ListTile(

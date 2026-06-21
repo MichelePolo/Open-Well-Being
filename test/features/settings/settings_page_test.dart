@@ -81,6 +81,43 @@ void main() {
   });
 
   testWidgets(
+      'selezionando BYO-key compare avviso consenso e preferenza viene salvata',
+      (tester) async {
+    await tester.runAsync(() async {
+      final repo = ProfileRepository(profileBox);
+      await repo.loadOrCreateGuest();
+
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          profileRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: const MaterialApp(home: SettingsPage()),
+      ));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await tester.pump();
+
+      // BYO-key option must be visible
+      expect(find.text('Usa la mia chiave (BYO)'), findsOneWidget);
+      // Consent warning should NOT be visible yet (on_device is selected)
+      expect(find.textContaining('fuori dal tuo dispositivo'), findsNothing);
+
+      // Tap the BYO-key option
+      await tester.tap(find.text('Usa la mia chiave (BYO)'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await tester.pump();
+
+      // Consent warning must appear
+      expect(find.textContaining('fuori dal tuo dispositivo'), findsOneWidget);
+
+      // Preference must be persisted
+      final saved = await repo.loadOrCreateGuest();
+      expect(saved.aiProviderId, 'byo_key');
+    });
+  });
+
+  testWidgets(
       'Cancella tutti i dati mostra dialog di conferma e poi svuota i box',
       (tester) async {
     await tester.runAsync(() async {

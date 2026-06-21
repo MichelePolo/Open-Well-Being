@@ -98,4 +98,16 @@ void main() {
     expect(c.journalNote, 'nota');
     expect(c.moodScore, MoodScore.no);
   });
+
+  test('UserProfile aiProviderId default on_device + round-trip', () {
+    final p = UserProfile.guest();
+    expect(p.aiProviderId, 'on_device');
+    final c = p.copyWith(aiProviderId: 'byo_key');
+    expect(UserProfile.fromJson(c.toJson()).aiProviderId, 'byo_key');
+  });
+
+  test('UserProfile.fromJson defaulta aiProviderId se assente', () {
+    final legacy = UserProfile.guest().toJson()..remove('aiProviderId');
+    expect(UserProfile.fromJson(legacy).aiProviderId, 'on_device');
+  });
 }
