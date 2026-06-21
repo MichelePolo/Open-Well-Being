@@ -22,7 +22,7 @@ Future<void> main() async {
   // AI on-device (Gemma) — registra l'engine MediaPipe (.task). Il token HF per
   // i modelli gated è iniettato via --dart-define-from-file=config.json
   // (HUGGINGFACE_TOKEN); mai committato.
-  FlutterGemma.initialize(
+  await FlutterGemma.initialize(
     inferenceEngines: const [LiteRtLmEngine()],
     huggingFaceToken: const String.fromEnvironment('HUGGINGFACE_TOKEN'),
   );
