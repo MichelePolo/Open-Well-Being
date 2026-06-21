@@ -38,6 +38,11 @@ const List<String> crisisPhrases = [
   'sono un peso per tutti',
   'sono un peso per gli altri',
   'non vale la pena vivere',
+  // Forme ancorate a "vivere": inequivocabili, nessun rischio falso positivo
+  'non ha senso vivere',
+  'non ha piu senso vivere',
+  'che senso ha vivere',
+  'a che serve vivere',
 ];
 
 String _foldDiacritics(String s) => s

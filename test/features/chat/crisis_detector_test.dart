@@ -67,4 +67,26 @@ void main() {
       expect(isCrisisText(s), false, reason: 'falso positivo su: "$s"');
     }
   });
+
+  test('rileva forme di disperazione ancorate a "vivere"', () {
+    for (final s in const [
+      'non ha più senso vivere',
+      'che senso ha vivere ormai',
+      'a che serve vivere',
+      'non ha senso vivere così',
+    ]) {
+      expect(isCrisisText(s), true, reason: 'dovrebbe rilevare: "$s"');
+    }
+  });
+
+  test('non segnala forme generiche benigne (non ancorate a vivere)', () {
+    for (final s in const [
+      'non riesco ad andare avanti con il progetto',
+      'non ha senso continuare la riunione',
+      'voglio vivere al massimo',
+      'oggi voglio vivere la giornata con calma',
+    ]) {
+      expect(isCrisisText(s), false, reason: 'falso positivo su: "$s"');
+    }
+  });
 }

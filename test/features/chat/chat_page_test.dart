@@ -17,9 +17,11 @@ class _RecordingProvider implements AIProvider {
 
 class _CapturingProvider implements AIProvider {
   String? lastMessage;
+  List<ChatTurn> lastHistory = const [];
   @override
   Future<String> reply(String userMessage, List<ChatTurn> history) async {
     lastMessage = userMessage;
+    lastHistory = history;
     return 'ok';
   }
 }
@@ -93,5 +95,43 @@ void main() {
     // L'AI ha ricevuto il testo redatto
     expect(p.lastMessage, contains('[email]'));
     expect(p.lastMessage, isNot(contains('@test.it')));
+  });
+
+  testWidgets('il messaggio corrente NON è duplicato nella history', (tester) async {
+    final rec = _CapturingProvider();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(rec)],
+      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+    ));
+    await tester.enterText(find.byType(TextField), 'primo');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'secondo');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(rec.lastMessage, 'secondo');
+    // history = turni precedenti: deve contenere 'primo' ma NON il corrente 'secondo'
+    final texts = rec.lastHistory.map((t) => t.text).toList();
+    expect(texts.contains('primo'), true);
+    expect(texts.contains('secondo'), false);
+  });
+
+  testWidgets('la history inviata all\'AI è redatta', (tester) async {
+    final rec = _CapturingProvider();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(rec)],
+      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+    ));
+    await tester.enterText(find.byType(TextField), 'scrivimi a mario@test.it');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ciao');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    final joined = rec.lastHistory.map((t) => t.text).join(' | ');
+    expect(joined.contains('[email]'), true);
+    expect(joined.contains('mario@test.it'), false);
   });
 }
