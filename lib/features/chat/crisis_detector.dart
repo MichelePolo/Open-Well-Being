@@ -24,6 +24,20 @@ const List<String> crisisPhrases = [
   'voglio sparire per sempre',
   'meglio essere morto',
   'meglio se sparisco',
+  // Forme aggiuntive: sinonimi, genere femminile, disperazione/hopelessness
+  'ammazzarmi',
+  'voglio ammazzarmi',
+  'tagliarmi',
+  'voglio tagliarmi',
+  'stanco di vivere',
+  'stanca di vivere',
+  "non vedo via d'uscita",
+  'non vedo una via di uscita',
+  'sarebbe meglio se non ci fossi',
+  'sarebbe meglio se non ci fossi piu',
+  'sono un peso per tutti',
+  'sono un peso per gli altri',
+  'non vale la pena vivere',
 ];
 
 String _foldDiacritics(String s) => s
