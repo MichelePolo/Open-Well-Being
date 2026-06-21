@@ -1,78 +1,77 @@
-# Setup Android SDK + device (Pixel 7A) su Linux
+# Setup Android (Android Studio + emulatori) + Pixel 7A su Linux
 
-> Guida per abilitare la build/installazione su Android partendo da una macchina che ha
+> Guida per abilitare build/installazione su Android partendo da una macchina che ha
 > **già Flutter** (`~/development/flutter`) e **JDK 17 (Temurin)** ma **non** ha l'Android SDK.
-> Ambiente di riferimento: Ubuntu 26.04. Device: Google Pixel 7A.
+> Ambiente: Ubuntu 26.04. Device fisico: Google Pixel 7A. Percorso scelto: **Android Studio**
+> (per avere anche gli **emulatori**/AVD).
 >
-> Useremo gli **Android command-line tools** (senza Android Studio completo).
+> Stato hardware verificato su questa macchina: CPU AMD con virtualizzazione (`svm`),
+> `/dev/kvm` presente, ~30 GB RAM → emulatore pienamente supportato. Manca solo l'aggiunta
+> dell'utente al gruppo `kvm` (punto 1).
 
 ## 0. Prerequisiti (già soddisfatti)
 
 - Flutter stable 3.44.2 in `~/development/flutter` (PATH: `export PATH="$PATH:$HOME/development/flutter/bin"`).
-- `java -version` → OpenJDK 17 (Temurin). ✓
+- `java -version` → OpenJDK 17 (Temurin). ✓ (Android Studio porta comunque un proprio JDK/JBR.)
 - ~1,6 TB liberi in home. ✓
 
 ---
 
-## 1. Cartella SDK + variabili d'ambiente
+## 1. Abilitare KVM per l'utente (accelerazione emulatore)
+
+La virtualizzazione è attiva e `/dev/kvm` esiste, ma l'utente deve poterlo usare senza root:
 
 ```bash
-mkdir -p "$HOME/Android/Sdk"
+sudo usermod -aG kvm "$USER"
+# (facoltativo, diagnostica)
+sudo apt install -y cpu-checker && kvm-ok
 ```
+> **Importante:** l'aggiunta al gruppo ha effetto solo dopo **logout/login** (o riavvio).
+> Verifica dopo il re-login: `id | grep kvm` deve mostrare `kvm`.
 
-Aggiungi in fondo a `~/.bashrc` (poi `source ~/.bashrc` o apri un nuovo terminale):
+---
+
+## 2. Installare Android Studio
+
+Scarica il `.tar.gz` per Linux dalla pagina ufficiale:
+👉 https://developer.android.com/studio
+
+```bash
+cd /tmp
+# sostituisci col file scaricato (il nome contiene la versione):
+tar -xzf android-studio-*-linux.tar.gz
+sudo mv android-studio /opt/android-studio
+# primo avvio (wizard):
+/opt/android-studio/bin/studio.sh
+```
+> Per comodità puoi creare una voce di menu dal wizard ("Create Desktop Entry") o un alias:
+> `echo 'alias studio="/opt/android-studio/bin/studio.sh"' >> ~/.bashrc`.
+
+### Wizard di primo avvio
+1. Scegli **Standard** install.
+2. Il wizard scarica automaticamente: **Android SDK**, **platform-tools** (include `adb`),
+   un **platform** recente (Android 35) e un'immagine **emulatore**.
+3. Posizione SDK di default: **`~/Android/Sdk`** (annotala).
+4. Accetta le licenze nel wizard.
+
+---
+
+## 3. Variabili d'ambiente
+
+Aggiungi in fondo a `~/.bashrc` (poi `source ~/.bashrc`):
 
 ```bash
 # --- Android SDK ---
 export ANDROID_HOME="$HOME/Android/Sdk"
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
-export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
+export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator"
 # --- Flutter (se non già presente) ---
 export PATH="$PATH:$HOME/development/flutter/bin"
 ```
 
 ---
 
-## 2. Scaricare i command-line tools
-
-La pagina ufficiale (sezione *"Command line tools only"*, Linux):
-👉 https://developer.android.com/studio#command-tools
-
-Il nome del file contiene un numero di build che cambia (es. `commandlinetools-linux-11076708_latest.zip`).
-Copia il link dalla pagina e scarica/scompatta nella **struttura esatta** che `sdkmanager` si aspetta
-(`cmdline-tools/latest/`):
-
-```bash
-cd /tmp
-# sostituisci l'URL con quello attuale copiato dalla pagina:
-wget -O cmdline-tools.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
-unzip -q cmdline-tools.zip -d cmdline-tools-tmp
-mkdir -p "$ANDROID_HOME/cmdline-tools/latest"
-mv cmdline-tools-tmp/cmdline-tools/* "$ANDROID_HOME/cmdline-tools/latest/"
-rm -rf cmdline-tools-tmp cmdline-tools.zip
-```
-
-Verifica:
-```bash
-sdkmanager --version    # deve stampare una versione, es. 12.0
-```
-> Se `sdkmanager` non si trova, non hai ancora ricaricato il PATH (punto 1) o la cartella `latest/` non è corretta.
-
----
-
-## 3. Installare i pacchetti SDK
-
-```bash
-sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-```
-
-- `platform-tools` → include **`adb`** (comunicazione col device).
-- `platforms;android-35` + `build-tools;35.0.0` → SDK di compilazione richiesto da Flutter 3.44
-  (il Pixel 7A gira Android 13/14: si compila con un'API più alta e si esegue su una più bassa, è normale).
-
----
-
-## 4. Collegare l'SDK a Flutter + accettare le licenze
+## 4. Collegare l'SDK a Flutter + licenze
 
 ```bash
 export PATH="$PATH:$HOME/development/flutter/bin"
@@ -80,56 +79,77 @@ flutter config --android-sdk "$ANDROID_HOME"
 flutter doctor --android-licenses     # premi 'y' a tutte
 flutter doctor                        # atteso: [✓] Android toolchain
 ```
-
-A questo punto **`[✓] Android toolchain`** deve comparire verde.
+Atteso: **`[✓] Android toolchain`** verde (e Android Studio rilevato).
 
 ---
 
-## 5. Abilitare il debug USB sul Pixel 7A
+## 5A. Creare ed avviare un EMULATORE (AVD)
+
+**Da Android Studio:** menu **More Actions → Virtual Device Manager → Create Device**:
+1. Scegli il profilo hardware **Pixel 7A** (o Pixel 7).
+2. Scegli una **System Image**: API **34 o 35**, ABI **x86_64**, variante **Google APIs**
+   (NON "Google Play" se vuoi il root-debug; "Google APIs" va benissimo). Scaricala.
+3. Fine → avvia l'AVD con ▶.
+
+**Da riga di comando (alternativa):**
+```bash
+sdkmanager "system-images;android-35;google_apis;x86_64"
+avdmanager create avd -n pixel7a_api35 -k "system-images;android-35;google_apis;x86_64" -d pixel_7a
+emulator -avd pixel7a_api35        # avvia (richiede KVM, punto 1)
+flutter devices                    # l'emulatore appare come "sdk gphone64 ..."
+```
+> ⚠️ Se `emulator` dà errore di permessi/accelerazione: non hai ancora fatto logout/login dopo il punto 1.
+
+## 5B. Collegare il PIXEL 7A fisico (debug USB)
 
 Sul telefono:
-1. **Impostazioni → Info sul telefono** → tocca **"Numero build" 7 volte** (compare "Sei uno sviluppatore").
+1. **Impostazioni → Info sul telefono** → tocca **"Numero build" 7 volte**.
 2. **Impostazioni → Sistema → Opzioni sviluppatore** → attiva **"Debug USB"**.
-3. Collega il Pixel al PC via **cavo USB** (dati, non solo carica).
-4. Sul telefono apparirà **"Consentire il debug USB?"** → spunta *"Consenti sempre da questo computer"* → **Consenti**.
-5. (Se chiede la modalità USB, scegli **"Trasferimento file" / PTP**, non "solo ricarica".)
+3. Collega il Pixel via **cavo USB dati** (non solo ricarica).
+4. Sul telefono: **"Consentire il debug USB?"** → *"Consenti sempre da questo computer"* → **Consenti**.
 
-Verifica dal PC:
 ```bash
-adb devices            # deve elencare il seriale del Pixel come "device" (non "unauthorized")
-flutter devices        # deve mostrare "Pixel 7A (mobile) • android-arm64"
+adb devices            # il Pixel deve comparire come "device" (non "unauthorized")
+flutter devices        # "Pixel 7A (mobile) • android-arm64"
 ```
-> Se appare `unauthorized`: guarda lo schermo del telefono e accetta il prompt. Se non appare nulla:
-> prova un altro cavo/porta, `adb kill-server && adb start-server`, o controlla che il cavo sia "dati".
 
-### Alternativa: debug wireless (senza cavo, Android 11+)
-Stesso Wi-Fi PC↔telefono. In **Opzioni sviluppatore → Debug wireless** → "Accoppia dispositivo con codice":
+### Alternativa: debug wireless (Android 11+, stesso Wi-Fi)
+**Opzioni sviluppatore → Debug wireless → Accoppia dispositivo con codice**:
 ```bash
 adb pair <IP>:<PORTA_PAIRING>     # inserisci il codice mostrato sul telefono
-adb connect <IP>:<PORTA>          # la porta "Debug wireless" (diversa da quella di pairing)
+adb connect <IP>:<PORTA>          # porta "Debug wireless" (diversa dal pairing)
 flutter devices
 ```
 
 ---
 
-## 6. Primo avvio dell'app sul Pixel 🚀
+## 6. Primo avvio dell'app 🚀
 
 ```bash
 cd /home/michele/Documenti/Workspaces/Open-Well-Being
 export PATH="$PATH:$HOME/development/flutter/bin"
-flutter devices                       # individua l'id del Pixel
-flutter run -d <id-del-pixel>         # build debug + install + hot reload
+flutter devices                       # prendi l'id (emulatore o Pixel)
+flutter run -d <id>                   # build debug + install + hot reload
 ```
-In alternativa, generare un APK installabile:
+APK installabile, in alternativa:
 ```bash
 flutter build apk --debug
-# output: build/app/outputs/flutter-apk/app-debug.apk
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
 > **Cosa aspettarsi:** l'app gira con i backend **di default** (Echo per la chat, audio silenzioso,
-> notifiche no-op, dialer no-op): è il primo smoke test end-to-end su device reale. I plugin veri
-> (Gemma, just_audio, notifiche, `tel:`) si cablano nei piani successivi.
+> notifiche no-op, dialer no-op): primo smoke test end-to-end. I plugin veri (Gemma, just_audio,
+> notifiche, `tel:`) si cablano nei piani successivi.
+
+---
+
+## Emulatore vs Pixel fisico — quando usare cosa
+
+| Scenario | Consiglio |
+|---|---|
+| Iterazione UI/navigazione, hot reload veloce | **Emulatore** (comodo, sempre disponibile). |
+| **Gemma on-device** (inferenza LLM reale) | **Pixel 7A fisico**: l'emulatore x86_64 è lento e poco rappresentativo per i modelli on-device; il device reale (Tensor G2) è la prova vera. |
+| Notifiche locali, audio in background/lock-screen, `tel:` | **Pixel fisico** (comportamenti di sistema realistici). |
 
 ---
 
@@ -137,12 +157,13 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 | Sintomo | Causa / fix |
 |---|---|
-| `sdkmanager: command not found` | PATH non ricaricato, o `cmdline-tools/latest/` non corretta (punto 2). |
-| `flutter doctor` Android ancora ✗ | manca `flutter config --android-sdk`, o licenze non accettate (punto 4). |
-| device `unauthorized` | accetta il prompt sullo schermo del Pixel; spunta "consenti sempre". |
-| device non compare | cavo "solo ricarica" → usa cavo dati; `adb kill-server && adb start-server`. |
-| `Could not resolve` / Gradle lento al 1° build | normale: scarica le dipendenze Gradle la prima volta (richiede rete + qualche minuto). |
+| Emulatore lentissimo / "KVM is required" | utente non nel gruppo `kvm`, o manca logout/login dopo il punto 1. |
+| `flutter doctor` Android ✗ | manca `flutter config --android-sdk`, o licenze non accettate (punto 4). |
+| Pixel `unauthorized` | accetta il prompt sullo schermo del telefono; spunta "consenti sempre". |
+| Pixel non compare | cavo "solo ricarica" → usa cavo dati; `adb kill-server && adb start-server`. |
+| 1° build Gradle lento | normale: scarica le dipendenze Gradle (rete + qualche minuto). |
 
 ## Riferimenti
-- Command-line tools: https://developer.android.com/studio#command-tools
+- Android Studio: https://developer.android.com/studio
 - Setup Android per Flutter su Linux: https://flutter.dev/to/linux-android-setup
+- Accelerazione emulatore (KVM su Linux): https://developer.android.com/studio/run/emulator-acceleration#vm-linux
