@@ -4,6 +4,7 @@ import 'package:open_well_being/domain/models/mood_entry.dart';
 import 'package:open_well_being/domain/schema.dart';
 import 'package:open_well_being/domain/vocab/habit_enums.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
+import 'package:open_well_being/domain/vocab/trigger_tag.dart';
 import 'package:open_well_being/features/stats/insight_engine.dart';
 
 MoodEntry mood(DateTime d, MoodScore s) =>
@@ -77,5 +78,38 @@ void main() {
       habits: [habitWithDays('Meditazione', history)],
     );
     expect(insights, isEmpty);
+  });
+
+  test('triggerMoodInsights: trigger associato a umore basso, oltre soglia', () {
+    final base = DateTime(2026, 6, 1, 9);
+    final moods = <MoodEntry>[];
+    // 6 giorni con "sleep" + umore basso (2)
+    for (var i = 0; i < 6; i++) {
+      moods.add(MoodEntry(
+        logId: 's$i', timestamp: base.add(Duration(days: i)),
+        moodScore: MoodScore.no, triggers: const [TriggerTag.sleep],
+      ));
+    }
+    // 6 giorni senza "sleep" + umore alto (4)
+    for (var i = 6; i < 12; i++) {
+      moods.add(MoodEntry(
+        logId: 'g$i', timestamp: base.add(Duration(days: i)),
+        moodScore: MoodScore.good, triggers: const [TriggerTag.work],
+      ));
+    }
+    final out = triggerMoodInsights(moods: moods, minSample: 5);
+    expect(out.any((s) => s.contains('Sonno')), true);
+  });
+
+  test('triggerMoodInsights: sotto soglia → nessun insight', () {
+    final base = DateTime(2026, 6, 1, 9);
+    final moods = [
+      for (var i = 0; i < 3; i++)
+        MoodEntry(logId: 'x$i', timestamp: base.add(Duration(days: i)),
+            moodScore: MoodScore.no, triggers: const [TriggerTag.sleep]),
+      MoodEntry(logId: 'h', timestamp: base.add(const Duration(days: 9)),
+          moodScore: MoodScore.good, triggers: const []),
+    ];
+    expect(triggerMoodInsights(moods: moods, minSample: 5), isEmpty);
   });
 }

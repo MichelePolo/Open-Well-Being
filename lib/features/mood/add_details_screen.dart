@@ -6,17 +6,6 @@ import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../domain/vocab/trigger_tag.dart';
 
-const Map<TriggerTag, String> triggerLabels = {
-  TriggerTag.work: 'Lavoro',
-  TriggerTag.family: 'Famiglia',
-  TriggerTag.relationships: 'Relazioni',
-  TriggerTag.sleep: 'Sonno',
-  TriggerTag.health: 'Salute',
-  TriggerTag.finances: 'Finanze',
-  TriggerTag.exercise: 'Sport',
-  TriggerTag.social: 'Social',
-};
-
 class AddDetailsScreen extends ConsumerStatefulWidget {
   const AddDetailsScreen({super.key, required this.moodScore, this.existingLogId});
   final MoodScore moodScore;
@@ -69,7 +58,7 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
           Wrap(
             spacing: 8,
             children: [
-              for (final entry in triggerLabels.entries)
+              for (final entry in triggerTagLabels.entries)
                 FilterChip(
                   label: Text(entry.value),
                   selected: _triggers.contains(entry.key),
