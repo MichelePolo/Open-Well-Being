@@ -8,6 +8,7 @@ import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/core/notifications/notification_scheduler.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/domain/models/habit.dart';
+import 'package:open_well_being/domain/vocab/habit_enums.dart';
 import 'package:open_well_being/features/habits/add_habit_screen.dart';
 
 class _FakeScheduler implements NotificationScheduler {
@@ -77,5 +78,32 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
     expect(HabitRepository(box).getAll(), isEmpty);
+  });
+
+  testWidgets('salva con frequenza custom e giorni scelti', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+      ));
+      await tester.enterText(find.byType(TextField), 'Meditare');
+      await tester.tap(find.text('Giorni scelti'));
+      await tester.pump();
+      await tester.tap(find.text('Lun'));
+      await tester.pump();
+      await tester.tap(find.text('Mer'));
+      await tester.pump();
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+
+    final all = HabitRepository(box).getAll();
+    expect(all.length, 1);
+    expect(all.first.frequency, HabitFrequency.custom);
+    expect(all.first.daysOfWeek, {1, 3});
   });
 }
