@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -134,4 +136,35 @@ void main() {
     expect(joined.contains('[email]'), true);
     expect(joined.contains('mario@test.it'), false);
   });
+
+  testWidgets('durante la generazione mostra "sta scrivendo" e disabilita l\'invio',
+      (tester) async {
+    final completer = Completer<String>();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer))],
+      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+    ));
+    await tester.enterText(find.byType(TextField), 'ciao');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump(); // avvia la generazione (non completata)
+
+    expect(find.text('Livie sta scrivendo…'), findsOneWidget);
+    // invio disabilitato durante la generazione
+    final sendBtn = tester.widget<IconButton>(
+      find.ancestor(of: find.byIcon(Icons.send), matching: find.byType(IconButton)),
+    );
+    expect(sendBtn.onPressed, isNull);
+
+    completer.complete('risposta finale');
+    await tester.pumpAndSettle();
+    expect(find.text('Livie sta scrivendo…'), findsNothing);
+    expect(find.text('risposta finale'), findsOneWidget);
+  });
+}
+
+class _DelayedProvider implements AIProvider {
+  _DelayedProvider(this._completer);
+  final Completer<String> _completer;
+  @override
+  Future<String> reply(String userMessage, List<ChatTurn> history) => _completer.future;
 }

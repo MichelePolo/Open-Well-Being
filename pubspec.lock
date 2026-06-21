@@ -118,11 +118,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"
-  flutter_gemma_mediapipe:
+  flutter_gemma_litertlm:
     dependency: "direct main"
     description:
-      name: flutter_gemma_mediapipe
-      sha256: "013dcd69f9d25d090712f385af8e1f8bf24c991388f127a5b44ab9aacfbd8df5"
+      name: flutter_gemma_litertlm
+      sha256: "2a8fff6c6a278e702caae1628af7b0eddfb0f45c76a9cd1a344771082b3ff053"
       url: "https://pub.dev"
     source: hosted
     version: "1.0.2"

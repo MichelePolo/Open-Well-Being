@@ -19,11 +19,15 @@ android {
         applicationId = "com.openwellbeing.open_well_being"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        // flutter_gemma (MediaPipe GenAI) richiede minSdk >= 24.
+        // flutter_gemma richiede minSdk >= 24.
         minSdk = maxOf(24, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // flutter_gemma_litertlm (LiteRT-LM FFI) è solo arm64-v8a.
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
     }
 
     buildTypes {

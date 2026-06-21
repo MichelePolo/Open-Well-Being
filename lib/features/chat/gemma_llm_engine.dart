@@ -3,20 +3,22 @@ import 'package:flutter_gemma/flutter_gemma.dart';
 import 'ai_provider.dart';
 import 'llm_engine.dart';
 
-/// Implementazione reale di [LlmEngine] basata su `flutter_gemma` (MediaPipe).
+/// Implementazione reale di [LlmEngine] basata su `flutter_gemma` (LiteRT-LM).
 ///
-/// DEVICE-ONLY (Task 4): richiede arm64, modello `.task` scaricato da HuggingFace
-/// al primo avvio. Non viene esercitata dai test headless (il default resta
-/// [UnavailableLlmEngine]); l'override avviene in `main.dart`.
+/// DEVICE-ONLY: richiede arm64, modello `.litertlm` (Gemma 3 1B) scaricato da
+/// HuggingFace al primo avvio; il system prompt è iniettato NATIVAMENTE
+/// (`createChat(systemInstruction:)`), non anteposto al messaggio. Non viene
+/// esercitata dai test headless (il default resta [UnavailableLlmEngine]);
+/// l'override avviene in `main.dart`.
 class GemmaLlmEngine implements LlmEngine {
   GemmaLlmEngine({
     this.modelUrl =
-        'https://huggingface.co/litert-community/gemma-3-270m-it/resolve/main/gemma3-270m-it-q8.task',
-    this.modelFilename = 'gemma3-270m-it-q8.task',
+        'https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm',
+    this.modelFilename = 'Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm',
     this.maxTokens = 1024,
   });
 
-  /// URL del file `.task` (Gemma 3 270M) su HuggingFace.
+  /// URL del file `.litertlm` (Gemma 3 1B) su HuggingFace.
   final String modelUrl;
 
   /// Nome file locale, usato per verificare se il modello è già installato.

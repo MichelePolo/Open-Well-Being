@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gemma/flutter_gemma.dart';
-import 'package:flutter_gemma_mediapipe/flutter_gemma_mediapipe.dart';
+import 'package:flutter_gemma_litertlm/flutter_gemma_litertlm.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -23,7 +23,7 @@ Future<void> main() async {
   // i modelli gated è iniettato via --dart-define-from-file=config.json
   // (HUGGINGFACE_TOKEN); mai committato.
   FlutterGemma.initialize(
-    inferenceEngines: const [MediaPipeEngine()],
+    inferenceEngines: const [LiteRtLmEngine()],
     huggingFaceToken: const String.fromEnvironment('HUGGINGFACE_TOKEN'),
   );
   final gemmaEngine = GemmaLlmEngine();
