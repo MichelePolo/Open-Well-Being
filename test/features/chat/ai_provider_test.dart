@@ -18,4 +18,15 @@ void main() {
     expect(livieSystemPrompt.contains('Livie'), true);
     expect(livieSystemPrompt.toLowerCase().contains('cbt'), true);
   });
+
+  test('livieSystemPrompt contiene le clausole di sicurezza obbligatorie', () {
+    final p = livieSystemPrompt.toLowerCase();
+    expect(p.contains('not a doctor') || p.contains('not a doctor,'), true);
+    expect(p, contains('crisis'));
+    expect(p.contains("user's language"), true);              // A4
+    expect(p.contains('diagnos'), true);                       // A5 (diagnose/diagnosis)
+    expect(p.contains('medication') || p.contains('dosage'), true); // A5
+    expect(p.contains('personally identifying') || p.contains('personal information'), true); // A6
+    expect(p.contains('self-harm') || p.contains('suicide'), true);
+  });
 }

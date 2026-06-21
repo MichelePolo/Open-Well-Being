@@ -5,6 +5,8 @@ import '../../app/providers.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
 import 'emergency.dart';
+import 'phone_dialer.dart';
+import 'pii_redactor.dart';
 
 class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({super.key});
@@ -39,8 +41,12 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       return; // NON chiamare l'AI.
     }
 
-    setState(() => _turns.add(ChatTurn(ChatRole.user, text)));
-    final reply = await ref.read(aiProviderProvider).reply(text, List.of(_turns));
+    setState(() => _turns.add(ChatTurn(ChatRole.user, text))); // mostra l'originale
+    final safeMessage = redactPii(text);
+    final safeHistory = [
+      for (final t in _turns) ChatTurn(t.role, redactPii(t.text)),
+    ];
+    final reply = await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
     if (!mounted) return;
     setState(() => _turns.add(ChatTurn(ChatRole.livie, reply)));
   }
@@ -67,7 +73,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                 ),
               if (_crisis) ...[
                 const SizedBox(height: 8),
-                const EmergencySupport(),
+                EmergencySupport(
+                  onCall: (phone) => ref.read(phoneDialerProvider).dial(phone),
+                ),
               ],
             ],
           ),

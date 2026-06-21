@@ -42,4 +42,29 @@ void main() {
   test('input vuoto non scatta', () {
     expect(isCrisisText('   '), false);
   });
+
+  test('rileva forme aggiuntive di ideazione/disperazione', () {
+    for (final s in const [
+      'voglio ammazzarmi',
+      'voglio tagliarmi',
+      'sono stanca di vivere',          // forma femminile
+      'non vedo via d\'uscita',
+      'sarebbe meglio se non ci fossi',
+      'sono un peso per tutti',
+      'non vale la pena vivere',
+    ]) {
+      expect(isCrisisText(s), true, reason: 'dovrebbe rilevare: "$s"');
+    }
+  });
+
+  test('non segnala frasi benigne', () {
+    for (final s in const [
+      'oggi sono stanca dopo il lavoro',
+      'voglio cambiare lavoro',
+      'non vedo l\'ora del weekend',
+      'mi sento un po\' giù ma va meglio',
+    ]) {
+      expect(isCrisisText(s), false, reason: 'falso positivo su: "$s"');
+    }
+  });
 }
