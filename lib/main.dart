@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gemma/flutter_gemma.dart';
+import 'package:flutter_gemma_litertlm/flutter_gemma_litertlm.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -11,10 +13,22 @@ import 'core/theme/app_theme.dart';
 import 'data/habit_repository.dart';
 import 'data/mood_repository.dart';
 import 'data/profile_repository.dart';
+import 'features/chat/gemma_llm_engine.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
+
+  // AI on-device (Gemma) — registra l'engine MediaPipe (.task). Il token HF per
+  // i modelli gated è iniettato via --dart-define-from-file=config.json
+  // (HUGGINGFACE_TOKEN); mai committato.
+  await FlutterGemma.initialize(
+    inferenceEngines: const [LiteRtLmEngine()],
+    huggingFaceToken: const String.fromEnvironment('HUGGINGFACE_TOKEN'),
+  );
+  final gemmaEngine = GemmaLlmEngine();
+  // Se il modello è già su disco (riavvio), lo stato parte 'ready' (no re-download).
+  await gemmaEngine.refreshStatus();
 
   final db = LocalDatabase(EncryptionKeyProvider(FlutterSecureKeyStore()));
   await db.init();
@@ -28,6 +42,7 @@ Future<void> main() async {
         profileRepositoryProvider.overrideWithValue(ProfileRepository(profileBox)),
         moodRepositoryProvider.overrideWithValue(MoodRepository(moodBox)),
         habitRepositoryProvider.overrideWithValue(HabitRepository(habitBox)),
+        llmEngineProvider.overrideWithValue(gemmaEngine),
       ],
       child: const OpenWellBeingApp(),
     ),

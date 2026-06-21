@@ -28,3 +28,6 @@ build/
 .pub-cache/
 .pub/
 *.iml
+
+# Token HuggingFace per il download del modello Gemma — MAI committare.
+config.json

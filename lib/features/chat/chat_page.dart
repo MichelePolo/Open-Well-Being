@@ -17,21 +17,24 @@ class ChatPage extends ConsumerStatefulWidget {
 
 class _ChatPageState extends ConsumerState<ChatPage> {
   final TextEditingController _input = TextEditingController();
+  final ScrollController _scroll = ScrollController();
   final List<ChatTurn> _turns = [];
   bool _crisis = false;
+  bool _generating = false;
 
   @override
   void dispose() {
     _input.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
   Future<void> _send() async {
     final text = _input.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || _generating) return;
     _input.clear();
 
-    // GUARDRAIL: prima di tutto.
+    // GUARDRAIL: prima di tutto, sul testo originale.
     if (isCrisisText(text)) {
       setState(() {
         _turns.add(const ChatTurn(ChatRole.system,
@@ -45,11 +48,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     final safeHistory = [
       for (final t in _turns) ChatTurn(t.role, redactPii(t.text)),
     ];
-    setState(() => _turns.add(ChatTurn(ChatRole.user, text))); // mostra l'originale
+    setState(() {
+      _turns.add(ChatTurn(ChatRole.user, text)); // mostra l'originale
+      _generating = true;
+    });
     final safeMessage = redactPii(text);
-    final reply = await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
-    if (!mounted) return;
-    setState(() => _turns.add(ChatTurn(ChatRole.livie, reply)));
+    try {
+      final reply =
+          await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
+      if (!mounted) return;
+      setState(() => _turns.add(ChatTurn(ChatRole.livie, reply)));
+    } finally {
+      if (mounted) setState(() => _generating = false);
+    }
   }
 
   @override
@@ -58,20 +69,11 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       children: [
         Expanded(
           child: ListView(
+            controller: _scroll,
             padding: const EdgeInsets.all(12),
             children: [
-              for (final t in _turns)
-                Align(
-                  alignment: t.role == ChatRole.user
-                      ? Alignment.centerRight
-                      : Alignment.centerLeft,
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: Text(t.text),
-                    ),
-                  ),
-                ),
+              for (final t in _turns) _MessageBubble(turn: t),
+              if (_generating) const _TypingIndicator(),
               if (_crisis) ...[
                 const SizedBox(height: 8),
                 EmergencySupport(
@@ -81,24 +83,122 @@ class _ChatPageState extends ConsumerState<ChatPage> {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(8),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _input,
-                  decoration: const InputDecoration(
-                    hintText: 'Scrivi a Livie…',
-                    border: OutlineInputBorder(),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _input,
+                    enabled: !_generating,
+                    minLines: 1,
+                    maxLines: 4,
+                    textInputAction: TextInputAction.send,
+                    onSubmitted: (_) => _send(),
+                    decoration: const InputDecoration(
+                      hintText: 'Scrivi a Livie…',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
-              ),
-              IconButton(icon: const Icon(Icons.send), onPressed: _send),
-            ],
+                const SizedBox(width: 4),
+                IconButton(
+                  icon: const Icon(Icons.send),
+                  tooltip: 'Invia',
+                  onPressed: _generating ? null : _send,
+                ),
+              ],
+            ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Bolla di un messaggio: utente a destra (colore primario), Livie a sinistra
+/// (superficie), messaggi di sistema centrati e discreti.
+class _MessageBubble extends StatelessWidget {
+  const _MessageBubble({required this.turn});
+  final ChatTurn turn;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    if (turn.role == ChatRole.system) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 24),
+        child: Text(
+          turn.text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: scheme.onSurfaceVariant,
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+      );
+    }
+
+    final isUser = turn.role == ChatRole.user;
+    final bg = isUser ? scheme.primaryContainer : scheme.surfaceContainerHighest;
+    final fg = isUser ? scheme.onPrimaryContainer : scheme.onSurface;
+    const radius = Radius.circular(16);
+
+    return Align(
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.78,
+        ),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.only(
+            topLeft: radius,
+            topRight: radius,
+            bottomLeft: isUser ? radius : Radius.zero,
+            bottomRight: isUser ? Radius.zero : radius,
+          ),
+        ),
+        child: Text(turn.text, style: TextStyle(color: fg)),
+      ),
+    );
+  }
+}
+
+/// Indicatore "Livie sta scrivendo…" mostrato durante la generazione.
+class _TypingIndicator extends StatelessWidget {
+  const _TypingIndicator();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2, color: scheme.primary),
+            ),
+            const SizedBox(width: 10),
+            const Text('Livie sta scrivendo…'),
+          ],
+        ),
+      ),
     );
   }
 }
