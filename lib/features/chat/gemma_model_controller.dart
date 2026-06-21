@@ -20,7 +20,15 @@ class GemmaModelState {
 
 class GemmaModelController extends Notifier<GemmaModelState> {
   @override
-  GemmaModelState build() => const GemmaModelState();
+  GemmaModelState build() {
+    // Allinea lo stato iniziale all'engine: se il modello è già su disco
+    // (engine.status == ready, impostato all'avvio), evita un nuovo download.
+    final status = ref.read(llmEngineProvider).status;
+    return GemmaModelState(
+      status: status,
+      progress: status == LlmModelStatus.ready ? 1.0 : 0,
+    );
+  }
 
   Future<void> download() async {
     state = state.copyWith(status: LlmModelStatus.downloading, progress: 0);
