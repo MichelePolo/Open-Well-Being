@@ -58,4 +58,17 @@ void main() {
     final entries = [at(DateTime(2026, 6, 19, 9), MoodScore.good)]; // 21 e 20 mancanti
     expect(currentMoodStreak(entries, today), 0);
   });
+
+  test('monthlyMoodAverages: un bucket per mese con media corretta', () {
+    final moods = [
+      MoodEntry(logId: 'a', timestamp: DateTime(2026, 1, 10), moodScore: MoodScore.bad, triggers: const []),     // gen: 1
+      MoodEntry(logId: 'b', timestamp: DateTime(2026, 1, 20), moodScore: MoodScore.neutral, triggers: const []), // gen: 3
+      MoodEntry(logId: 'c', timestamp: DateTime(2026, 3, 5), moodScore: MoodScore.good, triggers: const []),     // mar: 4
+    ];
+    final out = monthlyMoodAverages(moods, DateTime(2026, 1, 1), DateTime(2026, 3, 31));
+    expect(out.length, 3); // gen, feb, mar
+    expect(out[0].average, 2.0); // (1+3)/2
+    expect(out[1].average, isNull); // feb vuoto
+    expect(out[2].average, 4.0); // mar
+  });
 }

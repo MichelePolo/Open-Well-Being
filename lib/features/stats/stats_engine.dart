@@ -42,6 +42,36 @@ List<({DateTime day, double? average})> moodSeries(
   return out;
 }
 
+List<({DateTime day, double? average})> monthlyMoodAverages(
+  List<MoodEntry> entries,
+  DateTime start,
+  DateTime end,
+) {
+  final startMonth = DateTime(start.year, start.month, 1);
+  final endMonth = DateTime(end.year, end.month, 1);
+
+  // Raggruppa i punteggi per chiave-mese (es. "2026-01").
+  final byMonth = <String, List<int>>{};
+  for (final e in entries) {
+    final key = '${e.timestamp.year}-${e.timestamp.month.toString().padLeft(2, '0')}';
+    byMonth.putIfAbsent(key, () => []).add(e.moodScore.value);
+  }
+
+  final out = <({DateTime day, double? average})>[];
+  var current = startMonth;
+  while (!current.isAfter(endMonth)) {
+    final key = '${current.year}-${current.month.toString().padLeft(2, '0')}';
+    final scores = byMonth[key];
+    final avg = (scores == null || scores.isEmpty)
+        ? null
+        : scores.reduce((a, b) => a + b) / scores.length;
+    out.add((day: current, average: avg));
+    // Avanza al primo del mese successivo.
+    current = DateTime(current.year, current.month + 1, 1);
+  }
+  return out;
+}
+
 int currentMoodStreak(List<MoodEntry> entries, DateTime today) {
   final days = entries.map((e) => dateKey(e.timestamp)).toSet();
   var cursor = DateTime(today.year, today.month, today.day);

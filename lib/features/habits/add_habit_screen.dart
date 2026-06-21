@@ -21,10 +21,22 @@ class AddHabitScreen extends ConsumerStatefulWidget {
   ConsumerState<AddHabitScreen> createState() => _AddHabitScreenState();
 }
 
+const Map<int, String> _dayLabels = {
+  1: 'Lun',
+  2: 'Mar',
+  3: 'Mer',
+  4: 'Gio',
+  5: 'Ven',
+  6: 'Sab',
+  7: 'Dom',
+};
+
 class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
   final TextEditingController _title = TextEditingController();
   HabitCategory _category = HabitCategory.mentalHealth;
   bool _reminder = false;
+  bool _custom = false;
+  final Set<int> _days = {};
 
   @override
   void initState() {
@@ -38,14 +50,20 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
     super.dispose();
   }
 
+  bool get _canSave {
+    if (_title.text.trim().isEmpty) return false;
+    if (_custom && _days.isEmpty) return false;
+    return true;
+  }
+
   Future<void> _save() async {
-    if (_title.text.trim().isEmpty) return;
+    if (!_canSave) return;
     final habit = Habit(
       habitId: const Uuid().v4(),
       title: _title.text.trim(),
       category: _category,
-      frequency: HabitFrequency.daily,
-      daysOfWeek: const {},
+      frequency: _custom ? HabitFrequency.custom : HabitFrequency.daily,
+      daysOfWeek: _custom ? Set.of(_days) : const {},
       createdAt: DateTime.now(),
       reminderEnabled: _reminder,
       reminderTime: _reminder ? '09:00' : null,
@@ -88,6 +106,45 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
             ],
           ),
           const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                label: const Text('Tutti i giorni'),
+                selected: !_custom,
+                onSelected: (_) => setState(() {
+                  _custom = false;
+                  _days.clear();
+                }),
+              ),
+              ChoiceChip(
+                label: const Text('Giorni scelti'),
+                selected: _custom,
+                onSelected: (_) => setState(() => _custom = true),
+              ),
+            ],
+          ),
+          if (_custom) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final entry in _dayLabels.entries)
+                  FilterChip(
+                    label: Text(entry.value),
+                    selected: _days.contains(entry.key),
+                    onSelected: (selected) => setState(() {
+                      if (selected) {
+                        _days.add(entry.key);
+                      } else {
+                        _days.remove(entry.key);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 8),
           SwitchListTile(
             title: const Text('Ricevi un promemoria'),
             value: _reminder,
@@ -95,7 +152,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: _title.text.trim().isEmpty ? null : _save,
+            onPressed: _canSave ? _save : null,
             child: const Text('Salva'),
           ),
         ],
