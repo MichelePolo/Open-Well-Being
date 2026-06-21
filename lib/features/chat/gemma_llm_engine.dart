@@ -33,11 +33,49 @@ class GemmaLlmEngine implements LlmEngine {
   @override
   LlmModelStatus get status => _status;
 
-  /// Allinea lo stato al disco: se il modello è già scaricato → ready.
-  /// Da chiamare all'avvio per evitare un nuovo download dopo un riavvio.
+  /// Installa il modello impostandolo come ATTIVO. `install()` è idempotente:
+  /// se il file è già su disco salta il download e aggiorna solo l'attivo —
+  /// risolve un "active model" stale (es. un vecchio `.task` rimasto da build
+  /// precedenti, che con il solo engine LiteRT-LM darebbe
+  /// "No inference engine can handle this model").
+  Future<void> _install({void Function(double)? onProgress}) {
+    // IMPORTANTE: `installModel` NON deduce il formato dall'URL — senza fileType
+    // userebbe il default ModelFileType.task, registrando il nostro `.litertlm`
+    // come `.task` (→ "No inference engine can handle this model"). Va esplicitato.
+    var builder = FlutterGemma.installModel(
+      modelType: ModelType.gemmaIt,
+      fileType: ModelFileType.litertlm,
+    ).fromNetwork(modelUrl);
+    if (onProgress != null) {
+      builder = builder.withProgress((p) => onProgress(p / 100.0));
+    }
+    return builder.install();
+  }
+
+  /// Disinstalla ogni modello diverso dal nostro 1B (es. un vecchio `.task`
+  /// rimasto da build precedenti). Necessario perché `flutter_gemma` ripristina
+  /// l'"active model" persistito al riavvio: finché il file `.task` esiste può
+  /// tornare attivo e — con il solo engine LiteRT-LM — fa fallire l'inferenza
+  /// ("No inference engine can handle this model"). Best-effort.
+  Future<void> _purgeStaleModels() async {
+    try {
+      for (final id in await FlutterGemma.listInstalledModels()) {
+        if (id != modelFilename) {
+          await FlutterGemma.uninstallModel(id);
+        }
+      }
+    } catch (_) {
+      // best-effort: se fallisce, il fallback è il _install() just-in-time.
+    }
+  }
+
+  /// All'avvio: se il modello è già su disco, rimuove i modelli stale e forza il
+  /// 1B come attivo (niente ri-download), poi segna ready.
   Future<void> refreshStatus() async {
     try {
       if (await FlutterGemma.isModelInstalled(modelFilename)) {
+        await _purgeStaleModels();
+        await _install(); // idempotente: nessun download, imposta l'attivo
         _status = LlmModelStatus.ready;
       }
     } catch (_) {
@@ -49,15 +87,10 @@ class GemmaLlmEngine implements LlmEngine {
   Future<void> downloadModel({void Function(double progress)? onProgress}) async {
     _status = LlmModelStatus.downloading;
     try {
-      final already = await FlutterGemma.isModelInstalled(modelFilename);
-      if (!already) {
-        await FlutterGemma.installModel(modelType: ModelType.gemmaIt)
-            .fromNetwork(modelUrl)
-            .withProgress((p) => onProgress?.call(p / 100.0))
-            .install();
-      } else {
-        onProgress?.call(1.0);
-      }
+      await _purgeStaleModels();
+      // Sempre install(): se già presente salta il download ma imposta l'attivo.
+      await _install(onProgress: onProgress);
+      onProgress?.call(1.0);
       _status = LlmModelStatus.ready;
     } catch (_) {
       _status = LlmModelStatus.error;
@@ -65,8 +98,13 @@ class GemmaLlmEngine implements LlmEngine {
     }
   }
 
-  Future<InferenceModel> _activeModel() async =>
-      _model ??= await FlutterGemma.getActiveModel(maxTokens: maxTokens);
+  Future<InferenceModel> _activeModel() async {
+    if (_model != null) return _model!;
+    // Forza il 1B come attivo SUBITO prima di leggerlo: nessun intervallo in cui
+    // la rehydration di flutter_gemma possa rimettere attivo un modello stale.
+    await _install();
+    return _model = await FlutterGemma.getActiveModel(maxTokens: maxTokens);
+  }
 
   @override
   Future<String> generate({
