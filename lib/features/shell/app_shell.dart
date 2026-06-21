@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../chat/chat_page.dart';
 import '../home/home_page.dart';
 import '../learn/library_page.dart';
+import '../settings/settings_page.dart';
 import '../stats/stats_page.dart';
 import 'placeholder_page.dart';
 
@@ -25,7 +26,9 @@ class _AppShellState extends State<AppShell> {
         leading: IconButton(
           icon: const Icon(Icons.person_outline),
           tooltip: 'Profilo',
-          onPressed: () {},
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const SettingsPage()),
+          ),
         ),
         actions: [
           IconButton(

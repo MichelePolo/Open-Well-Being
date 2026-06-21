@@ -11,6 +11,7 @@ class UserProfile {
     required this.notificationsEnabled,
     required this.reminderTime,
     required this.schemaVersion,
+    this.aiProviderId = 'on_device',
   });
 
   final String userId;
@@ -21,6 +22,7 @@ class UserProfile {
   final bool notificationsEnabled;
   final String? reminderTime; // "HH:mm"
   final int schemaVersion;
+  final String aiProviderId;
 
   factory UserProfile.guest() => const UserProfile(
         userId: 'local_user',
@@ -31,6 +33,7 @@ class UserProfile {
         notificationsEnabled: true,
         reminderTime: null,
         schemaVersion: kSchemaVersion,
+        aiProviderId: 'on_device',
       );
 
   UserProfile copyWith({
@@ -40,6 +43,7 @@ class UserProfile {
     DateTime? lastActiveDate,
     bool? notificationsEnabled,
     String? reminderTime,
+    String? aiProviderId,
   }) {
     return UserProfile(
       userId: userId,
@@ -50,6 +54,7 @@ class UserProfile {
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
       reminderTime: reminderTime ?? this.reminderTime,
       schemaVersion: schemaVersion,
+      aiProviderId: aiProviderId ?? this.aiProviderId,
     );
   }
 
@@ -62,6 +67,7 @@ class UserProfile {
         'notificationsEnabled': notificationsEnabled,
         'reminderTime': reminderTime,
         'schemaVersion': schemaVersion,
+        'aiProviderId': aiProviderId,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
@@ -77,5 +83,6 @@ class UserProfile {
         notificationsEnabled: j['notificationsEnabled'] as bool,
         reminderTime: j['reminderTime'] as String?,
         schemaVersion: j['schemaVersion'] as int,
+        aiProviderId: j['aiProviderId'] as String? ?? 'on_device',
       );
 }
