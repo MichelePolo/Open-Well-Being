@@ -13,7 +13,10 @@ import 'core/theme/app_theme.dart';
 import 'data/habit_repository.dart';
 import 'data/mood_repository.dart';
 import 'data/profile_repository.dart';
+import 'core/notifications/local_notification_scheduler.dart';
 import 'features/chat/gemma_llm_engine.dart';
+import 'features/chat/phone_dialer.dart';
+import 'features/chat/url_launcher_phone_dialer.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +33,9 @@ Future<void> main() async {
   // Se il modello è già su disco (riavvio), lo stato parte 'ready' (no re-download).
   await gemmaEngine.refreshStatus();
 
+  // Notifiche locali reali (promemoria abitudini) — init + permesso.
+  final notifications = await LocalNotificationScheduler.create();
+
   final db = LocalDatabase(EncryptionKeyProvider(FlutterSecureKeyStore()));
   await db.init();
   final profileBox = await db.openEncryptedBox(profileBoxName);
@@ -43,6 +49,8 @@ Future<void> main() async {
         moodRepositoryProvider.overrideWithValue(MoodRepository(moodBox)),
         habitRepositoryProvider.overrideWithValue(HabitRepository(habitBox)),
         llmEngineProvider.overrideWithValue(gemmaEngine),
+        notificationSchedulerProvider.overrideWithValue(notifications),
+        phoneDialerProvider.overrideWithValue(const UrlLauncherPhoneDialer()),
       ],
       child: const OpenWellBeingApp(),
     ),
