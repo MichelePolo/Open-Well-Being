@@ -29,7 +29,9 @@ class _StatsPageState extends ConsumerState<StatsPage> {
     final start = statsRangeStart(_range, today);
     final moods = ref.read(moodRepositoryProvider).getInRange(start, today);
     final habits = ref.read(habitRepositoryProvider).getAll();
-    final series = moodSeries(moods, start, today);
+    final series = _range == StatsRange.year
+        ? monthlyMoodAverages(moods, start, today)
+        : moodSeries(moods, start, today);
     final streak = currentMoodStreak(moods, today);
     final insights = [...generateInsights(moods: moods, habits: habits), ...triggerMoodInsights(moods: moods)];
     final hasData = series.any((p) => p.average != null);
