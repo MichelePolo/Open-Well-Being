@@ -1,6 +1,13 @@
-# Progress ledger — Piano 16 (Audio soundscapes reali)
-Branch: worktree-plan-16-audio
+# Progress ledger — Piano 18 (Audio background + lock-screen)
+Branch: worktree-plan-18-audio-bg
 ## Tasks (1 headless; 2 emulatore)
-Task 1 (stop MiniPlayer): complete (a5e9c97..f0dd2b4). 154 verde.
-Task 2 (JustAudioBackend + asset CC0, EMULATORE): complete (f0dd2b4..c8b1ae3). Verificato su emulatore x86_64: play → AudioTrack state:started uid app 22050Hz (dumpsys audio); pausa/UI ok; stop → 0 tracce attive. just_audio.play() NON atteso (loop). File audio generati (pubblico dominio). Headless 154 verde.
+Task 1 (refactor AudioBackend.play(track)): complete (00b113f..75836d0). 155 verde.
+Task 2 (audio_service background+lock-screen, EMULATORE): complete (75836d0..1fb3558). Verificato su emulatore x86_64: MediaSession active=true PLAYING con titolo "Pioggia d'autunno"/Soundscapes + MediaButtonReceiver; notifica media foreground-service (channel com.openwellbeing.audio, category=transport); AudioTrack state:started; in BACKGROUND (home) l'audio continua (position avanza). Headless 155 verde.
 --- TASK 1 (headless) + TASK 2 (emulatore) COMPLETI ---
+
+## Review finale Opus: "Pronto per il merge". Minor/debiti:
+- JustAudioBackend ora dead code (non più referenziato) -> rimuovere o documentare.
+- sync inverso controlli-di-sistema -> PlaybackController in-app deferito (debito UX più visibile).
+- AudioPlayer/handler mai disposti (singleton app-life, tollerabile).
+- lookup {ProcessingState->...}[..]! potenziale crash latente se just_audio aggiunge uno stato.
+- placeholder audio (CC0 curati da finalizzare).
