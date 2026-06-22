@@ -24,7 +24,7 @@ class PlaybackController extends Notifier<PlaybackState> {
   AudioBackend get _backend => ref.read(audioBackendProvider);
 
   Future<void> play(SoundscapeTrack track) async {
-    await _backend.play(track.asset);
+    await _backend.play(track);
     state = PlaybackState(track: track, isPlaying: true);
   }
 
@@ -36,7 +36,7 @@ class PlaybackController extends Notifier<PlaybackState> {
   Future<void> resume() async {
     final track = state.track;
     if (track == null) return;
-    await _backend.play(track.asset);
+    await _backend.play(track);
     state = state.copyWith(isPlaying: true);
   }
 
