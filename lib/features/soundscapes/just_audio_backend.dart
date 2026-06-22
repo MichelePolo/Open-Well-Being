@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:just_audio/just_audio.dart';
 
 import 'audio_backend.dart';
+import 'soundscape_track.dart';
 
 /// Implementazione reale di [AudioBackend] con `just_audio`. Riproduzione in
 /// loop dei soundscapes dal bundle. Verificata su emulatore x86_64.
@@ -16,7 +17,8 @@ class JustAudioBackend implements AudioBackend {
   String? _current;
 
   @override
-  Future<void> play(String source) async {
+  Future<void> play(SoundscapeTrack track) async {
+    final source = track.asset;
     if (_current != source) {
       await _player.setAsset(source);
       await _player.setLoopMode(LoopMode.one);

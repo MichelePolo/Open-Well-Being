@@ -3,11 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:open_well_being/features/soundscapes/audio_backend.dart';
 import 'package:open_well_being/features/soundscapes/playback_controller.dart';
 import 'package:open_well_being/features/soundscapes/soundscape_catalog.dart';
+import 'package:open_well_being/features/soundscapes/soundscape_track.dart';
 
 class _RecordingBackend implements AudioBackend {
   final List<String> events = [];
   @override
-  Future<void> play(String source) async => events.add('play:$source');
+  Future<void> play(SoundscapeTrack track) async => events.add('play:${track.asset}');
   @override
   Future<void> pause() async => events.add('pause');
   @override

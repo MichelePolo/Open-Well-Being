@@ -7,6 +7,7 @@ import 'package:open_well_being/features/soundscapes/soundscape_catalog.dart';
 import 'package:open_well_being/features/soundscapes/soundscape_list.dart';
 
 import 'package:open_well_being/features/soundscapes/audio_backend.dart';
+import 'package:open_well_being/features/soundscapes/soundscape_track.dart';
 
 void main() {
   testWidgets('play di un brano mostra il mini-player col titolo', (tester) async {
@@ -79,7 +80,7 @@ void main() {
 
 class _MockAudioBackend implements AudioBackend {
   @override
-  Future<void> play(String source) async {}
+  Future<void> play(SoundscapeTrack track) async {}
   @override
   Future<void> pause() async {}
   @override

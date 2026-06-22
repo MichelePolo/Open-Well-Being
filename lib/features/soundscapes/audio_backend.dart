@@ -1,5 +1,7 @@
+import 'soundscape_track.dart';
+
 abstract class AudioBackend {
-  Future<void> play(String source);
+  Future<void> play(SoundscapeTrack track);
   Future<void> pause();
   Future<void> stop();
 }
@@ -9,7 +11,7 @@ abstract class AudioBackend {
 class SilentAudioBackend implements AudioBackend {
   const SilentAudioBackend();
   @override
-  Future<void> play(String source) async {}
+  Future<void> play(SoundscapeTrack track) async {}
   @override
   Future<void> pause() async {}
   @override
