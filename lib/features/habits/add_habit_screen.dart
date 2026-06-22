@@ -72,7 +72,13 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
     );
     await ref.read(habitRepositoryProvider).upsert(habit);
     if (_reminder) {
-      await ref.read(notificationSchedulerProvider).scheduleHabitReminder(habit);
+      // Best-effort: una schedulazione di notifica fallita (es. limiti di
+      // piattaforma) NON deve impedire il salvataggio né il ritorno alla Home.
+      try {
+        await ref.read(notificationSchedulerProvider).scheduleHabitReminder(habit);
+      } catch (_) {
+        // ignorato: l'abitudine è già salvata; il promemoria si può riprovare.
+      }
     }
     if (!mounted) return;
     ref.read(refreshTickProvider.notifier).state++;

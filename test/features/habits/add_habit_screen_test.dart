@@ -19,6 +19,15 @@ class _FakeScheduler implements NotificationScheduler {
   Future<void> cancelHabitReminder(String habitId) async {}
 }
 
+/// Simula un fallimento della schedulazione (come capita su alcuni device).
+class _ThrowingScheduler implements NotificationScheduler {
+  @override
+  Future<void> scheduleHabitReminder(Habit habit) async =>
+      throw Exception('schedulazione notifica fallita');
+  @override
+  Future<void> cancelHabitReminder(String habitId) async {}
+}
+
 void main() {
   late Directory tmp;
   late Box<String> box;
@@ -61,6 +70,47 @@ void main() {
     expect(all.first.title, 'Bere acqua');
     expect(all.first.reminderEnabled, true);
     expect(scheduler.scheduled, contains(all.first.habitId));
+  });
+
+  testWidgets('con promemoria: se la schedulazione fallisce, torna comunque alla Home', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(_ThrowingScheduler()),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) => ElevatedButton(
+                onPressed: () => Navigator.of(ctx).push(
+                  MaterialPageRoute(
+                    builder: (_) => const Scaffold(body: AddHabitScreen()),
+                  ),
+                ),
+                child: const Text('apri'),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('apri'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AddHabitScreen), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'Bere acqua');
+      await tester.tap(find.byType(Switch)); // promemoria ON
+      await tester.pump();
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+    });
+
+    // La schermata si è chiusa nonostante la schedulazione fallita...
+    expect(find.byType(AddHabitScreen), findsNothing);
+    // ...e l'abitudine è comunque salvata.
+    expect(HabitRepository(box).getAll().length, 1);
   });
 
   testWidgets('non salva con titolo vuoto', (tester) async {
