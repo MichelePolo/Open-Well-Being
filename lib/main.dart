@@ -1,3 +1,4 @@
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gemma/flutter_gemma.dart';
 import 'package:flutter_gemma_litertlm/flutter_gemma_litertlm.dart';
@@ -17,7 +18,8 @@ import 'core/notifications/local_notification_scheduler.dart';
 import 'features/chat/gemma_llm_engine.dart';
 import 'features/chat/phone_dialer.dart';
 import 'features/chat/url_launcher_phone_dialer.dart';
-import 'features/soundscapes/just_audio_backend.dart';
+import 'features/soundscapes/audio_service_backend.dart';
+import 'features/soundscapes/owb_audio_handler.dart';
 import 'features/soundscapes/playback_controller.dart';
 
 Future<void> main() async {
@@ -38,6 +40,16 @@ Future<void> main() async {
   // Notifiche locali reali (promemoria abitudini) — init + permesso.
   final notifications = await LocalNotificationScheduler.create();
 
+  // Audio in background + lock-screen (foreground service + MediaSession).
+  final audioHandler = await AudioService.init(
+    builder: OwbAudioHandler.new,
+    config: const AudioServiceConfig(
+      androidNotificationChannelId: 'com.openwellbeing.audio',
+      androidNotificationChannelName: 'Soundscapes',
+      androidStopForegroundOnPause: true,
+    ),
+  );
+
   final db = LocalDatabase(EncryptionKeyProvider(FlutterSecureKeyStore()));
   await db.init();
   final profileBox = await db.openEncryptedBox(profileBoxName);
@@ -53,7 +65,7 @@ Future<void> main() async {
         llmEngineProvider.overrideWithValue(gemmaEngine),
         notificationSchedulerProvider.overrideWithValue(notifications),
         phoneDialerProvider.overrideWithValue(const UrlLauncherPhoneDialer()),
-        audioBackendProvider.overrideWithValue(JustAudioBackend()),
+        audioBackendProvider.overrideWithValue(AudioServiceBackend(audioHandler)),
       ],
       child: const OpenWellBeingApp(),
     ),
