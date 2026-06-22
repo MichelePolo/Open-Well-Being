@@ -9,6 +9,7 @@ import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/data/profile_repository.dart';
 import 'package:open_well_being/features/shell/app_shell.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 
 void main() {
   late Directory tmp;
@@ -38,7 +39,12 @@ void main() {
           moodRepositoryProvider.overrideWithValue(repo),
           habitRepositoryProvider.overrideWithValue(habitRepo),
         ],
-        child: const MaterialApp(home: AppShell()),
+        child: const MaterialApp(
+          locale: Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AppShell(),
+        ),
       );
 
   testWidgets('mostra 3 tab e parte dalla Home', (tester) async {
@@ -91,7 +97,12 @@ void main() {
           profileRepositoryProvider
               .overrideWithValue(ProfileRepository(profileBox)),
         ],
-        child: const MaterialApp(home: AppShell()),
+        child: const MaterialApp(
+          locale: Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AppShell(),
+        ),
       ));
       await tester.pump();
       await tester.tap(find.byTooltip('Profilo'));

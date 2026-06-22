@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../chat/chat_page.dart';
 import '../home/home_page.dart';
 import '../learn/library_page.dart';
@@ -17,10 +18,11 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  static const _labels = ['Home', 'Chat', 'Libreria'];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final labels = [l10n.navHome, l10n.navChat, l10n.navLibrary];
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -39,21 +41,21 @@ class _AppShellState extends State<AppShell> {
             ),
           ),
         ],
-        title: Text(_labels[_index]),
+        title: Text(labels[_index]),
       ),
       body: switch (_index) {
         0 => HomePage(onTalkToLivie: () => setState(() => _index = 1)),
         1 => const ChatPage(),
         2 => const LibraryPage(),
-        _ => PlaceholderPage(_labels[_index]),
+        _ => PlaceholderPage(labels[_index]),
       },
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
-          NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Libreria'),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.home_outlined), label: l10n.navHome),
+          NavigationDestination(icon: const Icon(Icons.chat_bubble_outline), label: l10n.navChat),
+          NavigationDestination(icon: const Icon(Icons.menu_book_outlined), label: l10n.navLibrary),
         ],
       ),
     );
