@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'learn_article.dart';
 
 class ArticleReaderPage extends StatelessWidget {
@@ -8,20 +9,21 @@ class ArticleReaderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(article.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            '${learnCategoryLabels[article.category]} · ${article.minutes} min',
+            l10n.contentMeta(learnCategoryLabels[article.category]!, article.minutes),
             style: Theme.of(context).textTheme.labelLarge,
           ),
           const SizedBox(height: 16),
           Text(article.body, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 24),
           Text(
-            'Contenuto educativo, non sostituisce un consiglio medico.',
+            l10n.readerDisclaimer,
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],

@@ -36,3 +36,6 @@ config.json
 android/key.properties
 *.jks
 *.keystore
+
+# worktree/artefatti locali
+.claire/

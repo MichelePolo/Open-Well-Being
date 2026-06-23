@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/features/chat/ai_provider.dart';
 import 'package:open_well_being/features/chat/chat_page.dart';
@@ -39,7 +40,11 @@ class _RecordingDialer implements PhoneDialer {
 void main() {
   Widget harness(_RecordingProvider p) => ProviderScope(
         overrides: [aiProviderProvider.overrideWithValue(p)],
-        child: const MaterialApp(home: Scaffold(body: ChatPage())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
       );
 
   testWidgets('messaggio normale: chiama l\'AI e mostra la risposta', (tester) async {
@@ -70,7 +75,11 @@ void main() {
         aiProviderProvider.overrideWithValue(aiProvider),
         phoneDialerProvider.overrideWithValue(dialer),
       ],
-      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
     ));
     // Trigger a crisis message so EmergencySupport appears.
     await tester.enterText(find.byType(TextField), 'voglio morire');
@@ -87,7 +96,11 @@ void main() {
     final p = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
       overrides: [aiProviderProvider.overrideWithValue(p)],
-      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
     ));
     await tester.enterText(find.byType(TextField), 'scrivimi a mario.rossi@test.it');
     await tester.tap(find.byIcon(Icons.send));
@@ -103,7 +116,11 @@ void main() {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
       overrides: [aiProviderProvider.overrideWithValue(rec)],
-      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
     ));
     await tester.enterText(find.byType(TextField), 'primo');
     await tester.tap(find.byIcon(Icons.send));
@@ -123,7 +140,11 @@ void main() {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
       overrides: [aiProviderProvider.overrideWithValue(rec)],
-      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
     ));
     await tester.enterText(find.byType(TextField), 'scrivimi a mario@test.it');
     await tester.tap(find.byIcon(Icons.send));
@@ -142,7 +163,11 @@ void main() {
     final completer = Completer<AiReply>();
     await tester.pumpWidget(ProviderScope(
       overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer))],
-      child: const MaterialApp(home: Scaffold(body: ChatPage())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: ChatPage())),
     ));
     await tester.enterText(find.byType(TextField), 'ciao');
     await tester.tap(find.byIcon(Icons.send));

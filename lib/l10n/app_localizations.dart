@@ -104,23 +104,653 @@ abstract class AppLocalizations {
   /// **'Open Well-Being'**
   String get appTitle;
 
-  /// Etichetta del tab Home nella barra di navigazione
+  /// No description provided for @navHome.
   ///
   /// In it, this message translates to:
   /// **'Home'**
   String get navHome;
 
-  /// Etichetta del tab Chat nella barra di navigazione
+  /// No description provided for @navChat.
   ///
   /// In it, this message translates to:
   /// **'Chat'**
   String get navChat;
 
-  /// Etichetta del tab Libreria nella barra di navigazione
+  /// No description provided for @navLibrary.
   ///
   /// In it, this message translates to:
   /// **'Libreria'**
   String get navLibrary;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo'**
+  String get navProfile;
+
+  /// No description provided for @navStats.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche'**
+  String get navStats;
+
+  /// No description provided for @save.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get cancel;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua'**
+  String get continueLabel;
+
+  /// No description provided for @close.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiudi'**
+  String get close;
+
+  /// No description provided for @settings.
+  ///
+  /// In it, this message translates to:
+  /// **'Impostazioni'**
+  String get settings;
+
+  /// No description provided for @privacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @appError.
+  ///
+  /// In it, this message translates to:
+  /// **'Errore: {error}'**
+  String appError(Object error);
+
+  /// No description provided for @placeholderContent.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuto: {label}'**
+  String placeholderContent(Object label);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In it, this message translates to:
+  /// **'Ciao 👋'**
+  String get homeGreeting;
+
+  /// No description provided for @homeMoodToday.
+  ///
+  /// In it, this message translates to:
+  /// **'Umore di oggi: {mood} ({time})'**
+  String homeMoodToday(Object mood, Object time);
+
+  /// No description provided for @homeTipOfDay.
+  ///
+  /// In it, this message translates to:
+  /// **'Suggerimento del giorno'**
+  String get homeTipOfDay;
+
+  /// No description provided for @contentMeta.
+  ///
+  /// In it, this message translates to:
+  /// **'{category} · {minutes} min'**
+  String contentMeta(Object category, Object minutes);
+
+  /// No description provided for @tipMeta.
+  ///
+  /// In it, this message translates to:
+  /// **'{title} · {minutes} min'**
+  String tipMeta(Object title, Object minutes);
+
+  /// No description provided for @moodVeryBad.
+  ///
+  /// In it, this message translates to:
+  /// **'Pessimo'**
+  String get moodVeryBad;
+
+  /// No description provided for @moodBad.
+  ///
+  /// In it, this message translates to:
+  /// **'No'**
+  String get moodBad;
+
+  /// No description provided for @moodNeutral.
+  ///
+  /// In it, this message translates to:
+  /// **'Neutro'**
+  String get moodNeutral;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In it, this message translates to:
+  /// **'Buono'**
+  String get moodGood;
+
+  /// No description provided for @moodGreat.
+  ///
+  /// In it, this message translates to:
+  /// **'Fantastico'**
+  String get moodGreat;
+
+  /// No description provided for @moodHowAreYou.
+  ///
+  /// In it, this message translates to:
+  /// **'Come ti senti?'**
+  String get moodHowAreYou;
+
+  /// No description provided for @moodRecorded.
+  ///
+  /// In it, this message translates to:
+  /// **'Umore registrato: {mood}'**
+  String moodRecorded(Object mood);
+
+  /// No description provided for @moodAddDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi dettagli'**
+  String get moodAddDetails;
+
+  /// No description provided for @moodDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'Dettagli'**
+  String get moodDetails;
+
+  /// No description provided for @moodTalkToLivie.
+  ///
+  /// In it, this message translates to:
+  /// **'Vuoi parlarne con Livie? 💬'**
+  String get moodTalkToLivie;
+
+  /// No description provided for @detailsWhatInfluenced.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa ha influito?'**
+  String get detailsWhatInfluenced;
+
+  /// No description provided for @detailsJournalOptional.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario (opzionale)'**
+  String get detailsJournalOptional;
+
+  /// No description provided for @habitCategoryMentalHealth.
+  ///
+  /// In it, this message translates to:
+  /// **'Salute mentale'**
+  String get habitCategoryMentalHealth;
+
+  /// No description provided for @habitCategoryBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Corpo'**
+  String get habitCategoryBody;
+
+  /// No description provided for @habitCategoryProductivity.
+  ///
+  /// In it, this message translates to:
+  /// **'Produttività'**
+  String get habitCategoryProductivity;
+
+  /// No description provided for @habitCategoryRest.
+  ///
+  /// In it, this message translates to:
+  /// **'Riposo'**
+  String get habitCategoryRest;
+
+  /// No description provided for @dayMon.
+  ///
+  /// In it, this message translates to:
+  /// **'Lun'**
+  String get dayMon;
+
+  /// No description provided for @dayTue.
+  ///
+  /// In it, this message translates to:
+  /// **'Mar'**
+  String get dayTue;
+
+  /// No description provided for @dayWed.
+  ///
+  /// In it, this message translates to:
+  /// **'Mer'**
+  String get dayWed;
+
+  /// No description provided for @dayThu.
+  ///
+  /// In it, this message translates to:
+  /// **'Gio'**
+  String get dayThu;
+
+  /// No description provided for @dayFri.
+  ///
+  /// In it, this message translates to:
+  /// **'Ven'**
+  String get dayFri;
+
+  /// No description provided for @daySat.
+  ///
+  /// In it, this message translates to:
+  /// **'Sab'**
+  String get daySat;
+
+  /// No description provided for @daySun.
+  ///
+  /// In it, this message translates to:
+  /// **'Dom'**
+  String get daySun;
+
+  /// No description provided for @habitWhatToMake.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa vuoi far diventare un\'abitudine?'**
+  String get habitWhatToMake;
+
+  /// No description provided for @habitEveryDay.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti i giorni'**
+  String get habitEveryDay;
+
+  /// No description provided for @habitChosenDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorni scelti'**
+  String get habitChosenDays;
+
+  /// No description provided for @habitReceiveReminder.
+  ///
+  /// In it, this message translates to:
+  /// **'Ricevi un promemoria'**
+  String get habitReceiveReminder;
+
+  /// No description provided for @habitReminderAt.
+  ///
+  /// In it, this message translates to:
+  /// **'Promemoria alle {time}'**
+  String habitReminderAt(Object time);
+
+  /// No description provided for @habitPermissionNeeded.
+  ///
+  /// In it, this message translates to:
+  /// **'Per i promemoria serve il permesso notifiche. Abilitalo dalle Impostazioni.'**
+  String get habitPermissionNeeded;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In it, this message translates to:
+  /// **'Impostazioni'**
+  String get openSettings;
+
+  /// No description provided for @habitsYourHabits.
+  ///
+  /// In it, this message translates to:
+  /// **'Le tue abitudini'**
+  String get habitsYourHabits;
+
+  /// No description provided for @habitsTodo.
+  ///
+  /// In it, this message translates to:
+  /// **'Da fare'**
+  String get habitsTodo;
+
+  /// No description provided for @habitsDone.
+  ///
+  /// In it, this message translates to:
+  /// **'Completate'**
+  String get habitsDone;
+
+  /// No description provided for @habitsSectionCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{title} · {count}'**
+  String habitsSectionCount(Object title, Object count);
+
+  /// No description provided for @habitsAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi abitudine'**
+  String get habitsAdd;
+
+  /// No description provided for @libArticles.
+  ///
+  /// In it, this message translates to:
+  /// **'Articoli'**
+  String get libArticles;
+
+  /// No description provided for @libSounds.
+  ///
+  /// In it, this message translates to:
+  /// **'Suoni'**
+  String get libSounds;
+
+  /// No description provided for @libAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti'**
+  String get libAll;
+
+  /// No description provided for @readerDisclaimer.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuto educativo, non sostituisce un consiglio medico.'**
+  String get readerDisclaimer;
+
+  /// No description provided for @miniPlayerStop.
+  ///
+  /// In it, this message translates to:
+  /// **'Ferma'**
+  String get miniPlayerStop;
+
+  /// No description provided for @onbTagline.
+  ///
+  /// In it, this message translates to:
+  /// **'Un\'app per te, gratis al 100% e privata.'**
+  String get onbTagline;
+
+  /// No description provided for @onbStart.
+  ///
+  /// In it, this message translates to:
+  /// **'Inizia'**
+  String get onbStart;
+
+  /// No description provided for @onbWhatToWorkOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Su cosa vuoi lavorare?'**
+  String get onbWhatToWorkOn;
+
+  /// No description provided for @onbSyncTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Vuoi sincronizzare?'**
+  String get onbSyncTitle;
+
+  /// No description provided for @onbSyncBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi creare un account più tardi. I tuoi dati restano sul telefono.'**
+  String get onbSyncBody;
+
+  /// No description provided for @onbContinueGuest.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua come ospite'**
+  String get onbContinueGuest;
+
+  /// No description provided for @onbGoalAnxiety.
+  ///
+  /// In it, this message translates to:
+  /// **'Ansia'**
+  String get onbGoalAnxiety;
+
+  /// No description provided for @onbGoalProcrastination.
+  ///
+  /// In it, this message translates to:
+  /// **'Procrastinazione'**
+  String get onbGoalProcrastination;
+
+  /// No description provided for @onbGoalSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get onbGoalSleep;
+
+  /// No description provided for @onbGoalProductivity.
+  ///
+  /// In it, this message translates to:
+  /// **'Produttività'**
+  String get onbGoalProductivity;
+
+  /// No description provided for @onbGoalAwareness.
+  ///
+  /// In it, this message translates to:
+  /// **'Consapevolezza'**
+  String get onbGoalAwareness;
+
+  /// No description provided for @statsWeek.
+  ///
+  /// In it, this message translates to:
+  /// **'Settimana'**
+  String get statsWeek;
+
+  /// No description provided for @statsMonth.
+  ///
+  /// In it, this message translates to:
+  /// **'Mese'**
+  String get statsMonth;
+
+  /// No description provided for @statsYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Anno'**
+  String get statsYear;
+
+  /// No description provided for @statsProgress.
+  ///
+  /// In it, this message translates to:
+  /// **'Progressi'**
+  String get statsProgress;
+
+  /// No description provided for @statsMoodTrend.
+  ///
+  /// In it, this message translates to:
+  /// **'Andamento dell\'umore'**
+  String get statsMoodTrend;
+
+  /// No description provided for @statsNoData.
+  ///
+  /// In it, this message translates to:
+  /// **'— nessun dato nel periodo'**
+  String get statsNoData;
+
+  /// No description provided for @statsStreak.
+  ///
+  /// In it, this message translates to:
+  /// **'Streak: {days, plural, =1{1 giorno} other{{days} giorni}}'**
+  String statsStreak(int days);
+
+  /// No description provided for @statsInsights.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi insight'**
+  String get statsInsights;
+
+  /// No description provided for @statsKeepLogging.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua a registrare per scoprire le tue tendenze.'**
+  String get statsKeepLogging;
+
+  /// No description provided for @infoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Info sul Progetto'**
+  String get infoTitle;
+
+  /// No description provided for @infoTagline.
+  ///
+  /// In it, this message translates to:
+  /// **'Un\'app gratuita e open-source per il benessere mentale. I tuoi dati restano sul tuo dispositivo: nessun account obbligatorio, nessuna pubblicità, nessun tracciamento.'**
+  String get infoTagline;
+
+  /// No description provided for @infoPrivacyHeading.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy'**
+  String get infoPrivacyHeading;
+
+  /// No description provided for @infoPrivacyBody.
+  ///
+  /// In it, this message translates to:
+  /// **'In modalità ospite i tuoi diari e umori non lasciano mai il telefono.'**
+  String get infoPrivacyBody;
+
+  /// No description provided for @infoImportantHeading.
+  ///
+  /// In it, this message translates to:
+  /// **'Importante'**
+  String get infoImportantHeading;
+
+  /// No description provided for @infoImportantBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Open Well-Being non è un servizio medico né un servizio di emergenza. In caso di crisi, contatta un professionista o i numeri di emergenza.'**
+  String get infoImportantBody;
+
+  /// No description provided for @chatCrisis.
+  ///
+  /// In it, this message translates to:
+  /// **'Sembra che tu stia attraversando un momento molto difficile.'**
+  String get chatCrisis;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi a Livie…'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In it, this message translates to:
+  /// **'Invia'**
+  String get chatSend;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In it, this message translates to:
+  /// **'Livie sta scrivendo…'**
+  String get chatTyping;
+
+  /// No description provided for @settingsLoading.
+  ///
+  /// In it, this message translates to:
+  /// **'Caricamento…'**
+  String get settingsLoading;
+
+  /// No description provided for @settingsGuestMode.
+  ///
+  /// In it, this message translates to:
+  /// **'Modalità: ospite · Obiettivi: {count}'**
+  String settingsGuestMode(Object count);
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In it, this message translates to:
+  /// **'Notifiche'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsAiAssistant.
+  ///
+  /// In it, this message translates to:
+  /// **'Assistente AI'**
+  String get settingsAiAssistant;
+
+  /// No description provided for @settingsAiOnDevice.
+  ///
+  /// In it, this message translates to:
+  /// **'On-device (consigliato)'**
+  String get settingsAiOnDevice;
+
+  /// No description provided for @settingsAiByoKey.
+  ///
+  /// In it, this message translates to:
+  /// **'Usa la mia chiave (BYO)'**
+  String get settingsAiByoKey;
+
+  /// No description provided for @settingsByoWarning.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi messaggi verranno inviati al provider cloud scelto — fuori dal tuo dispositivo.'**
+  String get settingsByoWarning;
+
+  /// No description provided for @settingsModelAbsent.
+  ///
+  /// In it, this message translates to:
+  /// **'Modello non scaricato'**
+  String get settingsModelAbsent;
+
+  /// No description provided for @settingsModelDownloading.
+  ///
+  /// In it, this message translates to:
+  /// **'Download… {pct}%'**
+  String settingsModelDownloading(Object pct);
+
+  /// No description provided for @settingsModelReady.
+  ///
+  /// In it, this message translates to:
+  /// **'Modello pronto'**
+  String get settingsModelReady;
+
+  /// No description provided for @settingsDownloadModel.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica modello AI'**
+  String get settingsDownloadModel;
+
+  /// No description provided for @settingsDownloadSize.
+  ///
+  /// In it, this message translates to:
+  /// **'~2,6 GB · meglio in Wi-Fi'**
+  String get settingsDownloadSize;
+
+  /// No description provided for @settingsInfoProject.
+  ///
+  /// In it, this message translates to:
+  /// **'Info sul Progetto'**
+  String get settingsInfoProject;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta i miei dati'**
+  String get settingsExport;
+
+  /// No description provided for @settingsExported.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati esportati'**
+  String get settingsExported;
+
+  /// No description provided for @settingsExportError.
+  ///
+  /// In it, this message translates to:
+  /// **'Errore durante l\'esportazione'**
+  String get settingsExportError;
+
+  /// No description provided for @settingsDeleteAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Cancella tutti i dati'**
+  String get settingsDeleteAll;
+
+  /// No description provided for @settingsDeleteConfirmBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Questa operazione elimina in modo permanente tutti i tuoi dati. Non è possibile annullare.'**
+  String get settingsDeleteConfirmBody;
+
+  /// No description provided for @settingsDelete.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina'**
+  String get settingsDelete;
+
+  /// No description provided for @settingsDeleted.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti i dati sono stati eliminati'**
+  String get settingsDeleted;
 }
 
 class _AppLocalizationsDelegate

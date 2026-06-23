@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/util/dates.dart';
 import '../../domain/models/mood_entry.dart';
+import '../../l10n/app_localizations.dart';
 import '../habits/add_habit_screen.dart';
 import '../habits/habit_checklist.dart';
 import '../learn/article_reader_page.dart';
@@ -16,6 +17,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     ref.watch(refreshTickProvider);
     final bounds = dayBounds(DateTime.now());
     final todays = ref.watch(moodRepositoryProvider).getInRange(bounds.start, bounds.end);
@@ -26,15 +28,17 @@ class HomePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Ciao 👋', style: Theme.of(context).textTheme.headlineSmall),
+          Text(l10n.homeGreeting, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 16),
           if (latest == null)
             MoodCheckIn(onTalkToLivie: onTalkToLivie)
           else
             Text(
-              'Umore di oggi: ${moodLabels[latest.moodScore]} '
-              '(${latest.timestamp.hour.toString().padLeft(2, '0')}:'
-              '${latest.timestamp.minute.toString().padLeft(2, '0')})',
+              l10n.homeMoodToday(
+                moodLabel(l10n, latest.moodScore),
+                '${latest.timestamp.hour.toString().padLeft(2, '0')}:'
+                '${latest.timestamp.minute.toString().padLeft(2, '0')}',
+              ),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           const SizedBox(height: 24),
@@ -52,8 +56,8 @@ class HomePage extends ConsumerWidget {
             final suggestion = dailySuggestion(DateTime.now());
             return Card(
               child: ListTile(
-                title: const Text('Suggerimento del giorno'),
-                subtitle: Text('${suggestion.title} · ${suggestion.minutes} min'),
+                title: Text(l10n.homeTipOfDay),
+                subtitle: Text(l10n.tipMeta(suggestion.title, suggestion.minutes)),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => ArticleReaderPage(article: suggestion)),
                 ),

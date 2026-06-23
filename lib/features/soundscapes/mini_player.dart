@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'playback_controller.dart';
 
 class MiniPlayer extends ConsumerWidget {
@@ -25,7 +26,7 @@ class MiniPlayer extends ConsumerWidget {
             ),
             IconButton(
               icon: const Icon(Icons.stop),
-              tooltip: 'Ferma',
+              tooltip: AppLocalizations.of(context)!.miniPlayerStop,
               onPressed: ctrl.stop,
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../domain/models/user_profile.dart';
+import '../../l10n/app_localizations.dart';
 import '../chat/gemma_model_controller.dart';
 import '../chat/llm_engine.dart';
 import 'data_portability.dart';
@@ -49,6 +50,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   Future<void> _exportData() async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       final json =
           await ref.read(dataPortabilityProvider).exportToJson();
@@ -56,12 +58,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Dati esportati'),
+          title: Text(l10n.settingsExported),
           content: SingleChildScrollView(child: SelectableText(json)),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Chiudi'),
+              child: Text(l10n.close),
             ),
           ],
         ),
@@ -69,31 +71,29 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Errore durante l\'esportazione')),
+        SnackBar(content: Text(l10n.settingsExportError)),
       );
     }
   }
 
   Future<void> _confirmDeleteAll() async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cancella tutti i dati'),
-        content: const Text(
-          'Questa operazione elimina in modo permanente tutti i tuoi dati. '
-          'Non è possibile annullare.',
-        ),
+        title: Text(l10n.settingsDeleteAll),
+        content: Text(l10n.settingsDeleteConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Annulla'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(ctx).colorScheme.error,
             ),
-            child: const Text('Elimina'),
+            child: Text(l10n.settingsDelete),
           ),
         ],
       ),
@@ -103,15 +103,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (!mounted) return;
     setState(() => _profile = null);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Tutti i dati sono stati eliminati')),
+      SnackBar(content: Text(l10n.settingsDeleted)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final profile = _profile;
     return Scaffold(
-      appBar: AppBar(title: const Text('Impostazioni')),
+      appBar: AppBar(title: Text(l10n.settings)),
       body: ListView(
         children: [
           // Profile summary
@@ -119,15 +120,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             padding: const EdgeInsets.all(16),
             child: Text(
               profile == null
-                  ? 'Caricamento…'
-                  : 'Modalità: ospite · Obiettivi: ${profile.selectedGoals.length}',
+                  ? l10n.settingsLoading
+                  : l10n.settingsGuestMode(profile.selectedGoals.length),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
           const Divider(),
           // Notifications toggle
           SwitchListTile(
-            title: const Text('Notifiche'),
+            title: Text(l10n.settingsNotifications),
             value: profile?.notificationsEnabled ?? true,
             onChanged: profile == null ? null : _toggleNotifications,
           ),
@@ -136,35 +137,33 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Assistente AI',
+              l10n.settingsAiAssistant,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
           RadioGroup<String>(
             groupValue: profile?.aiProviderId ?? 'on_device',
             onChanged: profile == null ? (_) {} : (v) => _selectAiProvider(v!),
-            child: const Column(
+            child: Column(
               children: [
                 RadioListTile<String>(
-                  title: Text('On-device (consigliato)'),
+                  title: Text(l10n.settingsAiOnDevice),
                   value: 'on_device',
                 ),
                 RadioListTile<String>(
-                  title: Text('Usa la mia chiave (BYO)'),
+                  title: Text(l10n.settingsAiByoKey),
                   value: 'byo_key',
                 ),
               ],
             ),
           ),
           if (profile?.aiProviderId == 'byo_key')
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 4, 16, 12),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
               child: Card(
                 child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Text(
-                    'I tuoi messaggi verranno inviati al provider cloud scelto — fuori dal tuo dispositivo.',
-                  ),
+                  padding: const EdgeInsets.all(12),
+                  child: Text(l10n.settingsByoWarning),
                 ),
               ),
             ),
@@ -172,7 +171,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const Divider(),
           // Info page
           ListTile(
-            title: const Text('Info sul Progetto'),
+            title: Text(l10n.settingsInfoProject),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const InfoPage()),
@@ -180,7 +179,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           // Privacy
           ListTile(
-            title: const Text('Privacy'),
+            title: Text(l10n.privacy),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const PrivacyPage()),
@@ -189,15 +188,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const Divider(),
           // Export
           ListTile(
-            title: const Text('Esporta i miei dati'),
+            title: Text(l10n.settingsExport),
             trailing: const Icon(Icons.download_outlined),
             onTap: _profile == null ? null : _exportData,
           ),
           // Delete all
           ListTile(
-            title: const Text(
-              'Cancella tutti i dati',
-              style: TextStyle(color: Colors.red),
+            title: Text(
+              l10n.settingsDeleteAll,
+              style: const TextStyle(color: Colors.red),
             ),
             trailing: const Icon(Icons.delete_forever, color: Colors.red),
             onTap: _profile == null ? null : _confirmDeleteAll,
@@ -211,6 +210,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 class _ModelStatusSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final modelState = ref.watch(gemmaModelControllerProvider);
     final status = modelState.status;
     final progress = modelState.progress;
@@ -219,12 +219,11 @@ class _ModelStatusSection extends ConsumerWidget {
     switch (status) {
       case LlmModelStatus.absent:
       case LlmModelStatus.error:
-        statusLabel = 'Modello non scaricato';
+        statusLabel = l10n.settingsModelAbsent;
       case LlmModelStatus.downloading:
-        final pct = (progress * 100).round();
-        statusLabel = 'Download… $pct%';
+        statusLabel = l10n.settingsModelDownloading((progress * 100).round());
       case LlmModelStatus.ready:
-        statusLabel = 'Modello pronto';
+        statusLabel = l10n.settingsModelReady;
     }
 
     return Padding(
@@ -247,10 +246,10 @@ class _ModelStatusSection extends ConsumerWidget {
               ),
               onPressed: () =>
                   ref.read(gemmaModelControllerProvider.notifier).download(),
-              child: const Text('Scarica modello AI'),
+              child: Text(l10n.settingsDownloadModel),
             ),
             Text(
-              '~2,6 GB · meglio in Wi-Fi',
+              l10n.settingsDownloadSize,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/mood_repository.dart';
@@ -33,6 +34,10 @@ void main() {
       await tester.pumpWidget(ProviderScope(
         overrides: [moodRepositoryProvider.overrideWithValue(repo)],
         child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+
           home: Scaffold(body: AddDetailsScreen(moodScore: MoodScore.no)),
         ),
       ));
@@ -56,6 +61,10 @@ void main() {
       await tester.pumpWidget(ProviderScope(
         overrides: [moodRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('it'),
+
           home: Scaffold(
             body: AddDetailsScreen(moodScore: MoodScore.no, existingLogId: entry.logId),
           ),

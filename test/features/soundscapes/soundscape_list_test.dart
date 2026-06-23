@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:open_well_being/features/soundscapes/mini_player.dart';
 import 'package:open_well_being/features/soundscapes/playback_controller.dart';
 import 'package:open_well_being/features/soundscapes/soundscape_catalog.dart';
@@ -13,6 +14,10 @@ void main() {
   testWidgets('play di un brano mostra il mini-player col titolo', (tester) async {
     await tester.pumpWidget(const ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+
         home: Scaffold(
           body: Column(children: [Expanded(child: SoundscapeList()), MiniPlayer()]),
         ),
@@ -34,6 +39,10 @@ void main() {
   testWidgets('stop button nel mini-player ferma la riproduzione', (tester) async {
     await tester.pumpWidget(const ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+
         home: Scaffold(
           body: Column(children: [Expanded(child: SoundscapeList()), MiniPlayer()]),
         ),

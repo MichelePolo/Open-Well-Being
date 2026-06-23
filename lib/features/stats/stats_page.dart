@@ -3,8 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import 'insight_engine.dart';
 import 'stats_engine.dart';
+
+String _rangeLabel(AppLocalizations l10n, StatsRange r) => switch (r) {
+      StatsRange.week => l10n.statsWeek,
+      StatsRange.month => l10n.statsMonth,
+      StatsRange.year => l10n.statsYear,
+    };
 
 class StatsPage extends ConsumerStatefulWidget {
   const StatsPage({super.key});
@@ -16,14 +23,9 @@ class StatsPage extends ConsumerStatefulWidget {
 class _StatsPageState extends ConsumerState<StatsPage> {
   StatsRange _range = StatsRange.week;
 
-  static const _labels = {
-    StatsRange.week: 'Settimana',
-    StatsRange.month: 'Mese',
-    StatsRange.year: 'Anno',
-  };
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     ref.watch(refreshTickProvider);
     final today = DateTime.now();
     final start = statsRangeStart(_range, today);
@@ -37,7 +39,7 @@ class _StatsPageState extends ConsumerState<StatsPage> {
     final hasData = series.any((p) => p.average != null);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Progressi')),
+      appBar: AppBar(title: Text(l10n.statsProgress)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -46,17 +48,17 @@ class _StatsPageState extends ConsumerState<StatsPage> {
             children: [
               for (final r in StatsRange.values)
                 ChoiceChip(
-                  label: Text(_labels[r]!),
+                  label: Text(_rangeLabel(l10n, r)),
                   selected: _range == r,
                   onSelected: (_) => setState(() => _range = r),
                 ),
             ],
           ),
           const SizedBox(height: 24),
-          Text('Andamento dell\'umore', style: Theme.of(context).textTheme.titleLarge),
+          Text(l10n.statsMoodTrend, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           if (!hasData)
-            const Text('— nessun dato nel periodo')
+            Text(l10n.statsNoData)
           else
             SizedBox(
               height: 120,
@@ -79,12 +81,12 @@ class _StatsPageState extends ConsumerState<StatsPage> {
               ),
             ),
           const SizedBox(height: 24),
-          Text('Streak: $streak giorni', style: Theme.of(context).textTheme.titleMedium),
+          Text(l10n.statsStreak(streak), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 24),
-          Text('I tuoi insight', style: Theme.of(context).textTheme.titleLarge),
+          Text(l10n.statsInsights, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           if (insights.isEmpty)
-            const Text('Continua a registrare per scoprire le tue tendenze.')
+            Text(l10n.statsKeepLogging)
           else
             for (final s in insights)
               Padding(

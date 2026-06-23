@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
@@ -58,7 +59,11 @@ void main() {
           profileRepositoryProvider
               .overrideWithValue(ProfileRepository(profileBox)),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
     });
@@ -76,7 +81,11 @@ void main() {
           profileRepositoryProvider
               .overrideWithValue(ProfileRepository(profileBox)),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
     });
@@ -95,7 +104,11 @@ void main() {
           habitRepositoryProvider
               .overrideWithValue(HabitRepository(habitBox)),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
     });
@@ -114,7 +127,11 @@ void main() {
         overrides: [
           profileRepositoryProvider.overrideWithValue(repo),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -150,7 +167,11 @@ void main() {
               .overrideWithValue(ProfileRepository(profileBox)),
           llmEngineProvider.overrideWithValue(_FakeLlmEngine()),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
       // Let _loadProfile() complete
@@ -196,7 +217,11 @@ void main() {
           habitRepositoryProvider
               .overrideWithValue(HabitRepository(habitBox)),
         ],
-        child: const MaterialApp(home: SettingsPage()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: SettingsPage()),
       ));
       await tester.pump();
       // Let _loadProfile() complete
