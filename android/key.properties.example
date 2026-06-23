@@ -1,0 +1,8 @@
+# Copia in key.properties (gitignored) e compila con i tuoi valori.
+# Genera il keystore con:
+#   keytool -genkeypair -v -keystore owb-release.jks -keyalg RSA -keysize 2048 \
+#     -validity 10000 -alias owb
+storePassword=LA_TUA_PASSWORD_STORE
+keyPassword=LA_TUA_PASSWORD_CHIAVE
+keyAlias=owb
+storeFile=owb-release.jks

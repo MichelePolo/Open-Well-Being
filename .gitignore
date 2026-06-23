@@ -31,3 +31,8 @@ build/
 
 # Token HuggingFace per il download del modello Gemma — MAI committare.
 config.json
+
+# Release signing (segreti — NON committare)
+android/key.properties
+*.jks
+*.keystore
