@@ -26,6 +26,8 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   timezone: ^0.9.4
   url_launcher: ^6.3.1
+  # Deep-link alle impostazioni notifiche dell'app (Piano 26).
+  app_settings: ^5.1.1
   # Audio soundscapes (Piano 16) — riproduzione reale.
   just_audio: ^0.9.42
   # Audio in background + lock-screen (Piano 18).
