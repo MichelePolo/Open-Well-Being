@@ -42,10 +42,36 @@ void main() {
         schemaVersion: kSchemaVersion,
       );
 
+  Habit custom(String id, String title, Set<int> days) => Habit(
+        habitId: id,
+        title: title,
+        category: HabitCategory.body,
+        frequency: HabitFrequency.custom,
+        daysOfWeek: days,
+        createdAt: DateTime.utc(2026, 6, 1),
+        reminderEnabled: false,
+        reminderTime: null,
+        history: const {},
+        schemaVersion: kSchemaVersion,
+      );
+
   Widget harness() => ProviderScope(
         overrides: [habitRepositoryProvider.overrideWithValue(repo)],
         child: const MaterialApp(home: Scaffold(body: HabitChecklist())),
       );
+
+  testWidgets('mostra anche le abitudini con giorni scelti non previsti oggi', (tester) async {
+    // un giorno della settimana diverso da oggi (i "giorni scelti" non devono
+    // più nascondere l'abitudine: valgono solo per i promemoria).
+    final notToday = {DateTime.now().weekday % 7 + 1};
+    await tester.runAsync(() async {
+      await repo.upsert(custom('h3', 'Yoga', notToday));
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+    expect(find.text('Yoga'), findsOneWidget);
+  });
 
   testWidgets('mostra le abitudini di oggi', (tester) async {
     await tester.runAsync(() async {
@@ -57,6 +83,48 @@ void main() {
     await tester.pump();
     expect(find.text('Bere acqua'), findsOneWidget);
     expect(find.text('Meditazione'), findsOneWidget);
+  });
+
+  testWidgets('completate in sezione separata e ingrigita; da fare in evidenza', (tester) async {
+    await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
+      await repo.upsert(daily('h2', 'Meditazione'));
+      await repo.setCompletion('h2', DateTime.now(), true); // completata
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+
+    // due sezioni accordion
+    expect(find.textContaining('Da fare'), findsOneWidget);
+    expect(find.textContaining('Completate'), findsOneWidget);
+    // "Da fare" espansa: la non-completata è visibile
+    expect(find.text('Bere acqua'), findsOneWidget);
+    // "Completate" collassata: la completata appare solo dopo l'espansione
+    expect(find.text('Meditazione'), findsNothing);
+    await tester.tap(find.textContaining('Completate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Meditazione'), findsOneWidget);
+    // ...ed è ingrigita/barrata
+    final completed = tester.widget<Text>(find.text('Meditazione'));
+    expect(completed.style?.decoration, TextDecoration.lineThrough);
+  });
+
+  testWidgets('intestazioni: "Da fare" col colore app, "Completate" ingrigita', (tester) async {
+    await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
+      await repo.upsert(daily('h2', 'Meditazione'));
+      await repo.setCompletion('h2', DateTime.now(), true); // completata
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+
+    final ctx = tester.element(find.byType(HabitChecklist));
+    final scheme = Theme.of(ctx).colorScheme;
+    final disabled = Theme.of(ctx).disabledColor;
+    expect(tester.widget<Text>(find.text('Da fare · 1')).style?.color, scheme.primary);
+    expect(tester.widget<Text>(find.text('Completate · 1')).style?.color, disabled);
   });
 
   testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
