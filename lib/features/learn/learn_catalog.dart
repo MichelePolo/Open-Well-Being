@@ -1,7 +1,9 @@
+import 'exercise_catalog.dart';
 import 'learn_article.dart';
 
-/// Catalogo locale di micro-learning. Contenuti educativi (non clinici),
-/// primo set ampliabile.
+/// Catalogo locale di micro-learning. Contenuti educativi (non clinici).
+/// I primi 4 articoli sono il set introduttivo; seguono i 36 esercizi di
+/// mindfulness (vedi [mindfulnessExercises] e `docs/Mindfullness.md`).
 const List<LearnArticle> learnCatalog = [
   LearnArticle(
     id: 'anx-respiro',
@@ -39,6 +41,8 @@ const List<LearnArticle> learnCatalog = [
     body: 'Per tornare al presente, nota 5 cose che vedi, 4 che senti, 3 che tocchi, '
         '2 che odori, 1 che gusti. È un modo semplice per uscire dal vortice dei pensieri.',
   ),
+  // 36 esercizi di mindfulness (file dedicato).
+  ...mindfulnessExercises,
 ];
 
 /// Articoli, eventualmente filtrati per [category].

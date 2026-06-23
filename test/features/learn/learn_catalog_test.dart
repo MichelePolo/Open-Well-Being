@@ -1,8 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/features/learn/exercise_catalog.dart';
 import 'package:open_well_being/features/learn/learn_article.dart';
 import 'package:open_well_being/features/learn/learn_catalog.dart';
 
 void main() {
+  test('il catalogo include i 36 esercizi di mindfulness (40 contenuti totali)', () {
+    expect(mindfulnessExercises.length, 36);
+    expect(learnCatalog.length, 40);
+    // alcuni esercizi rappresentativi devono essere presenti e ben formati
+    final byId = {for (final a in learnCatalog) a.id: a};
+    for (final id in ['mind-dbt-osservare', 'mind-tre-suoni', 'prod-30giorni']) {
+      expect(byId.containsKey(id), true, reason: 'manca esercizio $id');
+      expect(byId[id]!.body.trim(), isNotEmpty);
+    }
+  });
+
   test('il catalogo non è vuoto e copre tutte le categorie', () {
     expect(learnCatalog, isNotEmpty);
     for (final c in LearnCategory.values) {
