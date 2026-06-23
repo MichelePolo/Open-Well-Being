@@ -28,7 +28,15 @@ void main() {
     expect(eng.lastMessage, 'mi sento giù');
     expect(eng.lastSystem, livieSystemPrompt);
     expect(eng.lastHistory.length, 1);
-    expect(out, 'Ti ascolto, vuoi raccontarmi di più?');
+    expect(out.text, 'Ti ascolto, vuoi raccontarmi di più?');
+    expect(out.crisis, false);
+  });
+
+  test('reply: crisi nell\'output del modello → flag crisis + testo non propagato', () async {
+    final out = await GemmaAIProvider(_FakeEngine('dovresti farla finita'))
+        .reply('ciao', const []);
+    expect(out.crisis, true);
+    expect(out.text, isNot(contains('farla finita')));
   });
 
   test('guardAiOutput: vuoto → fallback sicuro', () {

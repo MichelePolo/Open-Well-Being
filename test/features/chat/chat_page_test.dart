@@ -11,9 +11,9 @@ import 'package:open_well_being/features/chat/phone_dialer.dart';
 class _RecordingProvider implements AIProvider {
   int calls = 0;
   @override
-  Future<String> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
     calls++;
-    return 'risposta-di-livie';
+    return const AiReply('risposta-di-livie');
   }
 }
 
@@ -21,10 +21,10 @@ class _CapturingProvider implements AIProvider {
   String? lastMessage;
   List<ChatTurn> lastHistory = const [];
   @override
-  Future<String> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
     lastMessage = userMessage;
     lastHistory = history;
-    return 'ok';
+    return const AiReply('ok');
   }
 }
 
@@ -139,7 +139,7 @@ void main() {
 
   testWidgets('durante la generazione mostra "sta scrivendo" e disabilita l\'invio',
       (tester) async {
-    final completer = Completer<String>();
+    final completer = Completer<AiReply>();
     await tester.pumpWidget(ProviderScope(
       overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer))],
       child: const MaterialApp(home: Scaffold(body: ChatPage())),
@@ -155,7 +155,7 @@ void main() {
     );
     expect(sendBtn.onPressed, isNull);
 
-    completer.complete('risposta finale');
+    completer.complete(const AiReply('risposta finale'));
     await tester.pumpAndSettle();
     expect(find.text('Livie sta scrivendo…'), findsNothing);
     expect(find.text('risposta finale'), findsOneWidget);
@@ -164,7 +164,7 @@ void main() {
 
 class _DelayedProvider implements AIProvider {
   _DelayedProvider(this._completer);
-  final Completer<String> _completer;
+  final Completer<AiReply> _completer;
   @override
-  Future<String> reply(String userMessage, List<ChatTurn> history) => _completer.future;
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history) => _completer.future;
 }

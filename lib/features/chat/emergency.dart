@@ -29,6 +29,11 @@ const List<EmergencyResource> defaultEmergencyResources = [
     phone: '06 77208977',
     description: 'Supporto per chi è in crisi.',
   ),
+  EmergencyResource(
+    name: 'Telefono Azzurro (minori)',
+    phone: '19696',
+    description: 'Ascolto e aiuto per bambini e adolescenti.',
+  ),
 ];
 
 class EmergencySupport extends StatelessWidget {

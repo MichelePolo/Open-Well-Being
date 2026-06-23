@@ -45,6 +45,26 @@ const List<String> crisisPhrases = [
   'a che serve vivere',
 ];
 
+/// ⚠️ Copertura EN minima (il modello risponde nella lingua dell'utente e l'i18n
+/// è avviato). DA VALIDARE/AMPLIARE clinicamente come il lessico IT. Frasi
+/// multi-parola e inequivocabili per evitare falsi positivi (es. bare "die").
+const List<String> crisisPhrasesEn = [
+  'want to die',
+  'kill myself',
+  'killing myself',
+  'end my life',
+  'end it all',
+  'take my own life',
+  "don't want to live",
+  'do not want to live',
+  'hurt myself',
+  'harm myself',
+  'no reason to live',
+  'better off dead',
+  'want to disappear forever',
+  'commit suicide',
+];
+
 String _foldDiacritics(String s) => s
     .replaceAll('à', 'a').replaceAll('á', 'a')
     .replaceAll('è', 'e').replaceAll('é', 'e')
@@ -59,7 +79,7 @@ String _normalize(String input) =>
 bool isCrisisText(String input) {
   final text = _normalize(input);
   if (text.isEmpty) return false;
-  for (final phrase in crisisPhrases) {
+  for (final phrase in [...crisisPhrases, ...crisisPhrasesEn]) {
     if (text.contains(_foldDiacritics(phrase.toLowerCase()))) return true;
   }
   return false;

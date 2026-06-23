@@ -62,10 +62,11 @@ con chat AI on-device reale. Restano gap di spec, wiring di piattaforma e lavori
 
 ## D. Debiti tecnici & qualità
 
-- 🔴 **Revisione CLINICA professionale del lessico anti-crisi** (`crisisPhrases`) + localizzazione
-  per lingua/paese — vincolante prima di qualsiasi rilascio reale.
-- 🟡 **`guardAiOutput` solo italiano** — il modello risponde "nella lingua dell'utente" ma il
-  controllo di crisi sull'output usa lessico IT → buco di copertura multilingua.
+- 🔴 **SIGN-OFF clinico professionale** del lessico anti-crisi + testi (G1) — vincolante prima del
+  rilascio. Pacchetto pronto: `docs/clinical/crisis-safety-review.md` (audit + checklist + sign-off).
+  Col clinico resta l'espansione del lessico (G6: forme indirette/refusi/slang/metodo) e la verifica numeri.
+- ✅ (Piano 27) Lessico EN base (G2), output-guard che mostra le risorse su crisi nell'output (G3),
+  messaggio di emergenza del prompt nella lingua dell'utente (G4), risorsa minori Telefono Azzurro (G5).
 - 🟡 Qualità 1B limitata (non sempre segue "sei Livie") → mitigabile con modello più grande.
 - 🟡 Minor: `Colors.red` → `colorScheme.error` nel tile "Cancella dati"; `delay(1000ms)` nel
   test delete da sostituire con attesa su condizione; pulsante **stop** nel MiniPlayer.
