@@ -41,13 +41,22 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
   }
 
   /// Sezione accordion (ExpansionTile) per un gruppo di abitudini.
+  /// [headerColor] tinge intestazione e icona (colore app per "Da fare",
+  /// grigio per "Completate" così è subito distinguibile).
   Widget _section(String title, List<Habit> items,
-      {required bool completed, required bool expanded}) {
+      {required bool completed,
+      required bool expanded,
+      required Color headerColor}) {
     return Theme(
       // niente linee divisorie attorno all'ExpansionTile.
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
-        title: Text('$title · ${items.length}'),
+        title: Text(
+          '$title · ${items.length}',
+          style: TextStyle(color: headerColor, fontWeight: FontWeight.w600),
+        ),
+        iconColor: headerColor,
+        collapsedIconColor: headerColor,
         initiallyExpanded: expanded,
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
@@ -66,19 +75,27 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
     final todo = habits.where((h) => h.history[key] != true).toList();
     final done = habits.where((h) => h.history[key] == true).toList();
     final progress = habits.isEmpty ? 0.0 : done.length / habits.length;
+    final theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Le tue abitudini', style: Theme.of(context).textTheme.titleLarge),
+        Text('Le tue abitudini', style: theme.textTheme.titleLarge),
         const SizedBox(height: 8),
         LinearProgressIndicator(value: progress),
         const SizedBox(height: 8),
-        // "Da fare" in evidenza (espansa); "Completate" raccolta e ingrigita.
+        // "Da fare" in evidenza (espansa, colore app); "Completate" raccolta e
+        // ingrigita per distinguerla.
         if (todo.isNotEmpty)
-          _section('Da fare', todo, completed: false, expanded: true),
+          _section('Da fare', todo,
+              completed: false,
+              expanded: true,
+              headerColor: theme.colorScheme.primary),
         if (done.isNotEmpty)
-          _section('Completate', done, completed: true, expanded: false),
+          _section('Completate', done,
+              completed: true,
+              expanded: false,
+              headerColor: theme.disabledColor),
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,

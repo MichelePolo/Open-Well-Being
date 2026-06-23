@@ -110,6 +110,23 @@ void main() {
     expect(completed.style?.decoration, TextDecoration.lineThrough);
   });
 
+  testWidgets('intestazioni: "Da fare" col colore app, "Completate" ingrigita', (tester) async {
+    await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
+      await repo.upsert(daily('h2', 'Meditazione'));
+      await repo.setCompletion('h2', DateTime.now(), true); // completata
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+
+    final ctx = tester.element(find.byType(HabitChecklist));
+    final scheme = Theme.of(ctx).colorScheme;
+    final disabled = Theme.of(ctx).disabledColor;
+    expect(tester.widget<Text>(find.text('Da fare · 1')).style?.color, scheme.primary);
+    expect(tester.widget<Text>(find.text('Completate · 1')).style?.color, disabled);
+  });
+
   testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
     await tester.runAsync(() async {
       await repo.upsert(daily('h1', 'Bere acqua'));
