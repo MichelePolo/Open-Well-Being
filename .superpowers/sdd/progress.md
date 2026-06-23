@@ -1,13 +1,7 @@
-# Progress ledger — Piano 18 (Audio background + lock-screen)
-Branch: worktree-plan-18-audio-bg
-## Tasks (1 headless; 2 emulatore)
-Task 1 (refactor AudioBackend.play(track)): complete (00b113f..75836d0). 155 verde.
-Task 2 (audio_service background+lock-screen, EMULATORE): complete (75836d0..1fb3558). Verificato su emulatore x86_64: MediaSession active=true PLAYING con titolo "Pioggia d'autunno"/Soundscapes + MediaButtonReceiver; notifica media foreground-service (channel com.openwellbeing.audio, category=transport); AudioTrack state:started; in BACKGROUND (home) l'audio continua (position avanza). Headless 155 verde.
---- TASK 1 (headless) + TASK 2 (emulatore) COMPLETI ---
-
-## Review finale Opus: "Pronto per il merge". Minor/debiti:
-- JustAudioBackend ora dead code (non più referenziato) -> rimuovere o documentare.
-- sync inverso controlli-di-sistema -> PlaybackController in-app deferito (debito UX più visibile).
-- AudioPlayer/handler mai disposti (singleton app-life, tollerabile).
-- lookup {ProcessingState->...}[..]! potenziale crash latente se just_audio aggiunge uno stato.
-- placeholder audio (CC0 curati da finalizzare).
+# Progress ledger — Piano 19 (pre-rilascio)
+Branch: worktree-plan-19-prerelease
+## Tasks (1 headless; 2 confezionamento)
+Task 1 (i18n + nome app): complete (417f0e6..9c264ca). 156 verde.
+Task 1 (i18n + nome app): review controller OK (harness non indeboliti, solo locale+delegati). Approvato.
+Task 2 (icona + build distribuzione): complete (9c264ca..d6f5914). Icona generata + flutter_launcher_icons (mipmap rigenerati). abiFilters Gradle inefficaci -> distribuzione via .aab (store per-ABI) o APK --target-platform android-arm64 (166->128MB; resto = lib arm64 Gemma). 156 headless verdi.
+--- TASK 1 + TASK 2 COMPLETI ---
