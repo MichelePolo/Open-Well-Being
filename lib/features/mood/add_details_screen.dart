@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../domain/vocab/trigger_tag.dart';
+import '../../l10n/app_localizations.dart';
 
 class AddDetailsScreen extends ConsumerStatefulWidget {
   const AddDetailsScreen({super.key, required this.moodScore, this.existingLogId});
@@ -48,12 +49,13 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Cosa ha influito?', style: Theme.of(context).textTheme.titleLarge),
+          Text(l10n.detailsWhatInfluenced, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -72,13 +74,13 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
           TextField(
             controller: _note,
             maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Diario (opzionale)',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l10n.detailsJournalOptional,
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 16),
-          FilledButton(onPressed: _save, child: const Text('Salva')),
+          FilledButton(onPressed: _save, child: Text(l10n.save)),
         ],
       ),
     );

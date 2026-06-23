@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/core/notifications/notification_scheduler.dart';
@@ -76,7 +77,11 @@ void main() {
           habitRepositoryProvider.overrideWithValue(repo),
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
-        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: AddHabitScreen())),
       ));
       await tester.enterText(find.byType(TextField), 'Bere acqua');
       await tester.tap(find.text('Corpo'));
@@ -104,6 +109,10 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(_ThrowingScheduler()),
         ],
         child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('it'),
+
           home: Scaffold(
             body: Builder(
               builder: (ctx) => ElevatedButton(
@@ -147,7 +156,11 @@ void main() {
           habitRepositoryProvider.overrideWithValue(repo),
           notificationSchedulerProvider.overrideWithValue(denying),
         ],
-        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: AddHabitScreen())),
       ));
       await tester.tap(find.byType(Switch));
       await tester.pump();
@@ -180,6 +193,10 @@ void main() {
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
         child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('it'),
+
           home: Builder(
             builder: (context) => MediaQuery(
               data: MediaQuery.of(context)
@@ -212,7 +229,11 @@ void main() {
           habitRepositoryProvider.overrideWithValue(repo),
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
-        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: AddHabitScreen())),
       ));
       await tester.enterText(find.byType(TextField), 'Bere acqua');
       await tester.tap(find.byType(Switch)); // promemoria ON
@@ -244,7 +265,11 @@ void main() {
           habitRepositoryProvider.overrideWithValue(repo),
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
-        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: AddHabitScreen())),
       ));
       // nessun titolo inserito
       await tester.tap(find.text('Salva'));
@@ -261,7 +286,11 @@ void main() {
           habitRepositoryProvider.overrideWithValue(repo),
           notificationSchedulerProvider.overrideWithValue(scheduler),
         ],
-        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: AddHabitScreen())),
       ));
       await tester.enterText(find.byType(TextField), 'Meditare');
       await tester.tap(find.text('Giorni scelti'));

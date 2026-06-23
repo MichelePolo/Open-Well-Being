@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/util/dates.dart';
 import '../../domain/models/habit.dart';
+import '../../l10n/app_localizations.dart';
 
 class HabitChecklist extends ConsumerStatefulWidget {
   const HabitChecklist({super.key, this.onAddHabit});
@@ -52,7 +53,7 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
         title: Text(
-          '$title · ${items.length}',
+          AppLocalizations.of(context)!.habitsSectionCount(title, items.length),
           style: TextStyle(color: headerColor, fontWeight: FontWeight.w600),
         ),
         iconColor: headerColor,
@@ -76,23 +77,24 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
     final done = habits.where((h) => h.history[key] == true).toList();
     final progress = habits.isEmpty ? 0.0 : done.length / habits.length;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Le tue abitudini', style: theme.textTheme.titleLarge),
+        Text(l10n.habitsYourHabits, style: theme.textTheme.titleLarge),
         const SizedBox(height: 8),
         LinearProgressIndicator(value: progress),
         const SizedBox(height: 8),
         // "Da fare" in evidenza (espansa, colore app); "Completate" raccolta e
         // ingrigita per distinguerla.
         if (todo.isNotEmpty)
-          _section('Da fare', todo,
+          _section(l10n.habitsTodo, todo,
               completed: false,
               expanded: true,
               headerColor: theme.colorScheme.primary),
         if (done.isNotEmpty)
-          _section('Completate', done,
+          _section(l10n.habitsDone, done,
               completed: true,
               expanded: false,
               headerColor: theme.disabledColor),
@@ -102,7 +104,7 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
           child: TextButton.icon(
             onPressed: widget.onAddHabit,
             icon: const Icon(Icons.add),
-            label: const Text('Aggiungi abitudine'),
+            label: Text(l10n.habitsAdd),
           ),
         ),
       ],

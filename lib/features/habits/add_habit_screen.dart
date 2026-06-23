@@ -6,13 +6,26 @@ import '../../app/providers.dart';
 import '../../domain/models/habit.dart';
 import '../../domain/schema.dart';
 import '../../domain/vocab/habit_enums.dart';
+import '../../l10n/app_localizations.dart';
 
-const Map<HabitCategory, String> habitCategoryLabels = {
-  HabitCategory.mentalHealth: 'Salute mentale',
-  HabitCategory.body: 'Corpo',
-  HabitCategory.productivity: 'Produttività',
-  HabitCategory.rest: 'Riposo',
-};
+/// Etichetta localizzata di una categoria di abitudine.
+String habitCategoryLabel(AppLocalizations l10n, HabitCategory c) => switch (c) {
+      HabitCategory.mentalHealth => l10n.habitCategoryMentalHealth,
+      HabitCategory.body => l10n.habitCategoryBody,
+      HabitCategory.productivity => l10n.habitCategoryProductivity,
+      HabitCategory.rest => l10n.habitCategoryRest,
+    };
+
+/// Etichetta breve localizzata di un giorno (1=lun … 7=dom).
+String dayLabel(AppLocalizations l10n, int weekday) => switch (weekday) {
+      1 => l10n.dayMon,
+      2 => l10n.dayTue,
+      3 => l10n.dayWed,
+      4 => l10n.dayThu,
+      5 => l10n.dayFri,
+      6 => l10n.daySat,
+      _ => l10n.daySun,
+    };
 
 class AddHabitScreen extends ConsumerStatefulWidget {
   const AddHabitScreen({super.key});
@@ -20,16 +33,6 @@ class AddHabitScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<AddHabitScreen> createState() => _AddHabitScreenState();
 }
-
-const Map<int, String> _dayLabels = {
-  1: 'Lun',
-  2: 'Mar',
-  3: 'Mer',
-  4: 'Gio',
-  5: 'Ven',
-  6: 'Sab',
-  7: 'Dom',
-};
 
 class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
   final TextEditingController _title = TextEditingController();
@@ -74,6 +77,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
       setState(() => _reminder = false);
       return;
     }
+    final l10n = AppLocalizations.of(context)!;
     final granted =
         await ref.read(notificationSchedulerProvider).ensurePermission();
     if (!mounted) return;
@@ -83,12 +87,9 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
       setState(() => _reminder = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text(
-            'Per i promemoria serve il permesso notifiche. '
-            'Abilitalo dalle Impostazioni.',
-          ),
+          content: Text(l10n.habitPermissionNeeded),
           action: SnackBarAction(
-            label: 'Impostazioni',
+            label: l10n.openSettings,
             onPressed: () => ref
                 .read(notificationSchedulerProvider)
                 .openNotificationSettings(),
@@ -129,6 +130,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     // Scrollabile: con "Giorni scelti" + tastiera il form supererebbe l'altezza
     // disponibile (RenderFlex overflow) rendendo "Salva" irraggiungibile.
     return SingleChildScrollView(
@@ -138,20 +140,20 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
         children: [
           TextField(
             controller: _title,
-            decoration: const InputDecoration(
-              labelText: 'Cosa vuoi far diventare un\'abitudine?',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l10n.habitWhatToMake,
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             children: [
-              for (final entry in habitCategoryLabels.entries)
+              for (final c in HabitCategory.values)
                 ChoiceChip(
-                  label: Text(entry.value),
-                  selected: _category == entry.key,
-                  onSelected: (_) => setState(() => _category = entry.key),
+                  label: Text(habitCategoryLabel(l10n, c)),
+                  selected: _category == c,
+                  onSelected: (_) => setState(() => _category = c),
                 ),
             ],
           ),
@@ -160,7 +162,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
             spacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('Tutti i giorni'),
+                label: Text(l10n.habitEveryDay),
                 selected: !_custom,
                 onSelected: (_) => setState(() {
                   _custom = false;
@@ -168,7 +170,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
                 }),
               ),
               ChoiceChip(
-                label: const Text('Giorni scelti'),
+                label: Text(l10n.habitChosenDays),
                 selected: _custom,
                 onSelected: (_) => setState(() => _custom = true),
               ),
@@ -179,15 +181,15 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
             Wrap(
               spacing: 8,
               children: [
-                for (final entry in _dayLabels.entries)
+                for (var w = 1; w <= 7; w++)
                   FilterChip(
-                    label: Text(entry.value),
-                    selected: _days.contains(entry.key),
+                    label: Text(dayLabel(l10n, w)),
+                    selected: _days.contains(w),
                     onSelected: (selected) => setState(() {
                       if (selected) {
-                        _days.add(entry.key);
+                        _days.add(w);
                       } else {
-                        _days.remove(entry.key);
+                        _days.remove(w);
                       }
                     }),
                   ),
@@ -196,21 +198,21 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
           ],
           const SizedBox(height: 8),
           SwitchListTile(
-            title: const Text('Ricevi un promemoria'),
+            title: Text(l10n.habitReceiveReminder),
             value: _reminder,
             onChanged: _onReminderChanged,
           ),
           if (_reminder)
             ListTile(
               leading: const Icon(Icons.schedule),
-              title: Text('Promemoria alle ${_fmt(_reminderTime)}'),
+              title: Text(l10n.habitReminderAt(_fmt(_reminderTime))),
               trailing: const Icon(Icons.edit_outlined),
               onTap: _pickTime,
             ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: _canSave ? _save : null,
-            child: const Text('Salva'),
+            child: Text(l10n.save),
           ),
         ],
       ),

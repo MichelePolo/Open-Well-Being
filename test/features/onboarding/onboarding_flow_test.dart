@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/profile_repository.dart';
@@ -29,7 +30,11 @@ void main() {
     await tester.runAsync(() async {
       await tester.pumpWidget(ProviderScope(
         overrides: [profileRepositoryProvider.overrideWithValue(repo)],
-        child: const MaterialApp(home: OnboardingFlow()),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: OnboardingFlow()),
       ));
       await tester.tap(find.text('Inizia'));
       await tester.pump();

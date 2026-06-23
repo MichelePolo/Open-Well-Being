@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'playback_controller.dart';
 import 'soundscape_catalog.dart';
 import 'soundscape_track.dart';
@@ -10,6 +11,7 @@ class SoundscapeList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(playbackControllerProvider);
     final ctrl = ref.read(playbackControllerProvider.notifier);
     return ListView(
@@ -18,7 +20,7 @@ class SoundscapeList extends ConsumerWidget {
           Card(
             child: ListTile(
               title: Text(t.title),
-              subtitle: Text('${soundscapeCategoryLabels[t.category]} · ${t.minutes} min'),
+              subtitle: Text(l10n.contentMeta(soundscapeCategoryLabels[t.category]!, t.minutes)),
               trailing: IconButton(
                 icon: Icon(
                   (state.track?.id == t.id && state.isPlaying)

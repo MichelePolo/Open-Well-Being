@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../l10n/app_localizations.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
 import 'emergency.dart';
@@ -36,9 +37,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
     // GUARDRAIL: prima di tutto, sul testo originale.
     if (isCrisisText(text)) {
+      final l10n = AppLocalizations.of(context)!;
       setState(() {
-        _turns.add(const ChatTurn(ChatRole.system,
-            'Sembra che tu stia attraversando un momento molto difficile.'));
+        _turns.add(ChatTurn(ChatRole.system, l10n.chatCrisis));
         _crisis = true;
       });
       return; // NON chiamare l'AI.
@@ -69,6 +70,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
         Expanded(
@@ -101,16 +103,16 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                     maxLines: 4,
                     textInputAction: TextInputAction.send,
                     onSubmitted: (_) => _send(),
-                    decoration: const InputDecoration(
-                      hintText: 'Scrivi a Livie…',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      hintText: l10n.chatHint,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                 ),
                 const SizedBox(width: 4),
                 IconButton(
                   icon: const Icon(Icons.send),
-                  tooltip: 'Invia',
+                  tooltip: l10n.chatSend,
                   onPressed: _generating ? null : _send,
                 ),
               ],
@@ -199,7 +201,7 @@ class _TypingIndicator extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2, color: scheme.primary),
             ),
             const SizedBox(width: 10),
-            const Text('Livie sta scrivendo…'),
+            Text(AppLocalizations.of(context)!.chatTyping),
           ],
         ),
       ),

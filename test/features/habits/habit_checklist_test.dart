@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/core/util/dates.dart';
@@ -57,7 +58,11 @@ void main() {
 
   Widget harness() => ProviderScope(
         overrides: [habitRepositoryProvider.overrideWithValue(repo)],
-        child: const MaterialApp(home: Scaffold(body: HabitChecklist())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: HabitChecklist())),
       );
 
   testWidgets('mostra anche le abitudini con giorni scelti non previsti oggi', (tester) async {

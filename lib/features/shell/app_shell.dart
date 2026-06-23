@@ -27,7 +27,7 @@ class _AppShellState extends State<AppShell> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.person_outline),
-          tooltip: 'Profilo',
+          tooltip: l10n.navProfile,
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const SettingsPage()),
           ),
@@ -35,7 +35,7 @@ class _AppShellState extends State<AppShell> {
         actions: [
           IconButton(
             icon: const Icon(Icons.insights_outlined),
-            tooltip: 'Statistiche',
+            tooltip: l10n.navStats,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const StatsPage()),
             ),

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/mood_repository.dart';
@@ -28,7 +29,11 @@ void main() {
 
   Widget harness({VoidCallback? onTalk}) => ProviderScope(
         overrides: [moodRepositoryProvider.overrideWithValue(repo)],
-        child: MaterialApp(home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
+        child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('it'),
+home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
       );
 
   testWidgets('tap su uno stato salva un MoodEntry e mostra conferma', (tester) async {

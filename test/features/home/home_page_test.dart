@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
@@ -38,7 +39,11 @@ void main() {
           moodRepositoryProvider.overrideWithValue(repo),
           habitRepositoryProvider.overrideWithValue(habitRepo),
         ],
-        child: const MaterialApp(home: Scaffold(body: HomePage())),
+        child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+home: Scaffold(body: HomePage())),
       );
 
   testWidgets('senza mood di oggi mostra il check-in', (tester) async {
