@@ -21,6 +21,41 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
     setState(() {});
   }
 
+  /// Riga abitudine. Se [completed] il titolo è ingrigito e barrato.
+  Widget _tile(Habit h, {required bool completed}) {
+    final theme = Theme.of(context);
+    return CheckboxListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(
+        h.title,
+        style: completed
+            ? TextStyle(
+                color: theme.disabledColor,
+                decoration: TextDecoration.lineThrough,
+              )
+            : null,
+      ),
+      value: completed,
+      onChanged: (v) => _toggle(h, v ?? false),
+    );
+  }
+
+  /// Sezione accordion (ExpansionTile) per un gruppo di abitudini.
+  Widget _section(String title, List<Habit> items,
+      {required bool completed, required bool expanded}) {
+    return Theme(
+      // niente linee divisorie attorno all'ExpansionTile.
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        title: Text('$title · ${items.length}'),
+        initiallyExpanded: expanded,
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: EdgeInsets.zero,
+        children: [for (final h in items) _tile(h, completed: completed)],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(refreshTickProvider);
@@ -28,8 +63,9 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
     // Mostriamo TUTTE le abitudini, spuntabili ogni giorno. I "giorni scelti"
     // (daysOfWeek) influenzano solo i promemoria, non la visibilità in Home.
     final habits = ref.read(habitRepositoryProvider).getAll();
-    final done = habits.where((h) => h.history[key] == true).length;
-    final progress = habits.isEmpty ? 0.0 : done / habits.length;
+    final todo = habits.where((h) => h.history[key] != true).toList();
+    final done = habits.where((h) => h.history[key] == true).toList();
+    final progress = habits.isEmpty ? 0.0 : done.length / habits.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,12 +74,11 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
         const SizedBox(height: 8),
         LinearProgressIndicator(value: progress),
         const SizedBox(height: 8),
-        for (final h in habits)
-          CheckboxListTile(
-            title: Text(h.title),
-            value: h.history[key] == true,
-            onChanged: (v) => _toggle(h, v ?? false),
-          ),
+        // "Da fare" in evidenza (espansa); "Completate" raccolta e ingrigita.
+        if (todo.isNotEmpty)
+          _section('Da fare', todo, completed: false, expanded: true),
+        if (done.isNotEmpty)
+          _section('Completate', done, completed: true, expanded: false),
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,

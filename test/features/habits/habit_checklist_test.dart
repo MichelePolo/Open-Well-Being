@@ -85,6 +85,31 @@ void main() {
     expect(find.text('Meditazione'), findsOneWidget);
   });
 
+  testWidgets('completate in sezione separata e ingrigita; da fare in evidenza', (tester) async {
+    await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
+      await repo.upsert(daily('h2', 'Meditazione'));
+      await repo.setCompletion('h2', DateTime.now(), true); // completata
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+
+    // due sezioni accordion
+    expect(find.textContaining('Da fare'), findsOneWidget);
+    expect(find.textContaining('Completate'), findsOneWidget);
+    // "Da fare" espansa: la non-completata è visibile
+    expect(find.text('Bere acqua'), findsOneWidget);
+    // "Completate" collassata: la completata appare solo dopo l'espansione
+    expect(find.text('Meditazione'), findsNothing);
+    await tester.tap(find.textContaining('Completate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Meditazione'), findsOneWidget);
+    // ...ed è ingrigita/barrata
+    final completed = tester.widget<Text>(find.text('Meditazione'));
+    expect(completed.style?.decoration, TextDecoration.lineThrough);
+  });
+
   testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
     await tester.runAsync(() async {
       await repo.upsert(daily('h1', 'Bere acqua'));
