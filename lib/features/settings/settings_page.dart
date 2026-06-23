@@ -229,7 +229,7 @@ class _ModelStatusSection extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 4),
               child: LinearProgressIndicator(value: progress),
             ),
-          if (status == LlmModelStatus.absent || status == LlmModelStatus.error)
+          if (status == LlmModelStatus.absent || status == LlmModelStatus.error) ...[
             TextButton(
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
@@ -240,6 +240,11 @@ class _ModelStatusSection extends ConsumerWidget {
                   ref.read(gemmaModelControllerProvider.notifier).download(),
               child: const Text('Scarica modello AI'),
             ),
+            Text(
+              '~2,6 GB · meglio in Wi-Fi',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
     );
