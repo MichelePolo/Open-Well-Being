@@ -38,6 +38,11 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // NB: gli ndk.abiFilters non filtrano le native lib nella build Flutter
+            // (verificato). Per ridurre la distribuzione usare l'App Bundle (.aab):
+            //   flutter build appbundle --release   → lo store consegna per-ABI.
+            // Per un APK sideload arm64-mirato:
+            //   flutter build apk --release --target-platform android-arm64
         }
     }
 }
