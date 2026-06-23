@@ -180,6 +180,10 @@ void main() {
   testWidgets(
       'Cancella tutti i dati mostra dialog di conferma e poi svuota i box',
       (tester) async {
+    // viewport alto: la lista delle impostazioni costruisce anche le voci in fondo
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     await tester.runAsync(() async {
       // Seed a profile so the box is not empty before delete
       await ProfileRepository(profileBox).loadOrCreateGuest();

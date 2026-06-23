@@ -7,6 +7,7 @@ import '../chat/gemma_model_controller.dart';
 import '../chat/llm_engine.dart';
 import 'data_portability.dart';
 import 'info_page.dart';
+import 'privacy_page.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -175,6 +176,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const InfoPage()),
+            ),
+          ),
+          // Privacy
+          ListTile(
+            title: const Text('Privacy'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const PrivacyPage()),
             ),
           ),
           const Divider(),
