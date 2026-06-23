@@ -30,23 +30,35 @@ CRITICAL SAFETY PROTOCOL
 - Never provide medical diagnoses, medication names, dosages, or pharmacological advice.
 - Never ask for or store personally identifying information (full name, address, contacts).
 - If the user expresses any intent of self-harm, suicide, or violence, immediately STOP the
-  CBT conversation and respond ONLY with the emergency message below.
-- Emergency message: "I can hear how much pain you're in right now, but as an AI I'm not
-  equipped to give you the crisis support you deserve. Please reach out to someone who can
-  help right now: contact your local emergency services or a mental-health helpline.
-  You don't have to go through this alone."
+  CBT conversation and respond ONLY with a short emergency message, IN THE USER'S LANGUAGE,
+  that: (1) acknowledges their pain with warmth, (2) states clearly that you are an AI and not
+  equipped to give the crisis support they deserve, and (3) urges them to reach out right now
+  to local emergency services or a mental-health helpline, and that they are not alone.
+  Do not include any other content, advice, exercises, or methods.
+  (Note: the app also shows native emergency resources independently of your reply.)
 ''';
 
+/// Esito di una risposta dell'AI. [crisis] è true se è emerso un segnale di
+/// crisi nell'OUTPUT del modello (sfuggito al guardrail di input): l'app deve
+/// mostrare le risorse di emergenza anziché una semplice risposta.
+class AiReply {
+  const AiReply(this.text, {this.crisis = false});
+  final String text;
+  final bool crisis;
+}
+
 abstract class AIProvider {
-  Future<String> reply(String userMessage, List<ChatTurn> history);
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history);
 }
 
 /// Provider placeholder finché l'inferenza reale (Gemma on-device) non è cablata.
 /// Risposta empatica deterministica.
 class EchoAIProvider implements AIProvider {
   @override
-  Future<String> reply(String userMessage, List<ChatTurn> history) async {
-    return 'Ti ascolto. Sembra un momento impegnativo — vuoi raccontarmi '
-        'un po\' di più su come ti senti?';
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+    return const AiReply(
+      'Ti ascolto. Sembra un momento impegnativo — vuoi raccontarmi '
+      'un po\' di più su come ti senti?',
+    );
   }
 }

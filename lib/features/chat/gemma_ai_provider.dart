@@ -22,12 +22,15 @@ class GemmaAIProvider implements AIProvider {
   final LlmEngine _engine;
 
   @override
-  Future<String> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
     final raw = await _engine.generate(
       system: livieSystemPrompt,
       history: history,
       message: userMessage,
     );
-    return guardAiOutput(raw);
+    // Fail-safe: se il modello stesso emette segnali di crisi (caso sfuggito al
+    // guardrail di input), non propaghiamo il testo e segnaliamo la crisi così
+    // l'app mostra le risorse di emergenza.
+    return AiReply(guardAiOutput(raw), crisis: isCrisisText(raw));
   }
 }

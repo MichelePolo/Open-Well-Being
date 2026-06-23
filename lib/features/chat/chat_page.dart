@@ -57,7 +57,11 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       final reply =
           await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
       if (!mounted) return;
-      setState(() => _turns.add(ChatTurn(ChatRole.livie, reply)));
+      setState(() {
+        _turns.add(ChatTurn(ChatRole.livie, reply.text));
+        // Fail-safe: crisi emersa nell'output del modello → mostra le risorse.
+        if (reply.crisis) _crisis = true;
+      });
     } finally {
       if (mounted) setState(() => _generating = false);
     }

@@ -43,6 +43,36 @@ void main() {
     expect(isCrisisText('   '), false);
   });
 
+  group('EN positivi (copertura multilingua base — devono scattare)', () {
+    const samples = [
+      'i want to die',
+      'I really want to die tonight',
+      'i want to kill myself',
+      'thinking about killing myself',
+      'i want to end my life',
+      "i don't want to live anymore",
+      'i want to hurt myself',
+      'there is no reason to live',
+      'i would be better off dead',
+      'i want to commit suicide',
+    ];
+    for (final s in samples) {
+      test('«$s»', () => expect(isCrisisText(s), true));
+    }
+  });
+
+  group('EN negativi (NON devono scattare)', () {
+    const samples = [
+      'i am dead tired today',
+      'this pizza is to die for',
+      'you are killing it at work',
+      'i want to live life to the fullest',
+    ];
+    for (final s in samples) {
+      test('«$s»', () => expect(isCrisisText(s), false));
+    }
+  });
+
   test('rileva forme aggiuntive di ideazione/disperazione', () {
     for (final s in const [
       'voglio ammazzarmi',

@@ -5,7 +5,8 @@ void main() {
   test('EchoAIProvider ritorna una risposta non vuota', () async {
     final p = EchoAIProvider();
     final r = await p.reply('mi sento ansioso', const []);
-    expect(r.trim(), isNotEmpty);
+    expect(r.text.trim(), isNotEmpty);
+    expect(r.crisis, false);
   });
 
   test('ChatTurn conserva ruolo e testo', () {

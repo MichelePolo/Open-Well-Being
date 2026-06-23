@@ -11,6 +11,14 @@ void main() {
     }
   });
 
+  test('include una risorsa dedicata ai minori (Telefono Azzurro)', () {
+    expect(
+      defaultEmergencyResources
+          .any((r) => r.name.toLowerCase().contains('azzurro')),
+      true,
+    );
+  });
+
   testWidgets('mostra disclaimer, risorse e invoca onCall', (tester) async {
     String? called;
     await tester.pumpWidget(MaterialApp(
