@@ -56,6 +56,32 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
     return true;
   }
 
+  /// Richiede il permesso notifiche "just-in-time" quando l'utente attiva il
+  /// promemoria. Se negato, lo switch torna OFF e un avviso rimanda alle
+  /// Impostazioni (dopo un diniego Android non rimostra il dialog di sistema).
+  Future<void> _onReminderChanged(bool value) async {
+    if (!value) {
+      setState(() => _reminder = false);
+      return;
+    }
+    final granted =
+        await ref.read(notificationSchedulerProvider).ensurePermission();
+    if (!mounted) return;
+    if (granted) {
+      setState(() => _reminder = true);
+    } else {
+      setState(() => _reminder = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Per i promemoria serve il permesso notifiche. '
+            'Abilitalo dalle Impostazioni.',
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _save() async {
     if (!_canSave) return;
     final habit = Habit(
@@ -154,7 +180,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
           SwitchListTile(
             title: const Text('Ricevi un promemoria'),
             value: _reminder,
-            onChanged: (v) => setState(() => _reminder = v),
+            onChanged: _onReminderChanged,
           ),
           const SizedBox(height: 16),
           FilledButton(
