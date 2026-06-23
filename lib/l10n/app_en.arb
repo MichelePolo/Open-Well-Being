@@ -120,5 +120,52 @@
   "settingsDeleteAll": "Delete all data",
   "settingsDeleteConfirmBody": "This permanently deletes all your data. It cannot be undone.",
   "settingsDelete": "Delete",
-  "settingsDeleted": "All data has been deleted"
+  "settingsDeleted": "All data has been deleted",
+
+  "learnCatAnxiety": "Anxiety",
+  "learnCatProductivity": "Productivity",
+  "learnCatSleep": "Sleep",
+  "learnCatMindfulness": "Mindfulness",
+
+  "soundCatSleep": "Sleep",
+  "soundCatFocus": "Focus",
+  "soundCatMeditation": "Meditation",
+
+  "trigWork": "Work",
+  "trigFamily": "Family",
+  "trigRelationships": "Relationships",
+  "trigSleep": "Sleep",
+  "trigHealth": "Health",
+  "trigFinances": "Finances",
+  "trigExercise": "Exercise",
+  "trigSocial": "Social",
+
+  "insightHabitMood": "On days when you complete \"{habit}\", your average mood is higher.",
+  "insightTriggerMood": "When \"{trigger}\" is among the factors, your average mood tends to be lower.",
+
+  "emergencyDisclaimer": "I'm not an emergency service nor a substitute for a doctor. If you're thinking of harming yourself, reach out to someone who can help right away.",
+  "emCall": "Call",
+  "emName112": "Emergency (EU)",
+  "emDesc112": "Single emergency number.",
+  "emDescTelefonoAmico": "A listening line for those feeling alone or in difficulty.",
+  "emDescSamaritans": "Support for those in crisis.",
+  "emDescAzzurro": "Listening and help for children and teens.",
+
+  "privTitle": "Privacy policy",
+  "privUpdated": "Last updated: 2026-06-23 · pre-release draft",
+  "privInBriefH": "In short",
+  "privInBriefB": "Open Well-Being is a local-first app: your data (mood, journal, habits, profile, conversations with the assistant) stays on your device. No mandatory account, no ads, no tracking. The AI assistant runs entirely on the device.",
+  "privDataH": "What data and where",
+  "privDataB": "Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Livie\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.",
+  "privNetH": "Network",
+  "privNetB": "The app works offline. The only network interactions are: the one-time download of the AI model from Hugging Face (a third party that may log technical data such as your IP per its own policy; none of your personal data is included) and opening the dialer to call emergency numbers. The assistant's inference happens locally.",
+  "privNoSaleH": "No profiling, ads, or sale",
+  "privNoSaleB": "We do not profile for advertising, we do not show ads, and we do not sell or share your data with third parties.",
+  "privControlsH": "Your controls",
+  "privControlsB": "You can export your data and delete it entirely (\"Delete all data\") from Settings. Uninstalling the app removes the local data.",
+  "privSecurityH": "Security",
+  "privSecurityB": "Local data is encrypted at rest (AES-256); the key is kept in the system's secure storage. Protecting your device (screen lock, updates) contributes to overall security.",
+  "privMinorsH": "Minors and contacts",
+  "privMinorsB": "The app does not request personal details and is not intended to collect data from minors. For privacy questions, use the contact listed in the project's full policy.",
+  "privFootnote": "This is a summary. The full policy is in the project repository (docs/legal/privacy-policy.md)."
 }

@@ -1,67 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Informativa privacy in-app. Rispecchia `docs/legal/privacy-policy.md`
-/// (sintesi delle sezioni chiave). Local-first: nessun account obbligatorio,
-/// nessun tracciamento, dati cifrati on-device, AI on-device.
+/// (sintesi delle sezioni chiave), localizzata IT/EN.
 class PrivacyPage extends StatelessWidget {
   const PrivacyPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Privacy')),
+      appBar: AppBar(title: Text(l10n.privacy)),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: const [
-          Text('Informativa sulla privacy',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          SizedBox(height: 4),
-          Text('Ultimo aggiornamento: 2026-06-23 · bozza pre-rilascio',
-              style: TextStyle(fontStyle: FontStyle.italic)),
-          SizedBox(height: 16),
-
-          _H('In breve'),
-          Text('Open Well-Being è un\'app local-first: i tuoi dati (umore, diario, '
-              'abitudini, profilo, conversazioni con l\'assistente) restano sul tuo '
-              'dispositivo. Nessun account obbligatorio, nessuna pubblicità, nessun '
-              'tracciamento. L\'assistente AI funziona interamente sul dispositivo.'),
-
-          _H('Quali dati e dove'),
-          Text('Umore e check-in, abitudini, profilo (in modalità ospite: solo gli '
-              'obiettivi), e le conversazioni con "Livie" sono salvati localmente in un '
-              'archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, '
-              'identificativi pubblicitari né dati analitici d\'uso.'),
-
-          _H('Rete'),
-          Text('L\'app funziona offline. Le uniche interazioni di rete sono: il download '
-              'una tantum del modello AI da Hugging Face (un fornitore terzo, che può '
-              'registrare dati tecnici come l\'IP secondo la sua informativa; nessun tuo '
-              'dato personale è incluso), e l\'apertura del dialer per chiamare i numeri '
-              'di emergenza. L\'inferenza dell\'assistente avviene in locale.'),
-
-          _H('Niente profilazione, pubblicità o vendita'),
-          Text('Non profiliamo a fini pubblicitari, non mostriamo annunci e non vendiamo '
-              'né condividiamo i tuoi dati con terzi.'),
-
-          _H('I tuoi controlli'),
-          Text('Puoi esportare i tuoi dati e cancellarli del tutto ("Cancella tutti i '
-              'dati") dalle Impostazioni. Disinstallando l\'app, i dati locali vengono '
-              'rimossi.'),
-
-          _H('Sicurezza'),
-          Text('I dati locali sono cifrati a riposo (AES-256); la chiave è custodita nello '
-              'storage sicuro del sistema. La protezione del dispositivo (blocco schermo, '
-              'aggiornamenti) contribuisce alla sicurezza complessiva.'),
-
-          _H('Minori e contatti'),
-          Text('L\'app non richiede dati anagrafici e non è destinata alla raccolta di '
-              'dati da minori. Per domande sulla privacy, usa il contatto indicato '
-              'nell\'informativa completa del progetto.'),
-
-          SizedBox(height: 16),
-          Text('Questa è una sintesi. L\'informativa completa è nel repository del '
-              'progetto (docs/legal/privacy-policy.md).',
-              style: TextStyle(fontStyle: FontStyle.italic)),
+        children: [
+          Text(l10n.privTitle,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 4),
+          Text(l10n.privUpdated, style: const TextStyle(fontStyle: FontStyle.italic)),
+          const SizedBox(height: 16),
+          _H(l10n.privInBriefH),
+          Text(l10n.privInBriefB),
+          _H(l10n.privDataH),
+          Text(l10n.privDataB),
+          _H(l10n.privNetH),
+          Text(l10n.privNetB),
+          _H(l10n.privNoSaleH),
+          Text(l10n.privNoSaleB),
+          _H(l10n.privControlsH),
+          Text(l10n.privControlsB),
+          _H(l10n.privSecurityH),
+          Text(l10n.privSecurityB),
+          _H(l10n.privMinorsH),
+          Text(l10n.privMinorsB),
+          const SizedBox(height: 16),
+          Text(l10n.privFootnote, style: const TextStyle(fontStyle: FontStyle.italic)),
         ],
       ),
     );

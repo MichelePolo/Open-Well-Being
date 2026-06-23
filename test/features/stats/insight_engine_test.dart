@@ -6,6 +6,7 @@ import 'package:open_well_being/domain/vocab/habit_enums.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
 import 'package:open_well_being/domain/vocab/trigger_tag.dart';
 import 'package:open_well_being/features/stats/insight_engine.dart';
+import 'package:open_well_being/l10n/app_localizations_it.dart';
 
 MoodEntry mood(DateTime d, MoodScore s) =>
     MoodEntry(logId: d.toIso8601String(), timestamp: d, moodScore: s, triggers: const []);
@@ -38,6 +39,7 @@ void main() {
       moods.add(mood(DateTime(2026, 6, i), MoodScore.bad));
     }
     final insights = generateInsights(
+      l10n: AppLocalizationsIt(),
       moods: moods,
       habits: [habitWithDays('Meditazione', history)],
     );
@@ -58,6 +60,7 @@ void main() {
       moods.add(mood(DateTime(2026, 6, i), MoodScore.amazing));
     }
     final insights = generateInsights(
+      l10n: AppLocalizationsIt(),
       moods: moods,
       habits: [habitWithDays('Corsa', history)],
     );
@@ -74,6 +77,7 @@ void main() {
       history['2026-06-0$i'] = true;
     }
     final insights = generateInsights(
+      l10n: AppLocalizationsIt(),
       moods: moods,
       habits: [habitWithDays('Meditazione', history)],
     );
@@ -97,7 +101,7 @@ void main() {
         moodScore: MoodScore.good, triggers: const [TriggerTag.work],
       ));
     }
-    final out = triggerMoodInsights(moods: moods, minSample: 5);
+    final out = triggerMoodInsights(moods: moods, minSample: 5, l10n: AppLocalizationsIt());
     expect(out.any((s) => s.contains('Sonno')), true);
   });
 
@@ -110,6 +114,6 @@ void main() {
       MoodEntry(logId: 'h', timestamp: base.add(const Duration(days: 9)),
           moodScore: MoodScore.good, triggers: const []),
     ];
-    expect(triggerMoodInsights(moods: moods, minSample: 5), isEmpty);
+    expect(triggerMoodInsights(moods: moods, minSample: 5, l10n: AppLocalizationsIt()), isEmpty);
   });
 }
