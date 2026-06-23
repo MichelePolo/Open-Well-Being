@@ -43,9 +43,14 @@ flutter:
   assets:
     - assets/audio/
 
-# Icona app (Piano 19) — `dart run flutter_launcher_icons`.
+# Icona app — `dart run flutter_launcher_icons`.
+# Adaptive icon: la scena va nel BACKGROUND (riempie 108dp edge-to-edge),
+# foreground trasparente → il launcher la maschera a cerchio/squircle full-bleed.
+# image_path resta come fallback legacy (Android < 8).
 flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon.png"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
   min_sdk_android: 24
