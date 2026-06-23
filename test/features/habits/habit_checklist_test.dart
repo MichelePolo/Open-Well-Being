@@ -42,10 +42,36 @@ void main() {
         schemaVersion: kSchemaVersion,
       );
 
+  Habit custom(String id, String title, Set<int> days) => Habit(
+        habitId: id,
+        title: title,
+        category: HabitCategory.body,
+        frequency: HabitFrequency.custom,
+        daysOfWeek: days,
+        createdAt: DateTime.utc(2026, 6, 1),
+        reminderEnabled: false,
+        reminderTime: null,
+        history: const {},
+        schemaVersion: kSchemaVersion,
+      );
+
   Widget harness() => ProviderScope(
         overrides: [habitRepositoryProvider.overrideWithValue(repo)],
         child: const MaterialApp(home: Scaffold(body: HabitChecklist())),
       );
+
+  testWidgets('mostra anche le abitudini con giorni scelti non previsti oggi', (tester) async {
+    // un giorno della settimana diverso da oggi (i "giorni scelti" non devono
+    // più nascondere l'abitudine: valgono solo per i promemoria).
+    final notToday = {DateTime.now().weekday % 7 + 1};
+    await tester.runAsync(() async {
+      await repo.upsert(custom('h3', 'Yoga', notToday));
+      await tester.pumpWidget(harness());
+      await tester.pump();
+    });
+    await tester.pump();
+    expect(find.text('Yoga'), findsOneWidget);
+  });
 
   testWidgets('mostra le abitudini di oggi', (tester) async {
     await tester.runAsync(() async {

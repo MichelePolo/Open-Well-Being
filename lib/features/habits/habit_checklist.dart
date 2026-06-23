@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/util/dates.dart';
 import '../../domain/models/habit.dart';
-import 'habit_rules.dart';
 
 class HabitChecklist extends ConsumerStatefulWidget {
   const HabitChecklist({super.key, this.onAddHabit});
@@ -25,13 +24,10 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
   @override
   Widget build(BuildContext context) {
     ref.watch(refreshTickProvider);
-    final today = DateTime.now();
-    final key = dateKey(today);
-    final habits = ref
-        .read(habitRepositoryProvider)
-        .getAll()
-        .where((h) => habitAppliesOn(h, today))
-        .toList();
+    final key = dateKey(DateTime.now());
+    // Mostriamo TUTTE le abitudini, spuntabili ogni giorno. I "giorni scelti"
+    // (daysOfWeek) influenzano solo i promemoria, non la visibilità in Home.
+    final habits = ref.read(habitRepositoryProvider).getAll();
     final done = habits.where((h) => h.history[key] == true).length;
     final progress = habits.isEmpty ? 0.0 : done / habits.length;
 
