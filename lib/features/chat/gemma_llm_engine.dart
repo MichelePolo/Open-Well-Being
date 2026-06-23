@@ -5,20 +5,21 @@ import 'llm_engine.dart';
 
 /// Implementazione reale di [LlmEngine] basata su `flutter_gemma` (LiteRT-LM).
 ///
-/// DEVICE-ONLY: richiede arm64, modello `.litertlm` (Gemma 3 1B) scaricato da
-/// HuggingFace al primo avvio; il system prompt è iniettato NATIVAMENTE
-/// (`createChat(systemInstruction:)`), non anteposto al messaggio. Non viene
-/// esercitata dai test headless (il default resta [UnavailableLlmEngine]);
-/// l'override avviene in `main.dart`.
+/// DEVICE-ONLY: richiede arm64, modello `.litertlm` (Gemma 4 E2B, ~2,6 GB)
+/// scaricato da HuggingFace al primo avvio; il system prompt è iniettato
+/// NATIVAMENTE (`createChat(systemInstruction:)`), non anteposto al messaggio.
+/// Non viene esercitata dai test headless (il default resta
+/// [UnavailableLlmEngine]); l'override avviene in `main.dart`.
 class GemmaLlmEngine implements LlmEngine {
   GemmaLlmEngine({
     this.modelUrl =
-        'https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm',
-    this.modelFilename = 'Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm',
+        'https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm',
+    this.modelFilename = 'gemma-4-E2B-it.litertlm',
     this.maxTokens = 1024,
   });
 
-  /// URL del file `.litertlm` (Gemma 3 1B) su HuggingFace.
+  /// URL del file `.litertlm` (Gemma 4 E2B) su HuggingFace. La variante mobile
+  /// generica (non `_intel_*`/`-web`) è quella per Android arm64.
   final String modelUrl;
 
   /// Nome file locale, usato per verificare se il modello è già installato.
@@ -52,11 +53,12 @@ class GemmaLlmEngine implements LlmEngine {
     return builder.install();
   }
 
-  /// Disinstalla ogni modello diverso dal nostro 1B (es. un vecchio `.task`
-  /// rimasto da build precedenti). Necessario perché `flutter_gemma` ripristina
-  /// l'"active model" persistito al riavvio: finché il file `.task` esiste può
-  /// tornare attivo e — con il solo engine LiteRT-LM — fa fallire l'inferenza
-  /// ("No inference engine can handle this model"). Best-effort.
+  /// Disinstalla ogni modello diverso da quello attivo (es. il vecchio Gemma 3
+  /// 1B dopo l'upgrade, o un `.task` rimasto da build precedenti). Necessario
+  /// perché `flutter_gemma` ripristina l'"active model" persistito al riavvio:
+  /// finché il vecchio file esiste può tornare attivo e — con il solo engine
+  /// LiteRT-LM — far fallire l'inferenza ("No inference engine can handle this
+  /// model"). Libera anche lo spazio del modello precedente. Best-effort.
   Future<void> _purgeStaleModels() async {
     try {
       for (final id in await FlutterGemma.listInstalledModels()) {
@@ -70,7 +72,7 @@ class GemmaLlmEngine implements LlmEngine {
   }
 
   /// All'avvio: se il modello è già su disco, rimuove i modelli stale e forza il
-  /// 1B come attivo (niente ri-download), poi segna ready.
+  /// modello corrente come attivo (niente ri-download), poi segna ready.
   Future<void> refreshStatus() async {
     try {
       if (await FlutterGemma.isModelInstalled(modelFilename)) {
@@ -100,8 +102,8 @@ class GemmaLlmEngine implements LlmEngine {
 
   Future<InferenceModel> _activeModel() async {
     if (_model != null) return _model!;
-    // Forza il 1B come attivo SUBITO prima di leggerlo: nessun intervallo in cui
-    // la rehydration di flutter_gemma possa rimettere attivo un modello stale.
+    // Forza il modello corrente come attivo SUBITO prima di leggerlo: nessun
+    // intervallo in cui la rehydration di flutter_gemma rimetta attivo uno stale.
     await _install();
     return _model = await FlutterGemma.getActiveModel(maxTokens: maxTokens);
   }

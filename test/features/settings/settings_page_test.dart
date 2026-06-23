@@ -157,9 +157,10 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
       await tester.pump();
 
-      // Initial state: model absent → label + download button visible
+      // Initial state: model absent → label + download button + avviso dimensione
       expect(find.text('Modello non scaricato'), findsOneWidget);
       expect(find.text('Scarica modello AI'), findsOneWidget);
+      expect(find.textContaining('GB'), findsOneWidget); // avviso peso download
       expect(find.text('Modello pronto'), findsNothing);
 
       // Tap download button
