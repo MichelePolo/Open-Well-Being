@@ -14,6 +14,8 @@ import 'package:open_well_being/features/habits/add_habit_screen.dart';
 class _FakeScheduler implements NotificationScheduler {
   final List<String> scheduled = [];
   @override
+  Future<bool> ensurePermission() async => true;
+  @override
   Future<void> scheduleHabitReminder(Habit habit) async => scheduled.add(habit.habitId);
   @override
   Future<void> cancelHabitReminder(String habitId) async {}
@@ -22,8 +24,21 @@ class _FakeScheduler implements NotificationScheduler {
 /// Simula un fallimento della schedulazione (come capita su alcuni device).
 class _ThrowingScheduler implements NotificationScheduler {
   @override
+  Future<bool> ensurePermission() async => true;
+  @override
   Future<void> scheduleHabitReminder(Habit habit) async =>
       throw Exception('schedulazione notifica fallita');
+  @override
+  Future<void> cancelHabitReminder(String habitId) async {}
+}
+
+/// Simula il diniego del permesso notifiche (utente tocca "Non consentire").
+class _DenyingScheduler implements NotificationScheduler {
+  final List<String> scheduled = [];
+  @override
+  Future<bool> ensurePermission() async => false;
+  @override
+  Future<void> scheduleHabitReminder(Habit habit) async => scheduled.add(habit.habitId);
   @override
   Future<void> cancelHabitReminder(String habitId) async {}
 }
@@ -59,6 +74,8 @@ void main() {
       await tester.enterText(find.byType(TextField), 'Bere acqua');
       await tester.tap(find.text('Corpo'));
       await tester.tap(find.byType(Switch));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
       await tester.pump();
       await tester.tap(find.text('Salva'));
       await tester.pump();
@@ -101,6 +118,8 @@ void main() {
       await tester.enterText(find.byType(TextField), 'Bere acqua');
       await tester.tap(find.byType(Switch)); // promemoria ON
       await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
       await tester.tap(find.text('Salva'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -111,6 +130,28 @@ void main() {
     expect(find.byType(AddHabitScreen), findsNothing);
     // ...e l'abitudine è comunque salvata.
     expect(HabitRepository(box).getAll().length, 1);
+  });
+
+  testWidgets('attivando il promemoria senza permesso: switch OFF + avviso', (tester) async {
+    final denying = _DenyingScheduler();
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(denying),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+      ));
+      await tester.tap(find.byType(Switch));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
+    });
+
+    // lo switch è tornato OFF (permesso negato)...
+    expect(tester.widget<Switch>(find.byType(Switch)).value, false);
+    // ...e viene mostrato l'avviso che rimanda al permesso.
+    expect(find.textContaining('permesso notifiche'), findsOneWidget);
   });
 
   testWidgets('non salva con titolo vuoto', (tester) async {

@@ -16,7 +16,9 @@ class LocalNotificationScheduler implements NotificationScheduler {
   static const String _channelId = 'habit_reminders';
   static const String _channelName = 'Promemoria abitudini';
 
-  /// Inizializza timezone, plugin e permesso notifiche (Android 13+).
+  /// Inizializza timezone e plugin. Il permesso notifiche NON è più richiesto
+  /// qui: si chiede "just-in-time" via [ensurePermission] quando l'utente
+  /// attiva un promemoria (vedi `AddHabitScreen`).
   static Future<LocalNotificationScheduler> create() async {
     tzdata.initializeTimeZones();
     _setLocalTimezone();
@@ -26,11 +28,16 @@ class LocalNotificationScheduler implements NotificationScheduler {
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     );
     await plugin.initialize(init);
-    await plugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestNotificationsPermission();
     return LocalNotificationScheduler(plugin);
+  }
+
+  @override
+  Future<bool> ensurePermission() async {
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android == null) return true; // piattaforma senza il gate (es. < Android 13)
+    final granted = await android.requestNotificationsPermission();
+    return granted ?? true;
   }
 
   /// Imposta `tz.local` su una zona con l'offset corrente del device (senza

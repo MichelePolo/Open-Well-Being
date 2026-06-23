@@ -2,6 +2,9 @@ import '../../domain/models/habit.dart';
 import '../../domain/vocab/habit_enums.dart';
 
 abstract class NotificationScheduler {
+  /// Richiede (o verifica) il permesso notifiche, da chiamare "just-in-time"
+  /// quando l'utente attiva un promemoria. Ritorna `true` se concesso.
+  Future<bool> ensurePermission();
   Future<void> scheduleHabitReminder(Habit habit);
   Future<void> cancelHabitReminder(String habitId);
 }
@@ -10,6 +13,9 @@ abstract class NotificationScheduler {
 /// flutter_local_notifications è un follow-up confinato al wiring di piattaforma.
 class NoopNotificationScheduler implements NotificationScheduler {
   const NoopNotificationScheduler();
+
+  @override
+  Future<bool> ensurePermission() async => true;
 
   @override
   Future<void> scheduleHabitReminder(Habit habit) async {}
