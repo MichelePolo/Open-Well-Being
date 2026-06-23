@@ -154,6 +154,51 @@ void main() {
     expect(find.textContaining('permesso notifiche'), findsOneWidget);
   });
 
+  testWidgets('giorni scelti con tastiera aperta: form scrollabile, Salva resta usabile', (tester) async {
+    // Schermo basso + tastiera (viewInsets) → con i chip dei giorni il form
+    // supera l'altezza disponibile: deve scrollare, non andare in overflow.
+    tester.view.physicalSize = const Size(400, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(viewInsets: const EdgeInsets.only(bottom: 260)),
+              child: const Scaffold(body: SafeArea(child: AddHabitScreen())),
+            ),
+          ),
+        ),
+      ));
+      await tester.enterText(find.byType(TextField), 'Meditare');
+      await tester.tap(find.text('Giorni scelti'));
+      await tester.pump();
+      await tester.tap(find.text('Lun'));
+      await tester.pump();
+    });
+
+    // Nessun RenderFlex overflow: il form è scrollabile.
+    expect(tester.takeException(), isNull);
+
+    // "Salva" è raggiungibile (scroll) e salva davvero l'abitudine custom.
+    await tester.runAsync(() async {
+      await tester.ensureVisible(find.text('Salva'));
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    final all = HabitRepository(box).getAll();
+    expect(all.length, 1);
+    expect(all.first.frequency, HabitFrequency.custom);
+    expect(all.first.daysOfWeek, {1});
+  });
+
   testWidgets('non salva con titolo vuoto', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(ProviderScope(

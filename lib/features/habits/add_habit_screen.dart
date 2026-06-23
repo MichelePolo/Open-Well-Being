@@ -113,7 +113,10 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    // Scrollabile: con "Giorni scelti" il form cresce e, a tastiera aperta o su
+    // schermi bassi, supererebbe l'altezza disponibile rendendo "Salva"
+    // irraggiungibile (RenderFlex overflow). Lo scroll lo evita.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
