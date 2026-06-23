@@ -16,6 +16,8 @@ class _FakeScheduler implements NotificationScheduler {
   @override
   Future<bool> ensurePermission() async => true;
   @override
+  Future<void> openNotificationSettings() async {}
+  @override
   Future<void> scheduleHabitReminder(Habit habit) async => scheduled.add(habit.habitId);
   @override
   Future<void> cancelHabitReminder(String habitId) async {}
@@ -26,6 +28,8 @@ class _ThrowingScheduler implements NotificationScheduler {
   @override
   Future<bool> ensurePermission() async => true;
   @override
+  Future<void> openNotificationSettings() async {}
+  @override
   Future<void> scheduleHabitReminder(Habit habit) async =>
       throw Exception('schedulazione notifica fallita');
   @override
@@ -35,8 +39,11 @@ class _ThrowingScheduler implements NotificationScheduler {
 /// Simula il diniego del permesso notifiche (utente tocca "Non consentire").
 class _DenyingScheduler implements NotificationScheduler {
   final List<String> scheduled = [];
+  bool settingsOpened = false;
   @override
   Future<bool> ensurePermission() async => false;
+  @override
+  Future<void> openNotificationSettings() async => settingsOpened = true;
   @override
   Future<void> scheduleHabitReminder(Habit habit) async => scheduled.add(habit.habitId);
   @override
@@ -152,6 +159,82 @@ void main() {
     expect(tester.widget<Switch>(find.byType(Switch)).value, false);
     // ...e viene mostrato l'avviso che rimanda al permesso.
     expect(find.textContaining('permesso notifiche'), findsOneWidget);
+    // ...con un'azione "Impostazioni" che apre le impostazioni notifiche.
+    expect(find.text('Impostazioni'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 750)); // entrata SnackBar
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Impostazioni'));
+      await tester.pump();
+    });
+    expect(denying.settingsOpened, true);
+  });
+
+  testWidgets('giorni scelti con tastiera aperta: form scrollabile, Salva resta usabile', (tester) async {
+    tester.view.physicalSize = const Size(400, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(viewInsets: const EdgeInsets.only(bottom: 260)),
+              child: const Scaffold(body: SafeArea(child: AddHabitScreen())),
+            ),
+          ),
+        ),
+      ));
+      await tester.enterText(find.byType(TextField), 'Meditare');
+      await tester.tap(find.text('Giorni scelti'));
+      await tester.pump();
+      await tester.tap(find.text('Lun'));
+      await tester.pump();
+    });
+    expect(tester.takeException(), isNull); // niente RenderFlex overflow
+    await tester.runAsync(() async {
+      await tester.ensureVisible(find.text('Salva'));
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    expect(HabitRepository(box).getAll().length, 1);
+  });
+
+  testWidgets('promemoria: mostra l\'orario e permette di sceglierlo', (tester) async {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          habitRepositoryProvider.overrideWithValue(repo),
+          notificationSchedulerProvider.overrideWithValue(scheduler),
+        ],
+        child: const MaterialApp(home: Scaffold(body: AddHabitScreen())),
+      ));
+      await tester.enterText(find.byType(TextField), 'Bere acqua');
+      await tester.tap(find.byType(Switch)); // promemoria ON
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await tester.pump();
+    });
+    // riga orario con default 09:00
+    expect(find.textContaining('09:00'), findsOneWidget);
+    // apre il time picker e conferma (mantiene 09:00)
+    await tester.tap(find.textContaining('09:00'));
+    await tester.pumpAndSettle();
+    expect(find.text('OK'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    // salva: l'orario scelto viene persistito
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Salva'));
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    expect(HabitRepository(box).getAll().first.reminderTime, '09:00');
   });
 
   testWidgets('non salva con titolo vuoto', (tester) async {

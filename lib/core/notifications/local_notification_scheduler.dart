@@ -1,3 +1,4 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -39,6 +40,10 @@ class LocalNotificationScheduler implements NotificationScheduler {
     final granted = await android.requestNotificationsPermission();
     return granted ?? true;
   }
+
+  @override
+  Future<void> openNotificationSettings() =>
+      AppSettings.openAppSettings(type: AppSettingsType.notification);
 
   /// Imposta `tz.local` su una zona con l'offset corrente del device (senza
   /// plugin nativi). Sufficiente per schedulare i promemoria all'ora locale;
