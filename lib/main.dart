@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'app/app_root.dart';
 import 'app/providers.dart';
+import 'l10n/app_localizations.dart';
 import 'core/security/encryption_key_provider.dart';
 import 'core/security/secure_key_store.dart';
 import 'core/storage/local_database.dart';
@@ -78,7 +79,9 @@ class OpenWellBeingApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Open Well-Being',
+      onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildAppTheme(),
       home: const AppRoot(),
     );

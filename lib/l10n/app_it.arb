@@ -1,0 +1,19 @@
+{
+  "@@locale": "it",
+  "appTitle": "Open Well-Being",
+  "@appTitle": {
+    "description": "Titolo dell'applicazione"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Etichetta del tab Home nella barra di navigazione"
+  },
+  "navChat": "Chat",
+  "@navChat": {
+    "description": "Etichetta del tab Chat nella barra di navigazione"
+  },
+  "navLibrary": "Libreria",
+  "@navLibrary": {
+    "description": "Etichetta del tab Libreria nella barra di navigazione"
+  }
+}

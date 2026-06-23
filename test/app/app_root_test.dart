@@ -8,6 +8,7 @@ import 'package:open_well_being/app/app_root.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
+import 'package:open_well_being/l10n/app_localizations.dart';
 
 void main() {
   late Directory tmp;
@@ -37,7 +38,12 @@ void main() {
         moodRepositoryProvider.overrideWithValue(repo),
         habitRepositoryProvider.overrideWithValue(habitRepo),
       ],
-      child: const MaterialApp(home: AppRoot()),
+      child: const MaterialApp(
+        locale: Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AppRoot(),
+      ),
     ));
     // prima pump: stato loading; seconda pump: FutureProvider risolto
     await tester.pump();
@@ -52,7 +58,12 @@ void main() {
         moodRepositoryProvider.overrideWithValue(repo),
         habitRepositoryProvider.overrideWithValue(habitRepo),
       ],
-      child: const MaterialApp(home: AppRoot()),
+      child: const MaterialApp(
+        locale: Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AppRoot(),
+      ),
     ));
     // prima pump: stato loading; seconda pump: FutureProvider risolto
     await tester.pump();
