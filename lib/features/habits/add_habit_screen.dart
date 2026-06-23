@@ -35,8 +35,18 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
   final TextEditingController _title = TextEditingController();
   HabitCategory _category = HabitCategory.mentalHealth;
   bool _reminder = false;
+  TimeOfDay _reminderTime = const TimeOfDay(hour: 9, minute: 0);
   bool _custom = false;
   final Set<int> _days = {};
+
+  String _fmt(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  Future<void> _pickTime() async {
+    final picked =
+        await showTimePicker(context: context, initialTime: _reminderTime);
+    if (picked != null && mounted) setState(() => _reminderTime = picked);
+  }
 
   @override
   void initState() {
@@ -72,10 +82,16 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
     } else {
       setState(() => _reminder = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
+        SnackBar(
+          content: const Text(
             'Per i promemoria serve il permesso notifiche. '
             'Abilitalo dalle Impostazioni.',
+          ),
+          action: SnackBarAction(
+            label: 'Impostazioni',
+            onPressed: () => ref
+                .read(notificationSchedulerProvider)
+                .openNotificationSettings(),
           ),
         ),
       );
@@ -92,7 +108,7 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
       daysOfWeek: _custom ? Set.of(_days) : const {},
       createdAt: DateTime.now(),
       reminderEnabled: _reminder,
-      reminderTime: _reminder ? '09:00' : null,
+      reminderTime: _reminder ? _fmt(_reminderTime) : null,
       history: const {},
       schemaVersion: kSchemaVersion,
     );
@@ -113,7 +129,9 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    // Scrollabile: con "Giorni scelti" + tastiera il form supererebbe l'altezza
+    // disponibile (RenderFlex overflow) rendendo "Salva" irraggiungibile.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,6 +200,13 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
             value: _reminder,
             onChanged: _onReminderChanged,
           ),
+          if (_reminder)
+            ListTile(
+              leading: const Icon(Icons.schedule),
+              title: Text('Promemoria alle ${_fmt(_reminderTime)}'),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: _pickTime,
+            ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: _canSave ? _save : null,

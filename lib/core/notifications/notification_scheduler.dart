@@ -5,6 +5,11 @@ abstract class NotificationScheduler {
   /// Richiede (o verifica) il permesso notifiche, da chiamare "just-in-time"
   /// quando l'utente attiva un promemoria. Ritorna `true` se concesso.
   Future<bool> ensurePermission();
+
+  /// Apre le impostazioni di sistema delle notifiche dell'app (per riabilitare
+  /// il permesso dopo un diniego, quando il dialog non viene più mostrato).
+  Future<void> openNotificationSettings();
+
   Future<void> scheduleHabitReminder(Habit habit);
   Future<void> cancelHabitReminder(String habitId);
 }
@@ -16,6 +21,9 @@ class NoopNotificationScheduler implements NotificationScheduler {
 
   @override
   Future<bool> ensurePermission() async => true;
+
+  @override
+  Future<void> openNotificationSettings() async {}
 
   @override
   Future<void> scheduleHabitReminder(Habit habit) async {}
