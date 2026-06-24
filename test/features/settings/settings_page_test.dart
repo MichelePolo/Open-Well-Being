@@ -237,8 +237,10 @@ home: SettingsPage()),
       // Tap confirm and let async deleteAll complete
       await tester.tap(find.text('Elimina'));
       await tester.pump();
-      // Give real time for the showDialog Future to resolve and deleteAll() to complete
-      await Future<void>.delayed(const Duration(milliseconds: 1000));
+      // Attesa basata su condizione: deleteAll è async (niente delay fisso).
+      for (var i = 0; i < 100 && profileBox.isNotEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
       await tester.pump();
 
       // Boxes should be empty after deleteAll (check inside runAsync where real async completed)
