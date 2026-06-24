@@ -193,5 +193,7 @@
   "homeMoodQuestionAnon": "How are you feeling today?",
   "detailsTriggersTitle": "Today's influencing factors (triggers)",
   "detailsJournalTitle": "Free journal (write without limits)",
-  "detailsJournalHint": "Write freely about how you feel… Your thoughts stay private on your device."
+  "detailsJournalHint": "Write freely about how you feel… Your thoughts stay private on your device.",
+  "navDiary": "Diary",
+  "diaryEmpty": "Your entries will appear here. Log your mood to get started."
 }

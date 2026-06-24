@@ -208,5 +208,7 @@
   "homeMoodQuestionAnon": "Come ti senti oggi?",
   "detailsTriggersTitle": "Fattori d'influenza odierni (trigger)",
   "detailsJournalTitle": "Diario libero (scrittura senza limiti)",
-  "detailsJournalHint": "Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo."
+  "detailsJournalHint": "Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo.",
+  "navDiary": "Diario",
+  "diaryEmpty": "Le tue voci appariranno qui. Registra il tuo umore per iniziare."
 }

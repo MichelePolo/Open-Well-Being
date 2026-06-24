@@ -591,4 +591,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get detailsJournalHint =>
       'Write freely about how you feel… Your thoughts stay private on your device.';
+
+  @override
+  String get navDiary => 'Diary';
+
+  @override
+  String get diaryEmpty =>
+      'Your entries will appear here. Log your mood to get started.';
 }

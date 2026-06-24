@@ -26,6 +26,9 @@ const Map<MoodScore, String> _moodEmoji = {
   MoodScore.amazing: '✨',
 };
 
+/// Emoji di uno stato d'umore (riusata dal Diario).
+String moodEmoji(MoodScore score) => _moodEmoji[score]!;
+
 class MoodCheckIn extends ConsumerStatefulWidget {
   const MoodCheckIn({super.key, this.initial, this.onTalkToEliza});
 
