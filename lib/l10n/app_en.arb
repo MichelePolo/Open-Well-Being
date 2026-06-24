@@ -24,11 +24,11 @@
   "contentMeta": "{category} · {minutes} min",
   "tipMeta": "{title} · {minutes} min",
 
-  "moodVeryBad": "Awful",
-  "moodBad": "Bad",
+  "moodVeryBad": "Tense",
+  "moodBad": "Tired",
   "moodNeutral": "Neutral",
-  "moodGood": "Good",
-  "moodGreat": "Great",
+  "moodGood": "Calm",
+  "moodGreat": "Happy",
   "moodHowAreYou": "How are you feeling?",
   "moodRecorded": "Mood recorded: {mood}",
   "moodAddDetails": "Add details",
@@ -186,5 +186,7 @@
   "profileSaved": "Profile saved",
   "onbConsentTitle": "Privacy & data",
   "onbAccept": "I accept",
-  "chatModelNeeded": "To chat with Eliza you need the AI model. Download it to get started."
+  "chatModelNeeded": "To chat with Eliza you need the AI model. Download it to get started.",
+  "homeMoodQuestionNamed": "How are you feeling today, {name}?",
+  "homeMoodQuestionAnon": "How are you feeling today?"
 }

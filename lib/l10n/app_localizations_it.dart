@@ -76,19 +76,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get moodVeryBad => 'Pessimo';
+  String get moodVeryBad => 'Teso';
 
   @override
-  String get moodBad => 'No';
+  String get moodBad => 'Stanco';
 
   @override
   String get moodNeutral => 'Neutro';
 
   @override
-  String get moodGood => 'Buono';
+  String get moodGood => 'Sereno';
 
   @override
-  String get moodGreat => 'Fantastico';
+  String get moodGreat => 'Felice';
 
   @override
   String get moodHowAreYou => 'Come ti senti?';
@@ -569,4 +569,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get chatModelNeeded =>
       'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.';
+
+  @override
+  String homeMoodQuestionNamed(Object name) {
+    return 'Come ti senti oggi, $name?';
+  }
+
+  @override
+  String get homeMoodQuestionAnon => 'Come ti senti oggi?';
 }
