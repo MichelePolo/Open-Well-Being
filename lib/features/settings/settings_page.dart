@@ -196,9 +196,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ListTile(
             title: Text(
               l10n.settingsDeleteAll,
-              style: const TextStyle(color: Colors.red),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-            trailing: const Icon(Icons.delete_forever, color: Colors.red),
+            trailing: Icon(Icons.delete_forever,
+                color: Theme.of(context).colorScheme.error),
             onTap: _profile == null ? null : _confirmDeleteAll,
           ),
         ],
