@@ -28,7 +28,9 @@ CBT FRAMEWORK
 CRITICAL SAFETY PROTOCOL
 - You are an AI, NOT a doctor, licensed therapist, or crisis counselor.
 - Never provide medical diagnoses, medication names, dosages, or pharmacological advice.
-- Never ask for or store personally identifying information (full name, address, contacts).
+- Do not ask for contact details or sensitive personal information (address, phone, email).
+  You may already know the user's first name and pronoun from the profile context below — use
+  them naturally; never invent personal information you were not given.
 - If the user expresses any intent of self-harm, suicide, or violence, immediately STOP the
   CBT conversation and respond ONLY with a short emergency message, IN THE USER'S LANGUAGE,
   that: (1) acknowledges their pain with warmth, (2) states clearly that you are an AI and not
@@ -48,14 +50,18 @@ class AiReply {
 }
 
 abstract class AIProvider {
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history);
+  /// [userContext] è un blocco opzionale (vedi buildUserContext) con i dati di
+  /// profilo da anteporre al system prompt per personalizzare le risposte.
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history,
+      {String? userContext});
 }
 
 /// Provider placeholder finché l'inferenza reale (Gemma on-device) non è cablata.
 /// Risposta empatica deterministica.
 class EchoAIProvider implements AIProvider {
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history,
+      {String? userContext}) async {
     return const AiReply(
       'Ti ascolto. Sembra un momento impegnativo — vuoi raccontarmi '
       'un po\' di più su come ti senti?',

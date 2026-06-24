@@ -476,7 +476,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privDataB =>
-      'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.';
+      'Umore e check-in, abitudini, profilo e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Il profilo può includere alcuni dati che fornisci in modo facoltativo (nome, cognome, data di nascita, pronome, occupazione): restano solo sul tuo dispositivo, servono a personalizzare l\'assistente e non vengono mai inviati a un server. Non raccogliamo posizione, identificativi pubblicitari né dati analitici d\'uso.';
 
   @override
   String get privNetH => 'Rete';
@@ -511,9 +511,62 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privMinorsB =>
-      'L\'app non richiede dati anagrafici e non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.';
+      'L\'app può chiederti facoltativamente alcuni dati anagrafici (es. nome, data di nascita), che restano sul dispositivo; nessun campo è obbligatorio. Non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.';
 
   @override
   String get privFootnote =>
       'Questa è una sintesi. L\'informativa completa è nel repository del progetto (docs/legal/privacy-policy.md).';
+
+  @override
+  String get profileFirstName => 'Nome';
+
+  @override
+  String get profileLastName => 'Cognome';
+
+  @override
+  String get profileBirthDate => 'Data di nascita';
+
+  @override
+  String get profilePickDate => 'Scegli la data';
+
+  @override
+  String get profilePronoun => 'Pronome';
+
+  @override
+  String get pronounLui => 'lui (maschile)';
+
+  @override
+  String get pronounLei => 'lei (femminile)';
+
+  @override
+  String get pronounNeutro => 'neutro';
+
+  @override
+  String get pronounUnspecified => 'preferisco non dirlo';
+
+  @override
+  String get profileOccupation => 'Occupazione';
+
+  @override
+  String get wizardTitle => 'Parlaci un po\' di te';
+
+  @override
+  String get wizardNote =>
+      'Questi dati restano sul tuo telefono e aiutano Eliza a rivolgersi a te. Puoi lasciarli vuoti o modificarli in seguito.';
+
+  @override
+  String get skip => 'Salta';
+
+  @override
+  String get profileSaved => 'Profilo salvato';
+
+  @override
+  String get onbConsentTitle => 'Privacy e dati';
+
+  @override
+  String get onbAccept => 'Accetto';
+
+  @override
+  String get chatModelNeeded =>
+      'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.';
 }

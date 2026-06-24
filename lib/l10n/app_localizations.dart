@@ -941,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @privDataB.
   ///
   /// In it, this message translates to:
-  /// **'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.'**
+  /// **'Umore e check-in, abitudini, profilo e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Il profilo può includere alcuni dati che fornisci in modo facoltativo (nome, cognome, data di nascita, pronome, occupazione): restano solo sul tuo dispositivo, servono a personalizzare l\'assistente e non vengono mai inviati a un server. Non raccogliamo posizione, identificativi pubblicitari né dati analitici d\'uso.'**
   String get privDataB;
 
   /// No description provided for @privNetH.
@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @privMinorsB.
   ///
   /// In it, this message translates to:
-  /// **'L\'app non richiede dati anagrafici e non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.'**
+  /// **'L\'app può chiederti facoltativamente alcuni dati anagrafici (es. nome, data di nascita), che restano sul dispositivo; nessun campo è obbligatorio. Non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.'**
   String get privMinorsB;
 
   /// No description provided for @privFootnote.
@@ -1009,6 +1009,108 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Questa è una sintesi. L\'informativa completa è nel repository del progetto (docs/legal/privacy-policy.md).'**
   String get privFootnote;
+
+  /// No description provided for @profileFirstName.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome'**
+  String get profileFirstName;
+
+  /// No description provided for @profileLastName.
+  ///
+  /// In it, this message translates to:
+  /// **'Cognome'**
+  String get profileLastName;
+
+  /// No description provided for @profileBirthDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di nascita'**
+  String get profileBirthDate;
+
+  /// No description provided for @profilePickDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la data'**
+  String get profilePickDate;
+
+  /// No description provided for @profilePronoun.
+  ///
+  /// In it, this message translates to:
+  /// **'Pronome'**
+  String get profilePronoun;
+
+  /// No description provided for @pronounLui.
+  ///
+  /// In it, this message translates to:
+  /// **'lui (maschile)'**
+  String get pronounLui;
+
+  /// No description provided for @pronounLei.
+  ///
+  /// In it, this message translates to:
+  /// **'lei (femminile)'**
+  String get pronounLei;
+
+  /// No description provided for @pronounNeutro.
+  ///
+  /// In it, this message translates to:
+  /// **'neutro'**
+  String get pronounNeutro;
+
+  /// No description provided for @pronounUnspecified.
+  ///
+  /// In it, this message translates to:
+  /// **'preferisco non dirlo'**
+  String get pronounUnspecified;
+
+  /// No description provided for @profileOccupation.
+  ///
+  /// In it, this message translates to:
+  /// **'Occupazione'**
+  String get profileOccupation;
+
+  /// No description provided for @wizardTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Parlaci un po\' di te'**
+  String get wizardTitle;
+
+  /// No description provided for @wizardNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Questi dati restano sul tuo telefono e aiutano Eliza a rivolgersi a te. Puoi lasciarli vuoti o modificarli in seguito.'**
+  String get wizardNote;
+
+  /// No description provided for @skip.
+  ///
+  /// In it, this message translates to:
+  /// **'Salta'**
+  String get skip;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo salvato'**
+  String get profileSaved;
+
+  /// No description provided for @onbConsentTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy e dati'**
+  String get onbConsentTitle;
+
+  /// No description provided for @onbAccept.
+  ///
+  /// In it, this message translates to:
+  /// **'Accetto'**
+  String get onbAccept;
+
+  /// No description provided for @chatModelNeeded.
+  ///
+  /// In it, this message translates to:
+  /// **'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.'**
+  String get chatModelNeeded;
 }
 
 class _AppLocalizationsDelegate

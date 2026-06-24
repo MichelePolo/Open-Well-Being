@@ -6,8 +6,11 @@ import '../../l10n/app_localizations.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
 import 'emergency.dart';
+import 'gemma_model_controller.dart';
+import 'llm_engine.dart';
 import 'phone_dialer.dart';
 import 'pii_redactor.dart';
+import 'user_context.dart';
 
 class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({super.key});
@@ -33,6 +36,10 @@ class _ChatPageState extends ConsumerState<ChatPage> {
   Future<void> _send() async {
     final text = _input.text.trim();
     if (text.isEmpty || _generating) return;
+    // Senza modello pronto non si genera (niente più risposta fissa fuorviante).
+    if (ref.read(gemmaModelControllerProvider).status != LlmModelStatus.ready) {
+      return;
+    }
     _input.clear();
 
     // GUARDRAIL: prima di tutto, sul testo originale.
@@ -54,9 +61,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       _generating = true;
     });
     final safeMessage = redactPii(text);
+    // Contesto utente (nome/pronome/occupazione/compleanno) per personalizzare Eliza.
+    // Best-effort: se il profilo non è disponibile, si procede senza personalizzazione.
+    String userContext = '';
     try {
-      final reply =
-          await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
+      final profile = await ref.read(profileRepositoryProvider).loadOrCreateGuest();
+      userContext = buildUserContext(profile, now: DateTime.now());
+    } catch (_) {
+      // nessuna personalizzazione
+    }
+    try {
+      final reply = await ref
+          .read(aiProviderProvider)
+          .reply(safeMessage, safeHistory, userContext: userContext);
       if (!mounted) return;
       setState(() {
         _turns.add(ChatTurn(ChatRole.eliza, reply.text));
@@ -68,11 +85,64 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     }
   }
 
+  /// Banner mostrato quando il modello AI non è pronto: invita a scaricarlo
+  /// (o mostra il progresso del download), così la chat non risponde a vuoto.
+  Widget _modelBanner(
+      BuildContext context, AppLocalizations l10n, GemmaModelState model) {
+    final scheme = Theme.of(context).colorScheme;
+    final downloading = model.status == LlmModelStatus.downloading;
+    return Container(
+      width: double.infinity,
+      color: scheme.secondaryContainer,
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.download_outlined, color: scheme.onSecondaryContainer),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(l10n.chatModelNeeded,
+                    style: TextStyle(color: scheme.onSecondaryContainer)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (downloading) ...[
+            LinearProgressIndicator(value: model.progress),
+            const SizedBox(height: 6),
+            Text(l10n.settingsModelDownloading((model.progress * 100).round()),
+                style: TextStyle(color: scheme.onSecondaryContainer)),
+          ] else
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.icon(
+                icon: const Icon(Icons.download),
+                label: Text(l10n.settingsDownloadModel),
+                onPressed: () =>
+                    ref.read(gemmaModelControllerProvider.notifier).download(),
+              ),
+            ),
+          const SizedBox(height: 4),
+          Text(l10n.settingsDownloadSize,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: scheme.onSecondaryContainer)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final model = ref.watch(gemmaModelControllerProvider);
+    final modelReady = model.status == LlmModelStatus.ready;
     return Column(
       children: [
+        if (!modelReady) _modelBanner(context, l10n, model),
         Expanded(
           child: ListView(
             controller: _scroll,
@@ -98,7 +168,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                 Expanded(
                   child: TextField(
                     controller: _input,
-                    enabled: !_generating,
+                    enabled: modelReady && !_generating,
                     minLines: 1,
                     maxLines: 4,
                     textInputAction: TextInputAction.send,
@@ -113,7 +183,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                 IconButton(
                   icon: const Icon(Icons.send),
                   tooltip: l10n.chatSend,
-                  onPressed: _generating ? null : _send,
+                  onPressed: (!modelReady || _generating) ? null : _send,
                 ),
               ],
             ),

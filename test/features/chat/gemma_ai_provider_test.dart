@@ -32,6 +32,14 @@ void main() {
     expect(out.crisis, false);
   });
 
+  test('reply: il userContext viene anteposto al system prompt', () async {
+    final eng = _FakeEngine('ok');
+    await GemmaAIProvider(eng).reply('ciao', const [],
+        userContext: '\n\nUSER CONTEXT\n- Name: Marco');
+    expect(eng.lastSystem, contains(elizaSystemPrompt));
+    expect(eng.lastSystem, contains('Name: Marco'));
+  });
+
   test('reply: crisi nell\'output del modello → flag crisis + testo non propagato', () async {
     final out = await GemmaAIProvider(_FakeEngine('dovresti farla finita'))
         .reply('ciao', const []);

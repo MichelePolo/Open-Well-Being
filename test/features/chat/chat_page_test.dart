@@ -7,12 +7,23 @@ import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/features/chat/ai_provider.dart';
 import 'package:open_well_being/features/chat/chat_page.dart';
+import 'package:open_well_being/features/chat/gemma_model_controller.dart';
+import 'package:open_well_being/features/chat/llm_engine.dart';
 import 'package:open_well_being/features/chat/phone_dialer.dart';
+
+/// Forza lo stato del modello a "pronto" (default sarebbe absent → input disabilitato).
+class _ReadyModel extends GemmaModelController {
+  @override
+  GemmaModelState build() =>
+      const GemmaModelState(status: LlmModelStatus.ready, progress: 1);
+}
+
+final _modelReady = gemmaModelControllerProvider.overrideWith(_ReadyModel.new);
 
 class _RecordingProvider implements AIProvider {
   int calls = 0;
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) async {
     calls++;
     return const AiReply('risposta-di-eliza');
   }
@@ -22,7 +33,7 @@ class _CapturingProvider implements AIProvider {
   String? lastMessage;
   List<ChatTurn> lastHistory = const [];
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) async {
     lastMessage = userMessage;
     lastHistory = history;
     return const AiReply('ok');
@@ -39,7 +50,7 @@ class _RecordingDialer implements PhoneDialer {
 
 void main() {
   Widget harness(_RecordingProvider p) => ProviderScope(
-        overrides: [aiProviderProvider.overrideWithValue(p)],
+        overrides: [aiProviderProvider.overrideWithValue(p), _modelReady],
         child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -74,6 +85,7 @@ home: Scaffold(body: ChatPage())),
       overrides: [
         aiProviderProvider.overrideWithValue(aiProvider),
         phoneDialerProvider.overrideWithValue(dialer),
+        _modelReady,
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -95,7 +107,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('PII redaction: bubble mostra originale, AI riceve testo redatto', (tester) async {
     final p = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(p)],
+      overrides: [aiProviderProvider.overrideWithValue(p), _modelReady],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -115,7 +127,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('il messaggio corrente NON è duplicato nella history', (tester) async {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(rec)],
+      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -139,7 +151,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('la history inviata all\'AI è redatta', (tester) async {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(rec)],
+      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -162,7 +174,7 @@ home: Scaffold(body: ChatPage())),
       (tester) async {
     final completer = Completer<AiReply>();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer))],
+      overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer)), _modelReady],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -185,11 +197,40 @@ home: Scaffold(body: ChatPage())),
     expect(find.text('Eliza sta scrivendo…'), findsNothing);
     expect(find.text('risposta finale'), findsOneWidget);
   });
+
+  testWidgets('modello assente: invita a scaricare e NON chiama l\'AI',
+      (tester) async {
+    final p = _RecordingProvider();
+    // Nessun override del modello → stato di default "absent".
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(p)],
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale('it'),
+          home: Scaffold(body: ChatPage())),
+    ));
+    await tester.pump();
+
+    // Invito a scaricare il modello.
+    expect(find.text('Scarica modello AI'), findsOneWidget);
+    // Input disabilitato.
+    final tf = tester.widget<TextField>(find.byType(TextField));
+    expect(tf.enabled, false);
+    // Invio disabilitato.
+    final sendBtn = tester.widget<IconButton>(
+      find.ancestor(
+          of: find.byIcon(Icons.send), matching: find.byType(IconButton)),
+    );
+    expect(sendBtn.onPressed, isNull);
+    // L'AI non è stata chiamata.
+    expect(p.calls, 0);
+  });
 }
 
 class _DelayedProvider implements AIProvider {
   _DelayedProvider(this._completer);
   final Completer<AiReply> _completer;
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) => _completer.future;
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) => _completer.future;
 }

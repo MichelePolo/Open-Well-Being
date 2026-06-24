@@ -110,4 +110,49 @@ void main() {
     final legacy = UserProfile.guest().toJson()..remove('aiProviderId');
     expect(UserProfile.fromJson(legacy).aiProviderId, 'on_device');
   });
+
+  test('UserProfile dati personali: default + round-trip', () {
+    final g = UserProfile.guest();
+    expect(g.firstName, isNull);
+    expect(g.pronoun, Pronoun.nonSpecificato);
+    final p = g.copyWith(
+      firstName: 'Marco',
+      lastName: 'Rossi',
+      birthDate: DateTime(1990, 3, 12),
+      pronoun: Pronoun.lui,
+      occupation: 'insegnante',
+    );
+    final back = UserProfile.fromJson(p.toJson());
+    expect(back.firstName, 'Marco');
+    expect(back.lastName, 'Rossi');
+    expect(back.birthDate, DateTime(1990, 3, 12));
+    expect(back.pronoun, Pronoun.lui);
+    expect(back.occupation, 'insegnante');
+  });
+
+  test('UserProfile.fromJson retro-compat: campi personali assenti → default', () {
+    final legacy = UserProfile.guest().toJson()
+      ..remove('firstName')
+      ..remove('birthDate')
+      ..remove('pronoun')
+      ..remove('occupation');
+    final u = UserProfile.fromJson(legacy);
+    expect(u.firstName, isNull);
+    expect(u.birthDate, isNull);
+    expect(u.pronoun, Pronoun.nonSpecificato);
+  });
+
+  test('withPersonalData pulisce stringhe vuote → null', () {
+    final p = UserProfile.guest().withPersonalData(
+      firstName: '  Anna  ',
+      lastName: '',
+      birthDate: null,
+      pronoun: Pronoun.lei,
+      occupation: '   ',
+    );
+    expect(p.firstName, 'Anna'); // trim
+    expect(p.lastName, isNull); // vuoto → null
+    expect(p.occupation, isNull);
+    expect(p.pronoun, Pronoun.lei);
+  });
 }
