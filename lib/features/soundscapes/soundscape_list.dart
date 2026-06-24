@@ -23,6 +23,9 @@ class SoundscapeList extends ConsumerWidget {
               title: Text(t.title),
               subtitle: Text(l10n.contentMeta(soundscapeCategoryLabel(l10n, t.category), t.minutes)),
               trailing: IconButton(
+                tooltip: (state.track?.id == t.id && state.isPlaying)
+                    ? l10n.a11yPause
+                    : l10n.a11yPlay,
                 icon: Icon(
                   (state.track?.id == t.id && state.isPlaying)
                       ? Icons.pause

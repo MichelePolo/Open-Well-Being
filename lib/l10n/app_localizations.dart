@@ -452,6 +452,18 @@ abstract class AppLocalizations {
   /// **'Ferma'**
   String get miniPlayerStop;
 
+  /// No description provided for @a11yPlay.
+  ///
+  /// In it, this message translates to:
+  /// **'Riproduci'**
+  String get a11yPlay;
+
+  /// No description provided for @a11yPause.
+  ///
+  /// In it, this message translates to:
+  /// **'Pausa'**
+  String get a11yPause;
+
   /// No description provided for @onbTagline.
   ///
   /// In it, this message translates to:

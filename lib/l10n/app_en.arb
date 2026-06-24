@@ -66,6 +66,8 @@
   "libAll": "All",
   "readerDisclaimer": "Educational content, not a substitute for medical advice.",
   "miniPlayerStop": "Stop",
+  "a11yPlay": "Play",
+  "a11yPause": "Pause",
 
   "onbTagline": "An app for you, 100% free and private.",
   "onbStart": "Start",

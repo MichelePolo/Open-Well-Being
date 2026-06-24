@@ -22,6 +22,9 @@ class MiniPlayer extends ConsumerWidget {
           children: [
             IconButton(
               icon: Icon(state.isPlaying ? Icons.pause : Icons.play_arrow),
+              tooltip: state.isPlaying
+                  ? AppLocalizations.of(context)!.a11yPause
+                  : AppLocalizations.of(context)!.a11yPlay,
               onPressed: () => state.isPlaying ? ctrl.pause() : ctrl.resume(),
             ),
             IconButton(

@@ -75,6 +75,8 @@
   "libAll": "Tutti",
   "readerDisclaimer": "Contenuto educativo, non sostituisce un consiglio medico.",
   "miniPlayerStop": "Ferma",
+  "a11yPlay": "Riproduci",
+  "a11yPause": "Pausa",
 
   "onbTagline": "Un'app per te, gratis al 100% e privata.",
   "onbStart": "Inizia",

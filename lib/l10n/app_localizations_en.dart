@@ -204,6 +204,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get miniPlayerStop => 'Stop';
 
   @override
+  String get a11yPlay => 'Play';
+
+  @override
+  String get a11yPause => 'Pause';
+
+  @override
   String get onbTagline => 'An app for you, 100% free and private.';
 
   @override
