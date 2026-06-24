@@ -49,7 +49,7 @@ home: Scaffold(body: HomePage())),
   testWidgets('senza mood di oggi mostra il check-in', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    expect(find.text('Come ti senti?'), findsOneWidget);
+    expect(find.text('Come ti senti oggi?'), findsOneWidget);
     expect(find.textContaining('Suggerimento'), findsOneWidget);
   });
 
@@ -84,12 +84,12 @@ home: Scaffold(body: HomePage())),
     await tester.runAsync(() async {
       await tester.pumpWidget(harness());
       await tester.pump();
-      await tester.tap(find.bySemanticsLabel('No')); // umore basso
+      await tester.tap(find.bySemanticsLabel('Stanco')); // umore basso
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump();
-    expect(find.text('Come ti senti?'), findsOneWidget); // MoodCheckIn ANCORA montato
+    expect(find.text('Come ti senti oggi?'), findsOneWidget); // MoodCheckIn ANCORA montato
     expect(find.textContaining('Eliza'), findsOneWidget); // banner low-mood
     expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
   });

@@ -215,13 +215,13 @@ abstract class AppLocalizations {
   /// No description provided for @moodVeryBad.
   ///
   /// In it, this message translates to:
-  /// **'Pessimo'**
+  /// **'Teso'**
   String get moodVeryBad;
 
   /// No description provided for @moodBad.
   ///
   /// In it, this message translates to:
-  /// **'No'**
+  /// **'Stanco'**
   String get moodBad;
 
   /// No description provided for @moodNeutral.
@@ -233,13 +233,13 @@ abstract class AppLocalizations {
   /// No description provided for @moodGood.
   ///
   /// In it, this message translates to:
-  /// **'Buono'**
+  /// **'Sereno'**
   String get moodGood;
 
   /// No description provided for @moodGreat.
   ///
   /// In it, this message translates to:
-  /// **'Fantastico'**
+  /// **'Felice'**
   String get moodGreat;
 
   /// No description provided for @moodHowAreYou.
@@ -1111,6 +1111,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.'**
   String get chatModelNeeded;
+
+  /// No description provided for @homeMoodQuestionNamed.
+  ///
+  /// In it, this message translates to:
+  /// **'Come ti senti oggi, {name}?'**
+  String homeMoodQuestionNamed(Object name);
+
+  /// No description provided for @homeMoodQuestionAnon.
+  ///
+  /// In it, this message translates to:
+  /// **'Come ti senti oggi?'**
+  String get homeMoodQuestionAnon;
 }
 
 class _AppLocalizationsDelegate

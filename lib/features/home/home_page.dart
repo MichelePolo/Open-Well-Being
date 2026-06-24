@@ -23,12 +23,21 @@ class HomePage extends ConsumerWidget {
     final todays = ref.watch(moodRepositoryProvider).getInRange(bounds.start, bounds.end);
     final MoodEntry? latest = todays.isEmpty ? null : todays.last;
 
+    final name = ref.watch(currentProfileProvider).valueOrNull?.firstName?.trim();
+    final hasName = name != null && name.isNotEmpty;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.homeGreeting, style: Theme.of(context).textTheme.headlineSmall),
+          Text(
+            hasName ? l10n.homeMoodQuestionNamed(name) : l10n.homeMoodQuestionAnon,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontStyle: FontStyle.italic),
+          ),
           const SizedBox(height: 16),
           if (latest == null)
             MoodCheckIn(onTalkToEliza: onTalkToEliza)

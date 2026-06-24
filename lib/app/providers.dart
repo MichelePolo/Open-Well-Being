@@ -4,6 +4,7 @@ import '../core/notifications/notification_scheduler.dart';
 import '../data/habit_repository.dart';
 import '../data/mood_repository.dart';
 import '../data/profile_repository.dart';
+import '../domain/models/user_profile.dart';
 import '../features/chat/ai_provider.dart';
 import '../features/chat/gemma_ai_provider.dart';
 import '../features/chat/gemma_model_controller.dart';
@@ -44,3 +45,8 @@ final appStartProvider = FutureProvider<bool>((ref) async {
   final profile = await ref.watch(profileRepositoryProvider).loadOrCreateGuest();
   return profile.onboardingCompleted;
 });
+
+/// Profilo corrente (per personalizzare la UI, es. saluto col nome).
+final currentProfileProvider = FutureProvider<UserProfile>(
+  (ref) => ref.watch(profileRepositoryProvider).loadOrCreateGuest(),
+);

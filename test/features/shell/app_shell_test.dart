@@ -54,7 +54,7 @@ void main() {
     expect(find.text('Chat'), findsWidgets);
     expect(find.text('Libreria'), findsWidgets);
     // Body iniziale = HomePage (mostra il check-in se non c'è un mood di oggi)
-    expect(find.text('Come ti senti?'), findsOneWidget);
+    expect(find.text('Come ti senti oggi?'), findsOneWidget);
   });
 
   testWidgets('toccando Libreria cambia il body', (tester) async {

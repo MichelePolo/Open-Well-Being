@@ -39,7 +39,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
   testWidgets('tap su uno stato salva un MoodEntry e mostra conferma', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(harness());
-      await tester.tap(find.bySemanticsLabel('Buono'));
+      await tester.tap(find.bySemanticsLabel('Sereno'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -55,7 +55,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
     var tapped = false;
     await tester.runAsync(() async {
       await tester.pumpWidget(harness(onTalk: () => tapped = true));
-      await tester.tap(find.bySemanticsLabel('No'));
+      await tester.tap(find.bySemanticsLabel('Stanco'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -70,7 +70,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
   testWidgets('umore alto NON mostra il banner', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(harness());
-      await tester.tap(find.bySemanticsLabel('Fantastico'));
+      await tester.tap(find.bySemanticsLabel('Felice'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -81,7 +81,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
   testWidgets('dopo il check-in mostra "Aggiungi dettagli"', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(harness());
-      await tester.tap(find.bySemanticsLabel('Buono'));
+      await tester.tap(find.bySemanticsLabel('Sereno'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });

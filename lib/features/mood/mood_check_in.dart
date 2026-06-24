@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../l10n/app_localizations.dart';
@@ -16,12 +17,13 @@ String moodLabel(AppLocalizations l10n, MoodScore score) => switch (score) {
       MoodScore.amazing => l10n.moodGreat,
     };
 
-const Map<MoodScore, IconData> _moodIcons = {
-  MoodScore.bad: Icons.sentiment_very_dissatisfied,
-  MoodScore.no: Icons.sentiment_dissatisfied,
-  MoodScore.neutral: Icons.sentiment_neutral,
-  MoodScore.good: Icons.sentiment_satisfied,
-  MoodScore.amazing: Icons.sentiment_very_satisfied,
+/// Emoji espressiva per ogni stato (più accattivante delle icone outline).
+const Map<MoodScore, String> _moodEmoji = {
+  MoodScore.bad: '😰',
+  MoodScore.no: '😩',
+  MoodScore.neutral: '😐',
+  MoodScore.good: '😌',
+  MoodScore.amazing: '✨',
 };
 
 class MoodCheckIn extends ConsumerStatefulWidget {
@@ -45,25 +47,30 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final locked = _saved != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.moodHowAreYou, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            for (final score in MoodScore.values)
-              Semantics(
-                label: moodLabel(l10n, score),
-                child: IconButton(
-                  icon: Icon(_moodIcons[score]),
-                  iconSize: 36,
-                  tooltip: moodLabel(l10n, score),
-                  onPressed: _saved == null ? () => _select(score) : null,
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          decoration: BoxDecoration(
+            color: AppColors.sunsetStart.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            children: [
+              for (final score in MoodScore.values)
+                Expanded(
+                  child: _MoodOption(
+                    emoji: _moodEmoji[score]!,
+                    label: moodLabel(l10n, score),
+                    selected: _saved?.moodScore == score,
+                    enabled: !locked,
+                    onTap: () => _select(score),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         if (_saved != null) ...[
           const SizedBox(height: 12),
@@ -96,6 +103,74 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
           ],
         ],
       ],
+    );
+  }
+}
+
+/// Singola opzione d'umore: emoji + etichetta. Quando selezionata, una card
+/// bianca con bordo terracotta la evidenzia (come da mockup).
+class _MoodOption extends StatelessWidget {
+  const _MoodOption({
+    required this.emoji,
+    required this.label,
+    required this.selected,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final String emoji;
+  final String label;
+  final bool selected;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: enabled ? onTap : null,
+        borderRadius: BorderRadius.circular(16),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+          decoration: selected
+              ? BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.terracotta, width: 1.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                )
+              : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 28)),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: selected ? AppColors.terracotta : scheme.onSurfaceVariant,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
