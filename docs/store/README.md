@@ -8,14 +8,15 @@ Rigenerare con: `dart run flutter_native_splash:create`.
 ## Icona app
 `flutter_launcher_icons` (adaptive, scena tramonto). Vedi `assets/icon/icon.png`.
 
+## Feature graphic
+`feature-graphic.png` (1024×500) — banner store on-brand (gradiente tramonto + nome + claim).
+Rigenerabile dallo script in cronologia (PIL).
+
 ## Screenshot (`screenshots/`)
 Catturati da emulatore Pixel 7a (1080×2400), build **release** (niente debug banner).
-Set IT (lingua primaria) + onboarding EN come prova dell'i18n.
-- `it-01-onboarding.png` — schermata di benvenuto
-- `it-02-home.png` — Home: check-in umore, abitudini, suggerimento del giorno
-- `it-03-library.png` — Libreria: articoli/esercizi filtrabili per categoria
-- `it-04-reader.png` — lettore di un contenuto (con disclaimer educativo)
-- `en-01-onboarding.png` — onboarding in inglese (i18n)
+Set completo **IT** (lingua primaria) e **EN**:
+- `it-01..04` / `en-01..04`: onboarding, Home (umore+abitudini+suggerimento),
+  Libreria (articoli/esercizi filtrabili), lettore di un contenuto (con disclaimer).
 
-Da fare prima della pubblicazione: feature graphic (1024×500), eventuali screenshot
-aggiuntivi (Statistiche con dati, Chat con Eliza), e screenshot localizzati EN completi.
+Da fare prima della pubblicazione: eventuali screenshot aggiuntivi (Statistiche con dati,
+Chat con Eliza). Per cambiare lingua dell'emulatore: `adb root; adb shell setprop persist.sys.locale <it-IT|en-US>; adb shell setprop ctl.restart zygote`.
