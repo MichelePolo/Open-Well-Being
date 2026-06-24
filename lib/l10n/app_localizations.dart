@@ -1153,6 +1153,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo.'**
   String get detailsJournalHint;
+
+  /// No description provided for @navDiary.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario'**
+  String get navDiary;
+
+  /// No description provided for @diaryEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Le tue voci appariranno qui. Registra il tuo umore per iniziare.'**
+  String get diaryEmpty;
 }
 
 class _AppLocalizationsDelegate

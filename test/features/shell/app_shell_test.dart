@@ -47,14 +47,23 @@ void main() {
         ),
       );
 
-  testWidgets('mostra 3 tab e parte dalla Home', (tester) async {
+  testWidgets('mostra 4 tab e parte dalla Home', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
     expect(find.text('Home'), findsWidgets);
     expect(find.text('Chat'), findsWidgets);
     expect(find.text('Libreria'), findsWidgets);
+    expect(find.text('Diario'), findsWidgets);
     // Body iniziale = HomePage (mostra il check-in se non c'è un mood di oggi)
     expect(find.text('Come ti senti oggi?'), findsOneWidget);
+  });
+
+  testWidgets('toccando Diario cambia il body (stato vuoto)', (tester) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.tap(find.text('Diario'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('appariranno qui'), findsOneWidget);
   });
 
   testWidgets('toccando Libreria cambia il body', (tester) async {

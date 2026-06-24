@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../chat/chat_page.dart';
+import '../diary/mood_history_page.dart';
 import '../home/home_page.dart';
 import '../learn/library_page.dart';
 import '../settings/settings_page.dart';
@@ -21,7 +22,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final labels = [l10n.navHome, l10n.navChat, l10n.navLibrary];
+    final labels = [l10n.navHome, l10n.navChat, l10n.navLibrary, l10n.navDiary];
 
     return Scaffold(
       appBar: AppBar(
@@ -47,6 +48,7 @@ class _AppShellState extends State<AppShell> {
         0 => HomePage(onTalkToEliza: () => setState(() => _index = 1)),
         1 => const ChatPage(),
         2 => const LibraryPage(),
+        3 => const MoodHistoryPage(),
         _ => PlaceholderPage(labels[_index]),
       },
       bottomNavigationBar: NavigationBar(
@@ -56,6 +58,7 @@ class _AppShellState extends State<AppShell> {
           NavigationDestination(icon: const Icon(Icons.home_outlined), label: l10n.navHome),
           NavigationDestination(icon: const Icon(Icons.chat_bubble_outline), label: l10n.navChat),
           NavigationDestination(icon: const Icon(Icons.menu_book_outlined), label: l10n.navLibrary),
+          NavigationDestination(icon: const Icon(Icons.auto_stories_outlined), label: l10n.navDiary),
         ],
       ),
     );
