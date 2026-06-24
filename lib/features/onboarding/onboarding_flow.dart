@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../domain/vocab/goal.dart';
 import '../../l10n/app_localizations.dart';
+import '../profile/personal_info_form.dart';
 
 /// Etichetta localizzata di un obiettivo dell'onboarding.
 String goalLabel(AppLocalizations l10n, Goal g) => switch (g) {
@@ -24,14 +25,26 @@ class OnboardingFlow extends ConsumerStatefulWidget {
 class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   int _step = 0;
   final Set<Goal> _selected = {};
+  PersonalInfoData? _personal; // null se l'utente salta il wizard
 
   Future<void> _finish() async {
     final repo = ref.read(profileRepositoryProvider);
     final current = await repo.loadOrCreateGuest();
-    await repo.save(current.copyWith(
+    var profile = current.copyWith(
       onboardingCompleted: true,
       selectedGoals: _selected.toList(),
-    ));
+    );
+    final p = _personal;
+    if (p != null) {
+      profile = profile.withPersonalData(
+        firstName: p.firstName,
+        lastName: p.lastName,
+        birthDate: p.birthDate,
+        pronoun: p.pronoun,
+        occupation: p.occupation,
+      );
+    }
+    await repo.save(profile);
     ref.invalidate(appStartProvider);
   }
 
@@ -43,12 +56,22 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
           padding: const EdgeInsets.all(24),
           child: switch (_step) {
             0 => _Welcome(onNext: () => setState(() => _step = 1)),
-            1 => _Goals(
+            1 => _PersonalInfo(
+                onSkip: () => setState(() {
+                  _personal = null;
+                  _step = 2;
+                }),
+                onContinue: (data) => setState(() {
+                  _personal = data;
+                  _step = 2;
+                }),
+              ),
+            2 => _Goals(
                 selected: _selected,
                 onToggle: (g) => setState(
                   () => _selected.contains(g) ? _selected.remove(g) : _selected.add(g),
                 ),
-                onNext: () => setState(() => _step = 2),
+                onNext: () => setState(() => _step = 3),
               ),
             _ => _Account(onGuest: _finish),
           },
@@ -110,6 +133,50 @@ class _Goals extends StatelessWidget {
         ),
         const Spacer(),
         FilledButton(onPressed: onNext, child: Text(l10n.continueLabel)),
+      ],
+    );
+  }
+}
+
+class _PersonalInfo extends StatefulWidget {
+  const _PersonalInfo({required this.onSkip, required this.onContinue});
+  final VoidCallback onSkip;
+  final ValueChanged<PersonalInfoData> onContinue;
+
+  @override
+  State<_PersonalInfo> createState() => _PersonalInfoState();
+}
+
+class _PersonalInfoState extends State<_PersonalInfo> {
+  PersonalInfoData _data = const PersonalInfoData();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 12),
+        Text(l10n.wizardTitle, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        Text(l10n.wizardNote, style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 16),
+        Expanded(
+          child: SingleChildScrollView(
+            child: PersonalInfoForm(onChanged: (d) => _data = d),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            TextButton(onPressed: widget.onSkip, child: Text(l10n.skip)),
+            const Spacer(),
+            FilledButton(
+              onPressed: () => widget.onContinue(_data),
+              child: Text(l10n.continueLabel),
+            ),
+          ],
+        ),
       ],
     );
   }

@@ -113,6 +113,12 @@ home: SettingsPage()),
       await tester.pump();
     });
     await tester.pump();
+    // La lista è scrollabile (lazy): porta in vista la voce di esportazione.
+    await tester.scrollUntilVisible(
+      find.text('Esporta i miei dati'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Esporta i miei dati'), findsOneWidget);
   });
 

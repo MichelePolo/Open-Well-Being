@@ -21,11 +21,15 @@ Tutti i seguenti dati sono salvati **localmente** sul dispositivo, in un archivi
 (AES-256), e non vengono trasmessi ad alcun server gestito dal Titolare:
 - **Umore e check-in** (punteggio, data/ora, eventuali trigger e note del diario).
 - **Abitudini** (titolo, frequenza, promemoria, storico di completamento).
-- **Profilo** (in modalità ospite: obiettivi scelti; nessun dato anagrafico richiesto).
-- **Conversazioni con l'assistente "Eliza"** (elaborate on-device).
+- **Profilo**: obiettivi scelti e, **in modo facoltativo**, alcuni dati che fornisci tu
+  (nome, cognome, data di nascita, pronome, occupazione). Servono a personalizzare l'assistente
+  (es. rivolgersi a te per nome, con il pronome corretto). Nessun campo è obbligatorio e puoi
+  modificarli o lasciarli vuoti in qualsiasi momento dal Profilo. Restano **solo sul dispositivo**.
+- **Conversazioni con l'assistente "Eliza"** (elaborate on-device). I dati di profilo sopra possono
+  essere passati al modello **in locale** per personalizzare le risposte; non lasciano il dispositivo.
 
-Non raccogliamo nome, indirizzo, contatti, posizione, identificativi pubblicitari, né dati
-analitici d'uso.
+Non raccogliamo indirizzo, contatti, posizione, identificativi pubblicitari, né dati
+analitici d'uso. I dati anagrafici eventualmente forniti non vengono trasmessi ad alcun server.
 
 ## 4. Trattamenti che coinvolgono la rete
 L'app è progettata per funzionare offline. Le uniche interazioni di rete sono:
@@ -62,8 +66,8 @@ I dati restano sul dispositivo finché non li elimini. Puoi cancellarli in quals
 
 ## 9. Minori
 L'app contiene contenuti educativi adatti anche a un pubblico giovane, ma non è destinata alla
-raccolta di dati da minori. Non viene richiesto alcun dato anagrafico. [Verificare la soglia d'età
-e gli obblighi applicabili prima della pubblicazione.]
+raccolta di dati da minori. I dati anagrafici sono **facoltativi** e restano sul dispositivo.
+[Verificare la soglia d'età e gli obblighi applicabili prima della pubblicazione.]
 
 ## 10. Sicurezza
 I dati locali sono cifrati a riposo (AES-256); la chiave è custodita nello storage sicuro del

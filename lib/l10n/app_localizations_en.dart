@@ -474,7 +474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privDataB =>
-      'Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Eliza\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.';
+      'Mood and check-ins, habits, profile and conversations with \"Eliza\" are stored locally in an encrypted store (AES-256). Your profile may include a few details you optionally provide (first name, last name, date of birth, pronoun, occupation): they stay only on your device, are used to personalize the assistant, and are never sent to a server. We do not collect location, advertising identifiers, or usage analytics.';
 
   @override
   String get privNetH => 'Network';
@@ -509,9 +509,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privMinorsB =>
-      'The app does not request personal details and is not intended to collect data from minors. For privacy questions, use the contact listed in the project\'s full policy.';
+      'The app may optionally ask for a few personal details (e.g. name, date of birth), which stay on your device; no field is required. It is not intended to collect data from minors. For privacy questions, use the contact listed in the project\'s full policy.';
 
   @override
   String get privFootnote =>
       'This is a summary. The full policy is in the project repository (docs/legal/privacy-policy.md).';
+
+  @override
+  String get profileFirstName => 'First name';
+
+  @override
+  String get profileLastName => 'Last name';
+
+  @override
+  String get profileBirthDate => 'Date of birth';
+
+  @override
+  String get profilePickDate => 'Pick a date';
+
+  @override
+  String get profilePronoun => 'Pronoun';
+
+  @override
+  String get pronounLui => 'he (masculine)';
+
+  @override
+  String get pronounLei => 'she (feminine)';
+
+  @override
+  String get pronounNeutro => 'neutral';
+
+  @override
+  String get pronounUnspecified => 'prefer not to say';
+
+  @override
+  String get profileOccupation => 'Occupation';
+
+  @override
+  String get wizardTitle => 'Tell us a bit about you';
+
+  @override
+  String get wizardNote =>
+      'This data stays on your phone and helps Eliza address you. You can leave it blank or edit it later.';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get profileSaved => 'Profile saved';
 }

@@ -6,6 +6,7 @@ import '../../domain/models/user_profile.dart';
 import '../../l10n/app_localizations.dart';
 import '../chat/gemma_model_controller.dart';
 import '../chat/llm_engine.dart';
+import '../profile/profile_page.dart';
 import 'data_portability.dart';
 import 'info_page.dart';
 import 'privacy_page.dart';
@@ -123,6 +124,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ? l10n.settingsLoading
                   : l10n.settingsGuestMode(profile.selectedGoals.length),
               style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+          const Divider(),
+          // Dati personali (wizard) — modificabili
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text(l10n.navProfile),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ProfilePage()),
             ),
           ),
           const Divider(),

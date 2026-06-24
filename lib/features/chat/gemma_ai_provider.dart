@@ -22,9 +22,10 @@ class GemmaAIProvider implements AIProvider {
   final LlmEngine _engine;
 
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history,
+      {String? userContext}) async {
     final raw = await _engine.generate(
-      system: elizaSystemPrompt,
+      system: elizaSystemPrompt + (userContext ?? ''),
       history: history,
       message: userMessage,
     );

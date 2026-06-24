@@ -8,6 +8,7 @@ import 'crisis_detector.dart';
 import 'emergency.dart';
 import 'phone_dialer.dart';
 import 'pii_redactor.dart';
+import 'user_context.dart';
 
 class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({super.key});
@@ -54,9 +55,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       _generating = true;
     });
     final safeMessage = redactPii(text);
+    // Contesto utente (nome/pronome/occupazione/compleanno) per personalizzare Eliza.
+    // Best-effort: se il profilo non è disponibile, si procede senza personalizzazione.
+    String userContext = '';
     try {
-      final reply =
-          await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
+      final profile = await ref.read(profileRepositoryProvider).loadOrCreateGuest();
+      userContext = buildUserContext(profile, now: DateTime.now());
+    } catch (_) {
+      // nessuna personalizzazione
+    }
+    try {
+      final reply = await ref
+          .read(aiProviderProvider)
+          .reply(safeMessage, safeHistory, userContext: userContext);
       if (!mounted) return;
       setState(() {
         _turns.add(ChatTurn(ChatRole.eliza, reply.text));

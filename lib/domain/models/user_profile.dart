@@ -1,6 +1,9 @@
 import '../schema.dart';
 import '../vocab/goal.dart';
 
+/// Pronome / accordo grammaticale scelto dall'utente per come Eliza si rivolge a lui/lei.
+enum Pronoun { lui, lei, neutro, nonSpecificato }
+
 class UserProfile {
   const UserProfile({
     required this.userId,
@@ -12,6 +15,11 @@ class UserProfile {
     required this.reminderTime,
     required this.schemaVersion,
     this.aiProviderId = 'on_device',
+    this.firstName,
+    this.lastName,
+    this.birthDate,
+    this.pronoun = Pronoun.nonSpecificato,
+    this.occupation,
   });
 
   final String userId;
@@ -23,6 +31,13 @@ class UserProfile {
   final String? reminderTime; // "HH:mm"
   final int schemaVersion;
   final String aiProviderId;
+
+  // Dati personali (wizard) — tutti opzionali, solo in locale.
+  final String? firstName;
+  final String? lastName;
+  final DateTime? birthDate;
+  final Pronoun pronoun;
+  final String? occupation;
 
   factory UserProfile.guest() => const UserProfile(
         userId: 'local_user',
@@ -44,6 +59,11 @@ class UserProfile {
     bool? notificationsEnabled,
     String? reminderTime,
     String? aiProviderId,
+    String? firstName,
+    String? lastName,
+    DateTime? birthDate,
+    Pronoun? pronoun,
+    String? occupation,
   }) {
     return UserProfile(
       userId: userId,
@@ -55,6 +75,39 @@ class UserProfile {
       reminderTime: reminderTime ?? this.reminderTime,
       schemaVersion: schemaVersion,
       aiProviderId: aiProviderId ?? this.aiProviderId,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      birthDate: birthDate ?? this.birthDate,
+      pronoun: pronoun ?? this.pronoun,
+      occupation: occupation ?? this.occupation,
+    );
+  }
+
+  /// Imposta i dati personali consentendo anche di AZZERARLI (null/"" → assente).
+  /// Usato da wizard e pagina Profilo, dove "campo vuoto" significa "non fornito".
+  UserProfile withPersonalData({
+    required String? firstName,
+    required String? lastName,
+    required DateTime? birthDate,
+    required Pronoun pronoun,
+    required String? occupation,
+  }) {
+    String? clean(String? s) => (s == null || s.trim().isEmpty) ? null : s.trim();
+    return UserProfile(
+      userId: userId,
+      onboardingCompleted: onboardingCompleted,
+      selectedGoals: selectedGoals,
+      dailyStreak: dailyStreak,
+      lastActiveDate: lastActiveDate,
+      notificationsEnabled: notificationsEnabled,
+      reminderTime: reminderTime,
+      schemaVersion: schemaVersion,
+      aiProviderId: aiProviderId,
+      firstName: clean(firstName),
+      lastName: clean(lastName),
+      birthDate: birthDate,
+      pronoun: pronoun,
+      occupation: clean(occupation),
     );
   }
 
@@ -68,6 +121,11 @@ class UserProfile {
         'reminderTime': reminderTime,
         'schemaVersion': schemaVersion,
         'aiProviderId': aiProviderId,
+        'firstName': firstName,
+        'lastName': lastName,
+        'birthDate': birthDate?.toIso8601String(),
+        'pronoun': pronoun.name,
+        'occupation': occupation,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
@@ -84,5 +142,20 @@ class UserProfile {
         reminderTime: j['reminderTime'] as String?,
         schemaVersion: j['schemaVersion'] as int,
         aiProviderId: j['aiProviderId'] as String? ?? 'on_device',
+        firstName: j['firstName'] as String?,
+        lastName: j['lastName'] as String?,
+        birthDate: j['birthDate'] == null
+            ? null
+            : DateTime.parse(j['birthDate'] as String),
+        pronoun: _pronounFromName(j['pronoun'] as String?),
+        occupation: j['occupation'] as String?,
       );
+
+  static Pronoun _pronounFromName(String? name) {
+    if (name == null) return Pronoun.nonSpecificato;
+    return Pronoun.values.firstWhere(
+      (p) => p.name == name,
+      orElse: () => Pronoun.nonSpecificato,
+    );
+  }
 }

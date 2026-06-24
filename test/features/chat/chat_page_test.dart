@@ -12,7 +12,7 @@ import 'package:open_well_being/features/chat/phone_dialer.dart';
 class _RecordingProvider implements AIProvider {
   int calls = 0;
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) async {
     calls++;
     return const AiReply('risposta-di-eliza');
   }
@@ -22,7 +22,7 @@ class _CapturingProvider implements AIProvider {
   String? lastMessage;
   List<ChatTurn> lastHistory = const [];
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) async {
     lastMessage = userMessage;
     lastHistory = history;
     return const AiReply('ok');
@@ -191,5 +191,5 @@ class _DelayedProvider implements AIProvider {
   _DelayedProvider(this._completer);
   final Completer<AiReply> _completer;
   @override
-  Future<AiReply> reply(String userMessage, List<ChatTurn> history) => _completer.future;
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history, {String? userContext}) => _completer.future;
 }
