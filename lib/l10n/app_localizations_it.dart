@@ -559,4 +559,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileSaved => 'Profilo salvato';
+
+  @override
+  String get onbConsentTitle => 'Privacy e dati';
+
+  @override
+  String get onbAccept => 'Accetto';
 }

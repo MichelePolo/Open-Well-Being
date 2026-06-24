@@ -197,5 +197,7 @@
   "wizardTitle": "Parlaci un po' di te",
   "wizardNote": "Questi dati restano sul tuo telefono e aiutano Eliza a rivolgersi a te. Puoi lasciarli vuoti o modificarli in seguito.",
   "skip": "Salta",
-  "profileSaved": "Profilo salvato"
+  "profileSaved": "Profilo salvato",
+  "onbConsentTitle": "Privacy e dati",
+  "onbAccept": "Accetto"
 }

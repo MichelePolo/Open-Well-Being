@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import '../../domain/vocab/goal.dart';
 import '../../l10n/app_localizations.dart';
 import '../profile/personal_info_form.dart';
+import '../settings/privacy_page.dart';
 
 /// Etichetta localizzata di un obiettivo dell'onboarding.
 String goalLabel(AppLocalizations l10n, Goal g) => switch (g) {
@@ -73,7 +74,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                 ),
                 onNext: () => setState(() => _step = 3),
               ),
-            _ => _Account(onGuest: _finish),
+            _ => _Consent(onAccept: _finish),
           },
         ),
       ),
@@ -182,21 +183,41 @@ class _PersonalInfoState extends State<_PersonalInfo> {
   }
 }
 
-class _Account extends StatelessWidget {
-  const _Account({required this.onGuest});
-  final VoidCallback onGuest;
+/// Step finale: consenso privacy. Ripete il disclaimer (i dati restano sul
+/// dispositivo) e conclude l'onboarding con "Accetto".
+class _Consent extends StatelessWidget {
+  const _Consent({required this.onAccept});
+  final VoidCallback onAccept;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.onbSyncTitle, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
-        Text(l10n.onbSyncBody),
-        const Spacer(),
-        FilledButton(onPressed: onGuest, child: Text(l10n.onbContinueGuest)),
+        Text(l10n.onbConsentTitle, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 16),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Text(l10n.privInBriefB,
+                style: Theme.of(context).textTheme.bodyMedium),
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const PrivacyPage()),
+            ),
+            child: Text(l10n.privTitle),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton(onPressed: onAccept, child: Text(l10n.onbAccept)),
+        ),
       ],
     );
   }

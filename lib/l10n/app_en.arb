@@ -183,5 +183,7 @@
   "wizardTitle": "Tell us a bit about you",
   "wizardNote": "This data stays on your phone and helps Eliza address you. You can leave it blank or edit it later.",
   "skip": "Skip",
-  "profileSaved": "Profile saved"
+  "profileSaved": "Profile saved",
+  "onbConsentTitle": "Privacy & data",
+  "onbAccept": "I accept"
 }

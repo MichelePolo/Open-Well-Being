@@ -1093,6 +1093,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Profilo salvato'**
   String get profileSaved;
+
+  /// No description provided for @onbConsentTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy e dati'**
+  String get onbConsentTitle;
+
+  /// No description provided for @onbAccept.
+  ///
+  /// In it, this message translates to:
+  /// **'Accetto'**
+  String get onbAccept;
 }
 
 class _AppLocalizationsDelegate

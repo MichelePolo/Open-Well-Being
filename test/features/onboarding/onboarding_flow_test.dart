@@ -50,7 +50,7 @@ void main() {
       await tester.tap(find.text('Ansia'));
       await tester.tap(find.text('Continua'));
       await tester.pump();
-      await tester.tap(find.text('Continua come ospite'));
+      await tester.tap(find.text('Accetto'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -77,7 +77,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continua')); // obiettivi (nessuno selezionato)
       await tester.pump();
-      await tester.tap(find.text('Continua come ospite'));
+      await tester.tap(find.text('Accetto'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
