@@ -147,12 +147,14 @@
 
   "trigWork": "Lavoro",
   "trigFamily": "Famiglia",
-  "trigRelationships": "Relazioni",
-  "trigSleep": "Sonno",
+  "trigStudy": "Studio / Università",
+  "trigFriends": "Amici",
+  "trigRelationship": "Relazione di Coppia",
   "trigHealth": "Salute",
+  "trigLackOfSleep": "Mancanza di Sonno",
+  "trigFreeTime": "Tempo Libero",
   "trigFinances": "Finanze",
-  "trigExercise": "Esercizio",
-  "trigSocial": "Sociale",
+  "trigWeather": "Tempo Atmosferico",
 
   "insightHabitMood": "Nei giorni in cui completi «{habit}», il tuo umore medio è più alto.",
   "@insightHabitMood": { "placeholders": { "habit": {} } },
@@ -203,5 +205,8 @@
   "chatModelNeeded": "Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.",
   "homeMoodQuestionNamed": "Come ti senti oggi, {name}?",
   "@homeMoodQuestionNamed": { "placeholders": { "name": {} } },
-  "homeMoodQuestionAnon": "Come ti senti oggi?"
+  "homeMoodQuestionAnon": "Come ti senti oggi?",
+  "detailsTriggersTitle": "Fattori d'influenza odierni (trigger)",
+  "detailsJournalTitle": "Diario libero (scrittura senza limiti)",
+  "detailsJournalHint": "Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo."
 }

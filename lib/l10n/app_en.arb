@@ -135,12 +135,14 @@
 
   "trigWork": "Work",
   "trigFamily": "Family",
-  "trigRelationships": "Relationships",
-  "trigSleep": "Sleep",
+  "trigStudy": "Study / University",
+  "trigFriends": "Friends",
+  "trigRelationship": "Relationship",
   "trigHealth": "Health",
+  "trigLackOfSleep": "Lack of sleep",
+  "trigFreeTime": "Free time",
   "trigFinances": "Finances",
-  "trigExercise": "Exercise",
-  "trigSocial": "Social",
+  "trigWeather": "Weather",
 
   "insightHabitMood": "On days when you complete \"{habit}\", your average mood is higher.",
   "insightTriggerMood": "When \"{trigger}\" is among the factors, your average mood tends to be lower.",
@@ -188,5 +190,8 @@
   "onbAccept": "I accept",
   "chatModelNeeded": "To chat with Eliza you need the AI model. Download it to get started.",
   "homeMoodQuestionNamed": "How are you feeling today, {name}?",
-  "homeMoodQuestionAnon": "How are you feeling today?"
+  "homeMoodQuestionAnon": "How are you feeling today?",
+  "detailsTriggersTitle": "Today's influencing factors (triggers)",
+  "detailsJournalTitle": "Free journal (write without limits)",
+  "detailsJournalHint": "Write freely about how you feel… Your thoughts stay private on your device."
 }

@@ -818,17 +818,23 @@ abstract class AppLocalizations {
   /// **'Famiglia'**
   String get trigFamily;
 
-  /// No description provided for @trigRelationships.
+  /// No description provided for @trigStudy.
   ///
   /// In it, this message translates to:
-  /// **'Relazioni'**
-  String get trigRelationships;
+  /// **'Studio / Università'**
+  String get trigStudy;
 
-  /// No description provided for @trigSleep.
+  /// No description provided for @trigFriends.
   ///
   /// In it, this message translates to:
-  /// **'Sonno'**
-  String get trigSleep;
+  /// **'Amici'**
+  String get trigFriends;
+
+  /// No description provided for @trigRelationship.
+  ///
+  /// In it, this message translates to:
+  /// **'Relazione di Coppia'**
+  String get trigRelationship;
 
   /// No description provided for @trigHealth.
   ///
@@ -836,23 +842,29 @@ abstract class AppLocalizations {
   /// **'Salute'**
   String get trigHealth;
 
+  /// No description provided for @trigLackOfSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Mancanza di Sonno'**
+  String get trigLackOfSleep;
+
+  /// No description provided for @trigFreeTime.
+  ///
+  /// In it, this message translates to:
+  /// **'Tempo Libero'**
+  String get trigFreeTime;
+
   /// No description provided for @trigFinances.
   ///
   /// In it, this message translates to:
   /// **'Finanze'**
   String get trigFinances;
 
-  /// No description provided for @trigExercise.
+  /// No description provided for @trigWeather.
   ///
   /// In it, this message translates to:
-  /// **'Esercizio'**
-  String get trigExercise;
-
-  /// No description provided for @trigSocial.
-  ///
-  /// In it, this message translates to:
-  /// **'Sociale'**
-  String get trigSocial;
+  /// **'Tempo Atmosferico'**
+  String get trigWeather;
 
   /// No description provided for @insightHabitMood.
   ///
@@ -1123,6 +1135,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Come ti senti oggi?'**
   String get homeMoodQuestionAnon;
+
+  /// No description provided for @detailsTriggersTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Fattori d\'influenza odierni (trigger)'**
+  String get detailsTriggersTitle;
+
+  /// No description provided for @detailsJournalTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Diario libero (scrittura senza limiti)'**
+  String get detailsJournalTitle;
+
+  /// No description provided for @detailsJournalHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo.'**
+  String get detailsJournalHint;
 }
 
 class _AppLocalizationsDelegate

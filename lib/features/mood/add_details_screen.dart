@@ -21,6 +21,20 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
   final TextEditingController _note = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // Precarica trigger e diario dall'entry esistente (modifica, non solo aggiunta).
+    final id = widget.existingLogId;
+    if (id != null) {
+      final existing = ref.read(moodRepositoryProvider).getById(id);
+      if (existing != null) {
+        _triggers.addAll(existing.triggers);
+        _note.text = existing.journalNote ?? '';
+      }
+    }
+  }
+
+  @override
   void dispose() {
     _note.dispose();
     super.dispose();
@@ -28,16 +42,11 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
 
   Future<void> _save() async {
     final repo = ref.read(moodRepositoryProvider);
-    final note = _note.text.isEmpty ? null : _note.text;
+    final note = _note.text.trim().isEmpty ? null : _note.text.trim();
     final existingId = widget.existingLogId;
-    if (existingId != null) {
-      final existing = repo.getById(existingId);
-      if (existing != null) {
-        await repo.add(existing.copyWith(triggers: _triggers.toList(), journalNote: note));
-      } else {
-        await repo.add(MoodEntry.create(
-            moodScore: widget.moodScore, triggers: _triggers.toList(), journalNote: note));
-      }
+    final existing = existingId == null ? null : repo.getById(existingId);
+    if (existing != null) {
+      await repo.add(existing.copyWith(triggers: _triggers.toList(), journalNote: note));
     } else {
       await repo.add(MoodEntry.create(
           moodScore: widget.moodScore, triggers: _triggers.toList(), journalNote: note));
@@ -50,39 +59,67 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.detailsWhatInfluenced, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
+          _SectionLabel(l10n.detailsTriggersTitle),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               for (final tag in TriggerTag.values)
                 FilterChip(
                   label: Text(triggerTagLabel(l10n, tag)),
                   selected: _triggers.contains(tag),
+                  showCheckmark: false,
                   onSelected: (_) => setState(() => _triggers.contains(tag)
                       ? _triggers.remove(tag)
                       : _triggers.add(tag)),
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
+          _SectionLabel(l10n.detailsJournalTitle),
+          const SizedBox(height: 10),
           TextField(
             controller: _note,
-            maxLines: 4,
+            minLines: 5,
+            maxLines: 10,
+            textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
-              labelText: l10n.detailsJournalOptional,
+              hintText: l10n.detailsJournalHint,
               border: const OutlineInputBorder(),
+              alignLabelWithHint: true,
             ),
           ),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: _save, child: Text(l10n.save)),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(onPressed: _save, child: Text(l10n.save)),
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// Intestazione di sezione in maiuscoletto spaziato, come nel mockup.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text.toUpperCase(),
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.8,
+          ),
     );
   }
 }

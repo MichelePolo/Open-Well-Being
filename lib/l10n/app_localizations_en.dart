@@ -406,22 +406,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trigFamily => 'Family';
 
   @override
-  String get trigRelationships => 'Relationships';
+  String get trigStudy => 'Study / University';
 
   @override
-  String get trigSleep => 'Sleep';
+  String get trigFriends => 'Friends';
+
+  @override
+  String get trigRelationship => 'Relationship';
 
   @override
   String get trigHealth => 'Health';
 
   @override
+  String get trigLackOfSleep => 'Lack of sleep';
+
+  @override
+  String get trigFreeTime => 'Free time';
+
+  @override
   String get trigFinances => 'Finances';
 
   @override
-  String get trigExercise => 'Exercise';
-
-  @override
-  String get trigSocial => 'Social';
+  String get trigWeather => 'Weather';
 
   @override
   String insightHabitMood(Object habit) {
@@ -575,4 +581,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeMoodQuestionAnon => 'How are you feeling today?';
+
+  @override
+  String get detailsTriggersTitle => 'Today\'s influencing factors (triggers)';
+
+  @override
+  String get detailsJournalTitle => 'Free journal (write without limits)';
+
+  @override
+  String get detailsJournalHint =>
+      'Write freely about how you feel… Your thoughts stay private on your device.';
 }

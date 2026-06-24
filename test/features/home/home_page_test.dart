@@ -53,14 +53,17 @@ home: Scaffold(body: HomePage())),
     expect(find.textContaining('Suggerimento'), findsOneWidget);
   });
 
-  testWidgets('con un mood di oggi mostra il riepilogo', (tester) async {
+  testWidgets('con un mood di oggi il check-in resta editabile + Aggiungi dettagli',
+      (tester) async {
     await tester.runAsync(() async {
       await repo.add(MoodEntry.create(moodScore: MoodScore.good));
       await tester.pumpWidget(harness());
       await tester.pump();
     });
     await tester.pump();
-    expect(find.textContaining('Umore di oggi'), findsOneWidget);
+    // il check-in resta montato (icone umore) e mostra il tasto dettagli
+    expect(find.bySemanticsLabel('Sereno'), findsOneWidget);
+    expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
   });
 
   testWidgets('la Home mostra la checklist delle abitudini', (tester) async {

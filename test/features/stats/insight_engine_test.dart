@@ -91,7 +91,7 @@ void main() {
     for (var i = 0; i < 6; i++) {
       moods.add(MoodEntry(
         logId: 's$i', timestamp: base.add(Duration(days: i)),
-        moodScore: MoodScore.no, triggers: const [TriggerTag.sleep],
+        moodScore: MoodScore.no, triggers: const [TriggerTag.lackOfSleep],
       ));
     }
     // 6 giorni senza "sleep" + umore alto (4)
@@ -110,7 +110,7 @@ void main() {
     final moods = [
       for (var i = 0; i < 3; i++)
         MoodEntry(logId: 'x$i', timestamp: base.add(Duration(days: i)),
-            moodScore: MoodScore.no, triggers: const [TriggerTag.sleep]),
+            moodScore: MoodScore.no, triggers: const [TriggerTag.lackOfSleep]),
       MoodEntry(logId: 'h', timestamp: base.add(const Duration(days: 9)),
           moodScore: MoodScore.good, triggers: const []),
     ];

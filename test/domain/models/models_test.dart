@@ -32,21 +32,21 @@ void main() {
   test('MoodEntry.create genera id UUID non vuoto e timestamp', () {
     final e = MoodEntry.create(
       moodScore: MoodScore.no,
-      triggers: [TriggerTag.work, TriggerTag.sleep],
+      triggers: [TriggerTag.work, TriggerTag.health],
       journalNote: 'giornata pesante',
     );
     expect(e.logId, isNotEmpty);
     expect(e.logId, isNot('mood'));
     expect(e.moodScore, MoodScore.no);
-    expect(e.triggers, [TriggerTag.work, TriggerTag.sleep]);
+    expect(e.triggers, [TriggerTag.work, TriggerTag.health]);
   });
 
   test('MoodEntry round-trip JSON', () {
-    final e = MoodEntry.create(moodScore: MoodScore.good, triggers: [TriggerTag.exercise]);
+    final e = MoodEntry.create(moodScore: MoodScore.good, triggers: [TriggerTag.freeTime]);
     final back = MoodEntry.fromJson(e.toJson());
     expect(back.logId, e.logId);
     expect(back.moodScore, MoodScore.good);
-    expect(back.triggers, [TriggerTag.exercise]);
+    expect(back.triggers, [TriggerTag.freeTime]);
   });
 
   test('Habit round-trip JSON con history', () {

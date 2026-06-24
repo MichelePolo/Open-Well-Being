@@ -16,7 +16,7 @@ void main() {
   });
 
   test('TriggerTag e Goal sono serializzabili via name', () {
-    expect(TriggerTag.values.byName('sleep'), TriggerTag.sleep);
+    expect(TriggerTag.values.byName('work'), TriggerTag.work);
     expect(Goal.values.byName('reduceAnxiety'), Goal.reduceAnxiety);
   });
 

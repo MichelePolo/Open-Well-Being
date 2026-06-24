@@ -407,22 +407,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get trigFamily => 'Famiglia';
 
   @override
-  String get trigRelationships => 'Relazioni';
+  String get trigStudy => 'Studio / Università';
 
   @override
-  String get trigSleep => 'Sonno';
+  String get trigFriends => 'Amici';
+
+  @override
+  String get trigRelationship => 'Relazione di Coppia';
 
   @override
   String get trigHealth => 'Salute';
 
   @override
+  String get trigLackOfSleep => 'Mancanza di Sonno';
+
+  @override
+  String get trigFreeTime => 'Tempo Libero';
+
+  @override
   String get trigFinances => 'Finanze';
 
   @override
-  String get trigExercise => 'Esercizio';
-
-  @override
-  String get trigSocial => 'Sociale';
+  String get trigWeather => 'Tempo Atmosferico';
 
   @override
   String insightHabitMood(Object habit) {
@@ -577,4 +583,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeMoodQuestionAnon => 'Come ti senti oggi?';
+
+  @override
+  String get detailsTriggersTitle => 'Fattori d\'influenza odierni (trigger)';
+
+  @override
+  String get detailsJournalTitle => 'Diario libero (scrittura senza limiti)';
+
+  @override
+  String get detailsJournalHint =>
+      'Scrivi liberamente come ti senti… I tuoi pensieri rimarranno privati sul dispositivo.';
 }

@@ -27,7 +27,11 @@ const Map<MoodScore, String> _moodEmoji = {
 };
 
 class MoodCheckIn extends ConsumerStatefulWidget {
-  const MoodCheckIn({super.key, this.onTalkToEliza});
+  const MoodCheckIn({super.key, this.initial, this.onTalkToEliza});
+
+  /// Umore già registrato oggi (se presente): la pillola lo mostra selezionato
+  /// e resta editabile (un nuovo tap aggiorna la stessa entry).
+  final MoodEntry? initial;
   final VoidCallback? onTalkToEliza;
 
   @override
@@ -37,8 +41,19 @@ class MoodCheckIn extends ConsumerStatefulWidget {
 class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
   MoodEntry? _saved;
 
+  @override
+  void initState() {
+    super.initState();
+    _saved = widget.initial;
+  }
+
   Future<void> _select(MoodScore score) async {
-    final entry = MoodEntry.create(moodScore: score);
+    final current = _saved;
+    // Se oggi c'è già un'entry, AGGIORNA (stesso logId, mantiene trigger/diario);
+    // altrimenti ne crea una nuova.
+    final entry = current != null
+        ? current.copyWith(moodScore: score)
+        : MoodEntry.create(moodScore: score);
     await ref.read(moodRepositoryProvider).add(entry);
     if (!mounted) return;
     setState(() => _saved = entry);
@@ -47,7 +62,6 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final locked = _saved != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -65,7 +79,7 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
                     emoji: _moodEmoji[score]!,
                     label: moodLabel(l10n, score),
                     selected: _saved?.moodScore == score,
-                    enabled: !locked,
+                    enabled: true, // sempre modificabile
                     onTap: () => _select(score),
                   ),
                 ),
