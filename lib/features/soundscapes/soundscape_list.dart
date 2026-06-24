@@ -14,13 +14,14 @@ class SoundscapeList extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(playbackControllerProvider);
     final ctrl = ref.read(playbackControllerProvider.notifier);
+    final lang = Localizations.localeOf(context).languageCode;
     return ListView(
       children: [
-        for (final t in soundscapes())
+        for (final t in soundscapes(lang: lang))
           Card(
             child: ListTile(
               title: Text(t.title),
-              subtitle: Text(l10n.contentMeta(soundscapeCategoryLabels[t.category]!, t.minutes)),
+              subtitle: Text(l10n.contentMeta(soundscapeCategoryLabel(l10n, t.category), t.minutes)),
               trailing: IconButton(
                 icon: Icon(
                   (state.track?.id == t.id && state.isPlaying)

@@ -751,6 +751,252 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Tutti i dati sono stati eliminati'**
   String get settingsDeleted;
+
+  /// No description provided for @learnCatAnxiety.
+  ///
+  /// In it, this message translates to:
+  /// **'Ansia'**
+  String get learnCatAnxiety;
+
+  /// No description provided for @learnCatProductivity.
+  ///
+  /// In it, this message translates to:
+  /// **'Produttività'**
+  String get learnCatProductivity;
+
+  /// No description provided for @learnCatSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get learnCatSleep;
+
+  /// No description provided for @learnCatMindfulness.
+  ///
+  /// In it, this message translates to:
+  /// **'Consapevolezza'**
+  String get learnCatMindfulness;
+
+  /// No description provided for @soundCatSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get soundCatSleep;
+
+  /// No description provided for @soundCatFocus.
+  ///
+  /// In it, this message translates to:
+  /// **'Focus'**
+  String get soundCatFocus;
+
+  /// No description provided for @soundCatMeditation.
+  ///
+  /// In it, this message translates to:
+  /// **'Meditazione'**
+  String get soundCatMeditation;
+
+  /// No description provided for @trigWork.
+  ///
+  /// In it, this message translates to:
+  /// **'Lavoro'**
+  String get trigWork;
+
+  /// No description provided for @trigFamily.
+  ///
+  /// In it, this message translates to:
+  /// **'Famiglia'**
+  String get trigFamily;
+
+  /// No description provided for @trigRelationships.
+  ///
+  /// In it, this message translates to:
+  /// **'Relazioni'**
+  String get trigRelationships;
+
+  /// No description provided for @trigSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get trigSleep;
+
+  /// No description provided for @trigHealth.
+  ///
+  /// In it, this message translates to:
+  /// **'Salute'**
+  String get trigHealth;
+
+  /// No description provided for @trigFinances.
+  ///
+  /// In it, this message translates to:
+  /// **'Finanze'**
+  String get trigFinances;
+
+  /// No description provided for @trigExercise.
+  ///
+  /// In it, this message translates to:
+  /// **'Esercizio'**
+  String get trigExercise;
+
+  /// No description provided for @trigSocial.
+  ///
+  /// In it, this message translates to:
+  /// **'Sociale'**
+  String get trigSocial;
+
+  /// No description provided for @insightHabitMood.
+  ///
+  /// In it, this message translates to:
+  /// **'Nei giorni in cui completi «{habit}», il tuo umore medio è più alto.'**
+  String insightHabitMood(Object habit);
+
+  /// No description provided for @insightTriggerMood.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando tra i fattori c\'è «{trigger}», il tuo umore medio tende a essere più basso.'**
+  String insightTriggerMood(Object trigger);
+
+  /// No description provided for @emergencyDisclaimer.
+  ///
+  /// In it, this message translates to:
+  /// **'Non sono un servizio di emergenza né un sostituto di un medico. Se stai pensando di farti del male, contatta subito qualcuno che può aiutarti.'**
+  String get emergencyDisclaimer;
+
+  /// No description provided for @emCall.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiama'**
+  String get emCall;
+
+  /// No description provided for @emName112.
+  ///
+  /// In it, this message translates to:
+  /// **'Emergenza (UE)'**
+  String get emName112;
+
+  /// No description provided for @emDesc112.
+  ///
+  /// In it, this message translates to:
+  /// **'Numero unico di emergenza.'**
+  String get emDesc112;
+
+  /// No description provided for @emDescTelefonoAmico.
+  ///
+  /// In it, this message translates to:
+  /// **'Ascolto per chi si sente solo o in difficoltà.'**
+  String get emDescTelefonoAmico;
+
+  /// No description provided for @emDescSamaritans.
+  ///
+  /// In it, this message translates to:
+  /// **'Supporto per chi è in crisi.'**
+  String get emDescSamaritans;
+
+  /// No description provided for @emDescAzzurro.
+  ///
+  /// In it, this message translates to:
+  /// **'Ascolto e aiuto per bambini e adolescenti.'**
+  String get emDescAzzurro;
+
+  /// No description provided for @privTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Informativa sulla privacy'**
+  String get privTitle;
+
+  /// No description provided for @privUpdated.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimo aggiornamento: 2026-06-23 · bozza pre-rilascio'**
+  String get privUpdated;
+
+  /// No description provided for @privInBriefH.
+  ///
+  /// In it, this message translates to:
+  /// **'In breve'**
+  String get privInBriefH;
+
+  /// No description provided for @privInBriefB.
+  ///
+  /// In it, this message translates to:
+  /// **'Open Well-Being è un\'app local-first: i tuoi dati (umore, diario, abitudini, profilo, conversazioni con l\'assistente) restano sul tuo dispositivo. Nessun account obbligatorio, nessuna pubblicità, nessun tracciamento. L\'assistente AI funziona interamente sul dispositivo.'**
+  String get privInBriefB;
+
+  /// No description provided for @privDataH.
+  ///
+  /// In it, this message translates to:
+  /// **'Quali dati e dove'**
+  String get privDataH;
+
+  /// No description provided for @privDataB.
+  ///
+  /// In it, this message translates to:
+  /// **'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Livie\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.'**
+  String get privDataB;
+
+  /// No description provided for @privNetH.
+  ///
+  /// In it, this message translates to:
+  /// **'Rete'**
+  String get privNetH;
+
+  /// No description provided for @privNetB.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app funziona offline. Le uniche interazioni di rete sono: il download una tantum del modello AI da Hugging Face (un fornitore terzo, che può registrare dati tecnici come l\'IP secondo la sua informativa; nessun tuo dato personale è incluso) e l\'apertura del dialer per chiamare i numeri di emergenza. L\'inferenza dell\'assistente avviene in locale.'**
+  String get privNetB;
+
+  /// No description provided for @privNoSaleH.
+  ///
+  /// In it, this message translates to:
+  /// **'Niente profilazione, pubblicità o vendita'**
+  String get privNoSaleH;
+
+  /// No description provided for @privNoSaleB.
+  ///
+  /// In it, this message translates to:
+  /// **'Non profiliamo a fini pubblicitari, non mostriamo annunci e non vendiamo né condividiamo i tuoi dati con terzi.'**
+  String get privNoSaleB;
+
+  /// No description provided for @privControlsH.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi controlli'**
+  String get privControlsH;
+
+  /// No description provided for @privControlsB.
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi esportare i tuoi dati e cancellarli del tutto (\"Cancella tutti i dati\") dalle Impostazioni. Disinstallando l\'app, i dati locali vengono rimossi.'**
+  String get privControlsB;
+
+  /// No description provided for @privSecurityH.
+  ///
+  /// In it, this message translates to:
+  /// **'Sicurezza'**
+  String get privSecurityH;
+
+  /// No description provided for @privSecurityB.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati locali sono cifrati a riposo (AES-256); la chiave è custodita nello storage sicuro del sistema. La protezione del dispositivo (blocco schermo, aggiornamenti) contribuisce alla sicurezza complessiva.'**
+  String get privSecurityB;
+
+  /// No description provided for @privMinorsH.
+  ///
+  /// In it, this message translates to:
+  /// **'Minori e contatti'**
+  String get privMinorsH;
+
+  /// No description provided for @privMinorsB.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app non richiede dati anagrafici e non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.'**
+  String get privMinorsB;
+
+  /// No description provided for @privFootnote.
+  ///
+  /// In it, this message translates to:
+  /// **'Questa è una sintesi. L\'informativa completa è nel repository del progetto (docs/legal/privacy-policy.md).'**
+  String get privFootnote;
 }
 
 class _AppLocalizationsDelegate

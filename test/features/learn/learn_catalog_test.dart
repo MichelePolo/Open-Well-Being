@@ -4,6 +4,17 @@ import 'package:open_well_being/features/learn/learn_article.dart';
 import 'package:open_well_being/features/learn/learn_catalog.dart';
 
 void main() {
+  test('catalogo EN: stessi id, titoli localizzati', () {
+    final it = learnArticles(lang: 'it');
+    final en = learnArticles(lang: 'en');
+    expect(en.length, it.length);
+    expect(en.map((a) => a.id).toSet(), it.map((a) => a.id).toSet());
+    final enBreath = en.firstWhere((a) => a.id == 'anx-respiro');
+    expect(enBreath.title, 'Three breaths to break anxiety');
+    final d = DateTime(2026, 6, 20);
+    expect(dailySuggestion(d, lang: 'en').id, dailySuggestion(d, lang: 'it').id);
+  });
+
   test('il catalogo include i 36 esercizi di mindfulness (40 contenuti totali)', () {
     expect(mindfulnessExercises.length, 36);
     expect(learnCatalog.length, 40);

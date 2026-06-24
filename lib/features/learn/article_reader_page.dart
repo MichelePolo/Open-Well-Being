@@ -16,7 +16,7 @@ class ArticleReaderPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            l10n.contentMeta(learnCategoryLabels[article.category]!, article.minutes),
+            l10n.contentMeta(learnCategoryLabel(l10n, article.category), article.minutes),
             style: Theme.of(context).textTheme.labelLarge,
           ),
           const SizedBox(height: 16),

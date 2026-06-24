@@ -2,12 +2,14 @@ import '../../core/util/dates.dart';
 import '../../domain/models/habit.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/trigger_tag.dart';
+import '../../l10n/app_localizations.dart';
 
 const int kMinInsightSample = 5;
 
 List<String> generateInsights({
   required List<MoodEntry> moods,
   required List<Habit> habits,
+  required AppLocalizations l10n,
   int minSample = kMinInsightSample,
 }) {
   if (moods.isEmpty) return const [];
@@ -40,7 +42,7 @@ List<String> generateInsights({
     final avgCompleted = avgOf(completedDays);
     final avgNotCompleted = avgOf(notCompletedDays);
     if (avgCompleted > avgNotCompleted) {
-      out.add('Nei giorni in cui completi «${habit.title}», il tuo umore medio è più alto.');
+      out.add(l10n.insightHabitMood(habit.title));
     }
   }
   return out;
@@ -48,6 +50,7 @@ List<String> generateInsights({
 
 List<String> triggerMoodInsights({
   required List<MoodEntry> moods,
+  required AppLocalizations l10n,
   int minSample = kMinInsightSample,
 }) {
   if (moods.isEmpty) return const [];
@@ -75,8 +78,7 @@ List<String> triggerMoodInsights({
   final out = <String>[];
 
   for (final tag in TriggerTag.values) {
-    final label = triggerTagLabels[tag];
-    if (label == null) continue;
+    final label = triggerTagLabel(l10n, tag);
 
     final withTrigger = allDays.where((k) => dayTriggers[k]?.contains(tag) ?? false).toSet();
     if (withTrigger.length < minSample) continue;
@@ -88,7 +90,7 @@ List<String> triggerMoodInsights({
     final avgWithout = avgForDays(withoutTrigger);
 
     if (avgWith < avgWithout) {
-      out.add("Quando tra i fattori c'è «$label», il tuo umore medio tende a essere più basso.");
+      out.add(l10n.insightTriggerMood(label));
     }
   }
   return out;

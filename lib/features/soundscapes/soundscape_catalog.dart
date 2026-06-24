@@ -26,7 +26,33 @@ const List<SoundscapeTrack> soundscapeCatalog = [
   ),
 ];
 
-List<SoundscapeTrack> soundscapes({SoundscapeCategory? category}) {
-  if (category == null) return soundscapeCatalog;
-  return soundscapeCatalog.where((t) => t.category == category).toList();
+/// Catalogo soundscapes in inglese (stessi id/categorie/minuti/asset).
+const List<SoundscapeTrack> soundscapeCatalogEn = [
+  SoundscapeTrack(
+    id: 'pioggia',
+    title: 'Autumn rain',
+    category: SoundscapeCategory.sleep,
+    minutes: 30,
+    asset: 'assets/audio/pioggia.wav',
+  ),
+  SoundscapeTrack(
+    id: 'onde-focus',
+    title: 'Waves for focus',
+    category: SoundscapeCategory.focus,
+    minutes: 20,
+    asset: 'assets/audio/onde-focus.wav',
+  ),
+  SoundscapeTrack(
+    id: 'respiro-guidato',
+    title: 'Guided breath',
+    category: SoundscapeCategory.meditation,
+    minutes: 10,
+    asset: 'assets/audio/respiro-guidato.wav',
+  ),
+];
+
+List<SoundscapeTrack> soundscapes({SoundscapeCategory? category, String lang = 'it'}) {
+  final catalog = lang == 'en' ? soundscapeCatalogEn : soundscapeCatalog;
+  if (category == null) return catalog;
+  return catalog.where((t) => t.category == category).toList();
 }

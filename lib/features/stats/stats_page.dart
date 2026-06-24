@@ -35,7 +35,10 @@ class _StatsPageState extends ConsumerState<StatsPage> {
         ? monthlyMoodAverages(moods, start, today)
         : moodSeries(moods, start, today);
     final streak = currentMoodStreak(moods, today);
-    final insights = [...generateInsights(moods: moods, habits: habits), ...triggerMoodInsights(moods: moods)];
+    final insights = [
+      ...generateInsights(moods: moods, habits: habits, l10n: l10n),
+      ...triggerMoodInsights(moods: moods, l10n: l10n),
+    ];
     final hasData = series.any((p) => p.average != null);
 
     return Scaffold(

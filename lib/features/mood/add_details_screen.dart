@@ -60,13 +60,13 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
           Wrap(
             spacing: 8,
             children: [
-              for (final entry in triggerTagLabels.entries)
+              for (final tag in TriggerTag.values)
                 FilterChip(
-                  label: Text(entry.value),
-                  selected: _triggers.contains(entry.key),
-                  onSelected: (_) => setState(() => _triggers.contains(entry.key)
-                      ? _triggers.remove(entry.key)
-                      : _triggers.add(entry.key)),
+                  label: Text(triggerTagLabel(l10n, tag)),
+                  selected: _triggers.contains(tag),
+                  onSelected: (_) => setState(() => _triggers.contains(tag)
+                      ? _triggers.remove(tag)
+                      : _triggers.add(tag)),
                 ),
             ],
           ),

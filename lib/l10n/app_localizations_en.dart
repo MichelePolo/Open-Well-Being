@@ -371,4 +371,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDeleted => 'All data has been deleted';
+
+  @override
+  String get learnCatAnxiety => 'Anxiety';
+
+  @override
+  String get learnCatProductivity => 'Productivity';
+
+  @override
+  String get learnCatSleep => 'Sleep';
+
+  @override
+  String get learnCatMindfulness => 'Mindfulness';
+
+  @override
+  String get soundCatSleep => 'Sleep';
+
+  @override
+  String get soundCatFocus => 'Focus';
+
+  @override
+  String get soundCatMeditation => 'Meditation';
+
+  @override
+  String get trigWork => 'Work';
+
+  @override
+  String get trigFamily => 'Family';
+
+  @override
+  String get trigRelationships => 'Relationships';
+
+  @override
+  String get trigSleep => 'Sleep';
+
+  @override
+  String get trigHealth => 'Health';
+
+  @override
+  String get trigFinances => 'Finances';
+
+  @override
+  String get trigExercise => 'Exercise';
+
+  @override
+  String get trigSocial => 'Social';
+
+  @override
+  String insightHabitMood(Object habit) {
+    return 'On days when you complete \"$habit\", your average mood is higher.';
+  }
+
+  @override
+  String insightTriggerMood(Object trigger) {
+    return 'When \"$trigger\" is among the factors, your average mood tends to be lower.';
+  }
+
+  @override
+  String get emergencyDisclaimer =>
+      'I\'m not an emergency service nor a substitute for a doctor. If you\'re thinking of harming yourself, reach out to someone who can help right away.';
+
+  @override
+  String get emCall => 'Call';
+
+  @override
+  String get emName112 => 'Emergency (EU)';
+
+  @override
+  String get emDesc112 => 'Single emergency number.';
+
+  @override
+  String get emDescTelefonoAmico =>
+      'A listening line for those feeling alone or in difficulty.';
+
+  @override
+  String get emDescSamaritans => 'Support for those in crisis.';
+
+  @override
+  String get emDescAzzurro => 'Listening and help for children and teens.';
+
+  @override
+  String get privTitle => 'Privacy policy';
+
+  @override
+  String get privUpdated => 'Last updated: 2026-06-23 · pre-release draft';
+
+  @override
+  String get privInBriefH => 'In short';
+
+  @override
+  String get privInBriefB =>
+      'Open Well-Being is a local-first app: your data (mood, journal, habits, profile, conversations with the assistant) stays on your device. No mandatory account, no ads, no tracking. The AI assistant runs entirely on the device.';
+
+  @override
+  String get privDataH => 'What data and where';
+
+  @override
+  String get privDataB =>
+      'Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Livie\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.';
+
+  @override
+  String get privNetH => 'Network';
+
+  @override
+  String get privNetB =>
+      'The app works offline. The only network interactions are: the one-time download of the AI model from Hugging Face (a third party that may log technical data such as your IP per its own policy; none of your personal data is included) and opening the dialer to call emergency numbers. The assistant\'s inference happens locally.';
+
+  @override
+  String get privNoSaleH => 'No profiling, ads, or sale';
+
+  @override
+  String get privNoSaleB =>
+      'We do not profile for advertising, we do not show ads, and we do not sell or share your data with third parties.';
+
+  @override
+  String get privControlsH => 'Your controls';
+
+  @override
+  String get privControlsB =>
+      'You can export your data and delete it entirely (\"Delete all data\") from Settings. Uninstalling the app removes the local data.';
+
+  @override
+  String get privSecurityH => 'Security';
+
+  @override
+  String get privSecurityB =>
+      'Local data is encrypted at rest (AES-256); the key is kept in the system\'s secure storage. Protecting your device (screen lock, updates) contributes to overall security.';
+
+  @override
+  String get privMinorsH => 'Minors and contacts';
+
+  @override
+  String get privMinorsB =>
+      'The app does not request personal details and is not intended to collect data from minors. For privacy questions, use the contact listed in the project\'s full policy.';
+
+  @override
+  String get privFootnote =>
+      'This is a summary. The full policy is in the project repository (docs/legal/privacy-policy.md).';
 }

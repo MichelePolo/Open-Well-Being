@@ -53,7 +53,8 @@ class HomePage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Builder(builder: (context) {
-            final suggestion = dailySuggestion(DateTime.now());
+            final suggestion = dailySuggestion(DateTime.now(),
+                lang: Localizations.localeOf(context).languageCode);
             return Card(
               child: ListTile(
                 title: Text(l10n.homeTipOfDay),

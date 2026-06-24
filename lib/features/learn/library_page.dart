@@ -21,7 +21,9 @@ class _LibraryPageState extends State<LibraryPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final articles = learnArticles(category: _category);
+    final articles = learnArticles(
+        category: _category,
+        lang: Localizations.localeOf(context).languageCode);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -56,7 +58,7 @@ class _LibraryPageState extends State<LibraryPage> {
                 ),
                 for (final c in LearnCategory.values)
                   ChoiceChip(
-                    label: Text(learnCategoryLabels[c]!),
+                    label: Text(learnCategoryLabel(l10n, c)),
                     selected: _category == c,
                     onSelected: (_) => setState(() => _category = c),
                   ),
@@ -70,7 +72,7 @@ class _LibraryPageState extends State<LibraryPage> {
                   Card(
                     child: ListTile(
                       title: Text(a.title),
-                      subtitle: Text(l10n.contentMeta(learnCategoryLabels[a.category]!, a.minutes)),
+                      subtitle: Text(l10n.contentMeta(learnCategoryLabel(l10n, a.category), a.minutes)),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
                       ),

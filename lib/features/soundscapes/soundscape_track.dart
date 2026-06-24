@@ -1,10 +1,14 @@
+import '../../l10n/app_localizations.dart';
+
 enum SoundscapeCategory { sleep, focus, meditation }
 
-const Map<SoundscapeCategory, String> soundscapeCategoryLabels = {
-  SoundscapeCategory.sleep: 'Sonno',
-  SoundscapeCategory.focus: 'Focus',
-  SoundscapeCategory.meditation: 'Meditazione',
-};
+/// Etichetta localizzata di una categoria di soundscape.
+String soundscapeCategoryLabel(AppLocalizations l10n, SoundscapeCategory c) =>
+    switch (c) {
+      SoundscapeCategory.sleep => l10n.soundCatSleep,
+      SoundscapeCategory.focus => l10n.soundCatFocus,
+      SoundscapeCategory.meditation => l10n.soundCatMeditation,
+    };
 
 class SoundscapeTrack {
   const SoundscapeTrack({

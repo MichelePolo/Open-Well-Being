@@ -372,4 +372,142 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsDeleted => 'Tutti i dati sono stati eliminati';
+
+  @override
+  String get learnCatAnxiety => 'Ansia';
+
+  @override
+  String get learnCatProductivity => 'Produttività';
+
+  @override
+  String get learnCatSleep => 'Sonno';
+
+  @override
+  String get learnCatMindfulness => 'Consapevolezza';
+
+  @override
+  String get soundCatSleep => 'Sonno';
+
+  @override
+  String get soundCatFocus => 'Focus';
+
+  @override
+  String get soundCatMeditation => 'Meditazione';
+
+  @override
+  String get trigWork => 'Lavoro';
+
+  @override
+  String get trigFamily => 'Famiglia';
+
+  @override
+  String get trigRelationships => 'Relazioni';
+
+  @override
+  String get trigSleep => 'Sonno';
+
+  @override
+  String get trigHealth => 'Salute';
+
+  @override
+  String get trigFinances => 'Finanze';
+
+  @override
+  String get trigExercise => 'Esercizio';
+
+  @override
+  String get trigSocial => 'Sociale';
+
+  @override
+  String insightHabitMood(Object habit) {
+    return 'Nei giorni in cui completi «$habit», il tuo umore medio è più alto.';
+  }
+
+  @override
+  String insightTriggerMood(Object trigger) {
+    return 'Quando tra i fattori c\'è «$trigger», il tuo umore medio tende a essere più basso.';
+  }
+
+  @override
+  String get emergencyDisclaimer =>
+      'Non sono un servizio di emergenza né un sostituto di un medico. Se stai pensando di farti del male, contatta subito qualcuno che può aiutarti.';
+
+  @override
+  String get emCall => 'Chiama';
+
+  @override
+  String get emName112 => 'Emergenza (UE)';
+
+  @override
+  String get emDesc112 => 'Numero unico di emergenza.';
+
+  @override
+  String get emDescTelefonoAmico =>
+      'Ascolto per chi si sente solo o in difficoltà.';
+
+  @override
+  String get emDescSamaritans => 'Supporto per chi è in crisi.';
+
+  @override
+  String get emDescAzzurro => 'Ascolto e aiuto per bambini e adolescenti.';
+
+  @override
+  String get privTitle => 'Informativa sulla privacy';
+
+  @override
+  String get privUpdated =>
+      'Ultimo aggiornamento: 2026-06-23 · bozza pre-rilascio';
+
+  @override
+  String get privInBriefH => 'In breve';
+
+  @override
+  String get privInBriefB =>
+      'Open Well-Being è un\'app local-first: i tuoi dati (umore, diario, abitudini, profilo, conversazioni con l\'assistente) restano sul tuo dispositivo. Nessun account obbligatorio, nessuna pubblicità, nessun tracciamento. L\'assistente AI funziona interamente sul dispositivo.';
+
+  @override
+  String get privDataH => 'Quali dati e dove';
+
+  @override
+  String get privDataB =>
+      'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Livie\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.';
+
+  @override
+  String get privNetH => 'Rete';
+
+  @override
+  String get privNetB =>
+      'L\'app funziona offline. Le uniche interazioni di rete sono: il download una tantum del modello AI da Hugging Face (un fornitore terzo, che può registrare dati tecnici come l\'IP secondo la sua informativa; nessun tuo dato personale è incluso) e l\'apertura del dialer per chiamare i numeri di emergenza. L\'inferenza dell\'assistente avviene in locale.';
+
+  @override
+  String get privNoSaleH => 'Niente profilazione, pubblicità o vendita';
+
+  @override
+  String get privNoSaleB =>
+      'Non profiliamo a fini pubblicitari, non mostriamo annunci e non vendiamo né condividiamo i tuoi dati con terzi.';
+
+  @override
+  String get privControlsH => 'I tuoi controlli';
+
+  @override
+  String get privControlsB =>
+      'Puoi esportare i tuoi dati e cancellarli del tutto (\"Cancella tutti i dati\") dalle Impostazioni. Disinstallando l\'app, i dati locali vengono rimossi.';
+
+  @override
+  String get privSecurityH => 'Sicurezza';
+
+  @override
+  String get privSecurityB =>
+      'I dati locali sono cifrati a riposo (AES-256); la chiave è custodita nello storage sicuro del sistema. La protezione del dispositivo (blocco schermo, aggiornamenti) contribuisce alla sicurezza complessiva.';
+
+  @override
+  String get privMinorsH => 'Minori e contatti';
+
+  @override
+  String get privMinorsB =>
+      'L\'app non richiede dati anagrafici e non è destinata alla raccolta di dati da minori. Per domande sulla privacy, usa il contatto indicato nell\'informativa completa del progetto.';
+
+  @override
+  String get privFootnote =>
+      'Questa è una sintesi. L\'informativa completa è nel repository del progetto (docs/legal/privacy-policy.md).';
 }
