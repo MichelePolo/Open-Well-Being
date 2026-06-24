@@ -409,8 +409,8 @@ In `lib/features/mood/mood_check_in.dart`:
             const SizedBox(height: 8),
             Card(
               child: ListTile(
-                title: const Text('Vuoi parlarne con Livie? 💬'),
-                onTap: widget.onTalkToLivie,
+                title: const Text('Vuoi parlarne con Eliza? 💬'),
+                onTap: widget.onTalkToEliza,
               ),
             ),
           ],

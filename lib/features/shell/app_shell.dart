@@ -44,7 +44,7 @@ class _AppShellState extends State<AppShell> {
         title: Text(labels[_index]),
       ),
       body: switch (_index) {
-        0 => HomePage(onTalkToLivie: () => setState(() => _index = 1)),
+        0 => HomePage(onTalkToEliza: () => setState(() => _index = 1)),
         1 => const ChatPage(),
         2 => const LibraryPage(),
         _ => PlaceholderPage(labels[_index]),

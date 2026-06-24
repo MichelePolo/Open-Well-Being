@@ -33,7 +33,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('it'),
-home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
+home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
       );
 
   testWidgets('tap su uno stato salva un MoodEntry e mostra conferma', (tester) async {
@@ -51,7 +51,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
     expect(find.textContaining('Umore registrato'), findsOneWidget);
   });
 
-  testWidgets('umore basso mostra il banner verso Livie', (tester) async {
+  testWidgets('umore basso mostra il banner verso Eliza', (tester) async {
     var tapped = false;
     await tester.runAsync(() async {
       await tester.pumpWidget(harness(onTalk: () => tapped = true));
@@ -61,8 +61,8 @@ home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
     });
     await tester.pump();
 
-    expect(find.textContaining('Livie'), findsOneWidget);
-    await tester.tap(find.textContaining('Livie'));
+    expect(find.textContaining('Eliza'), findsOneWidget);
+    await tester.tap(find.textContaining('Eliza'));
     await tester.pump();
     expect(tapped, true);
   });
@@ -75,7 +75,7 @@ home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump();
-    expect(find.textContaining('Livie'), findsNothing);
+    expect(find.textContaining('Eliza'), findsNothing);
   });
 
   testWidgets('dopo il check-in mostra "Aggiungi dettagli"', (tester) async {

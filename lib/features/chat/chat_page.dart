@@ -59,7 +59,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
           await ref.read(aiProviderProvider).reply(safeMessage, safeHistory);
       if (!mounted) return;
       setState(() {
-        _turns.add(ChatTurn(ChatRole.livie, reply.text));
+        _turns.add(ChatTurn(ChatRole.eliza, reply.text));
         // Fail-safe: crisi emersa nell'output del modello → mostra le risorse.
         if (reply.crisis) _crisis = true;
       });
@@ -124,7 +124,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
   }
 }
 
-/// Bolla di un messaggio: utente a destra (colore primario), Livie a sinistra
+/// Bolla di un messaggio: utente a destra (colore primario), Eliza a sinistra
 /// (superficie), messaggi di sistema centrati e discreti.
 class _MessageBubble extends StatelessWidget {
   const _MessageBubble({required this.turn});
@@ -176,7 +176,7 @@ class _MessageBubble extends StatelessWidget {
   }
 }
 
-/// Indicatore "Livie sta scrivendo…" mostrato durante la generazione.
+/// Indicatore "Eliza sta scrivendo…" mostrato durante la generazione.
 class _TypingIndicator extends StatelessWidget {
   const _TypingIndicator();
 

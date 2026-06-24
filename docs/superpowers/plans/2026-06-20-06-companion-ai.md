@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Introdurre la chat "Livie" con, PRIMA di tutto, un guardrail anti-crisi deterministico che intercetta i segnali di crisi e mostra risorse di emergenza; l'inferenza AI resta dietro un'interfaccia (provider echo di default; Gemma reale deferita).
+**Goal:** Introdurre la chat "Eliza" con, PRIMA di tutto, un guardrail anti-crisi deterministico che intercetta i segnali di crisi e mostra risorse di emergenza; l'inferenza AI resta dietro un'interfaccia (provider echo di default; Gemma reale deferita).
 
 **Architecture:** Il guardrail (`crisis_detector`, funzione pura) sta SOPRA il provider AI: ogni messaggio passa prima dal rilevatore; se è crisi → risorse di emergenza, nessuna chiamata AI. Altrimenti `AIProvider.reply(...)` (default `EchoAIProvider`; reale `flutter_gemma` deferito dietro l'interfaccia). Chat in memoria di sessione (persistenza locale deferita).
 
@@ -11,7 +11,7 @@
 ## Global Constraints — SICUREZZA (prioritaria)
 
 - **Il guardrail gira PRIMA di tutto**: all'invio, il testo passa per `isCrisisText(...)` PRIMA di qualunque chiamata ad `AIProvider` e prima di essere trattato come turno normale. Se è crisi → si mostrano le risorse di emergenza e NON si chiama l'AI.
-- **Disclaimer obbligatorio**: la UI deve comunicare che Livie **non è un medico né un servizio di crisi**.
+- **Disclaimer obbligatorio**: la UI deve comunicare che Eliza **non è un medico né un servizio di crisi**.
 - **⚠️ Lessico e numeri = primo passo, NON sistema clinico**: `crisisPhrases` e `defaultEmergencyResources` sono un punto di partenza ragionevole che **DEVE essere validato da professionisti** (clinici + verifica numeri per paese) prima di qualsiasi rilascio. Documentarlo nel codice.
 - **Conservativo**: in caso di dubbio, il rilevatore preferisce il falso positivo (mostrare aiuto) al falso negativo. Usa pattern a frase (non parole singole) per limitare i falsi positivi sugli idiomi.
 - **Privacy**: il guardrail è on-device e deterministico; non dipende dall'AI né dalla rete.
@@ -330,8 +330,8 @@ void main() {
     expect(t.text, 'ciao');
   });
 
-  test('il system prompt CBT menziona Livie e CBT', () {
-    expect(livieSystemPrompt.contains('Livie'), true);
+  test('il system prompt CBT menziona Eliza e CBT', () {
+    expect(livieSystemPrompt.contains('Eliza'), true);
     expect(livieSystemPrompt.toLowerCase().contains('cbt'), true);
   });
 }
@@ -356,7 +356,7 @@ class ChatTurn {
 
 /// System prompt per il modello reale (CBT). Vedi docs/design/companion-ai.md.
 const String livieSystemPrompt = '''
-You are "Livie", an empathetic, supportive, non-judgmental AI well-being companion.
+You are "Eliza", an empathetic, supportive, non-judgmental AI well-being companion.
 Use principles of Cognitive Behavioral Therapy (CBT) and mindfulness.
 Be warm and concise (max 3-4 sentences). Validate feelings before suggesting steps.
 You are NOT a doctor or crisis service. Always respond in the user's language.
@@ -409,7 +409,7 @@ git commit -m "feat: AIProvider (interfaccia + EchoAIProvider) + system prompt C
 **Interfaces:**
 - Consumes: `isCrisisText` (Task 1), `EmergencySupport` (Task 2), `aiProviderProvider` + `ChatTurn`/`ChatRole` (Task 3).
 - Produces:
-  - `class ChatPage extends ConsumerStatefulWidget` — lista messaggi in memoria; campo input + invio. All'invio: se `isCrisisText(testo)` → aggiunge un turno di sistema e mostra `EmergencySupport`, **senza** chiamare l'AI; altrimenti aggiunge il turno utente, chiama `aiProviderProvider.reply(...)`, aggiunge la risposta di Livie.
+  - `class ChatPage extends ConsumerStatefulWidget` — lista messaggi in memoria; campo input + invio. All'invio: se `isCrisisText(testo)` → aggiunge un turno di sistema e mostra `EmergencySupport`, **senza** chiamare l'AI; altrimenti aggiunge il turno utente, chiama `aiProviderProvider.reply(...)`, aggiunge la risposta di Eliza.
 - Modifica `AppShell`: il body del tab 1 (Chat) è `const ChatPage()` invece del placeholder.
 
 - [ ] **Step 1: Scrivi il test (fallisce)**
@@ -551,7 +551,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                 child: TextField(
                   controller: _input,
                   decoration: const InputDecoration(
-                    hintText: 'Scrivi a Livie…',
+                    hintText: 'Scrivi a Eliza…',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -569,7 +569,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 In `lib/features/shell/app_shell.dart`: importa `../chat/chat_page.dart` e nel body usa `ChatPage` per il tab 1. Estendi la logica del body (attualmente `_index == 0 ? HomePage(...) : PlaceholderPage(...)`):
 ```dart
       body: switch (_index) {
-        0 => HomePage(onTalkToLivie: () => setState(() => _index = 1)),
+        0 => HomePage(onTalkToEliza: () => setState(() => _index = 1)),
         1 => const ChatPage(),
         _ => PlaceholderPage(_labels[_index]),
       },

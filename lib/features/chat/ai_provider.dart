@@ -1,4 +1,4 @@
-enum ChatRole { user, livie, system }
+enum ChatRole { user, eliza, system }
 
 class ChatTurn {
   const ChatTurn(this.role, this.text);
@@ -9,8 +9,8 @@ class ChatTurn {
 /// System prompt completo per il modello reale (CBT) — vedi docs/design/companion-ai.md.
 /// NB: un guardrail deterministico on-device (crisis_detector) intercetta i segnali di
 /// crisi PRIMA e indipendentemente da questo prompt: qui è il SECONDO livello di difesa.
-const String livieSystemPrompt = '''
-You are "Livie", an empathetic, supportive, and non-judgmental AI well-being companion.
+const String elizaSystemPrompt = '''
+You are "Eliza", an empathetic, supportive, and non-judgmental AI well-being companion.
 Your purpose is to help users explore their feelings, manage stress, and build healthy
 mental habits using principles of Cognitive Behavioral Therapy (CBT) and mindfulness.
 

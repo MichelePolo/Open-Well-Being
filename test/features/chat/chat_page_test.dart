@@ -14,7 +14,7 @@ class _RecordingProvider implements AIProvider {
   @override
   Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
     calls++;
-    return const AiReply('risposta-di-livie');
+    return const AiReply('risposta-di-eliza');
   }
 }
 
@@ -54,7 +54,7 @@ home: Scaffold(body: ChatPage())),
     await tester.tap(find.byIcon(Icons.send));
     await tester.pumpAndSettle();
     expect(p.calls, 1);
-    expect(find.text('risposta-di-livie'), findsOneWidget);
+    expect(find.text('risposta-di-eliza'), findsOneWidget);
   });
 
   testWidgets('messaggio di crisi: NON chiama l\'AI e mostra emergenza', (tester) async {
@@ -173,7 +173,7 @@ home: Scaffold(body: ChatPage())),
     await tester.tap(find.byIcon(Icons.send));
     await tester.pump(); // avvia la generazione (non completata)
 
-    expect(find.text('Livie sta scrivendo…'), findsOneWidget);
+    expect(find.text('Eliza sta scrivendo…'), findsOneWidget);
     // invio disabilitato durante la generazione
     final sendBtn = tester.widget<IconButton>(
       find.ancestor(of: find.byIcon(Icons.send), matching: find.byType(IconButton)),
@@ -182,7 +182,7 @@ home: Scaffold(body: ChatPage())),
 
     completer.complete(const AiReply('risposta finale'));
     await tester.pumpAndSettle();
-    expect(find.text('Livie sta scrivendo…'), findsNothing);
+    expect(find.text('Eliza sta scrivendo…'), findsNothing);
     expect(find.text('risposta finale'), findsOneWidget);
   });
 }

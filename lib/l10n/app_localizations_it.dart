@@ -105,7 +105,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get moodDetails => 'Dettagli';
 
   @override
-  String get moodTalkToLivie => 'Vuoi parlarne con Livie? 💬';
+  String get moodTalkToEliza => 'Vuoi parlarne con Eliza? 💬';
 
   @override
   String get detailsWhatInfluenced => 'Cosa ha influito?';
@@ -299,13 +299,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sembra che tu stia attraversando un momento molto difficile.';
 
   @override
-  String get chatHint => 'Scrivi a Livie…';
+  String get chatHint => 'Scrivi a Eliza…';
 
   @override
   String get chatSend => 'Invia';
 
   @override
-  String get chatTyping => 'Livie sta scrivendo…';
+  String get chatTyping => 'Eliza sta scrivendo…';
 
   @override
   String get settingsLoading => 'Caricamento…';
@@ -470,7 +470,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privDataB =>
-      'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Livie\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.';
+      'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.';
 
   @override
   String get privNetH => 'Rete';

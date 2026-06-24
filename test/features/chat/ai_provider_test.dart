@@ -15,13 +15,13 @@ void main() {
     expect(t.text, 'ciao');
   });
 
-  test('il system prompt CBT menziona Livie e CBT', () {
-    expect(livieSystemPrompt.contains('Livie'), true);
-    expect(livieSystemPrompt.toLowerCase().contains('cbt'), true);
+  test('il system prompt CBT menziona Eliza e CBT', () {
+    expect(elizaSystemPrompt.contains('Eliza'), true);
+    expect(elizaSystemPrompt.toLowerCase().contains('cbt'), true);
   });
 
-  test('livieSystemPrompt contiene le clausole di sicurezza obbligatorie', () {
-    final p = livieSystemPrompt.toLowerCase();
+  test('elizaSystemPrompt contiene le clausole di sicurezza obbligatorie', () {
+    final p = elizaSystemPrompt.toLowerCase();
     expect(p.contains('not a doctor') || p.contains('not a doctor,'), true);
     expect(p, contains('crisis'));
     expect(p.contains("user's language"), true);              // A4

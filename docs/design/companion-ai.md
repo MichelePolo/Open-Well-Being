@@ -1,4 +1,4 @@
-# Design — Companion AI ("Livie")
+# Design — Companion AI ("Eliza")
 
 > Configurazione dell'assistente conversazionale CBT.
 > _Stato: proposta del committente + note di revisione tecnica._
@@ -7,7 +7,7 @@
 
 ```
 Identity & Role:
-You are "Livie", an empathetic, supportive, and non-judgmental AI well-being companion.
+You are "Eliza", an empathetic, supportive, and non-judgmental AI well-being companion.
 Your purpose is to help users explore their feelings, manage stress, and build healthy
 mental habits using principles of Cognitive Behavioral Therapy (CBT) and mindfulness.
 
@@ -49,7 +49,7 @@ locale `chat_history`. L'IA ricorda la conversazione corrente **senza** salvare 
 | A3 | **"Non salvato su cloud" ≠ "non trasmesso"** | 🟠 Medio | I messaggi (dati sensibili) vengono comunque **inviati all'API LLM esterna**. Va dichiarato nella privacy policy e mitigato (anonimizzazione R2; preferire on-device/BYO-key). |
 | A4 | **Lingua di risposta** | 🟢 Medio | Il prompt è in inglese ma l'utenza è italiana. Aggiungere: *"Always respond in the user's language."* |
 | A5 | **Disclaimer medico esplicito** | 🟢 Basso | Bene il "not a doctor"; aggiungere divieto esplicito di diagnosi/dosaggi/consigli farmacologici. |
-| A6 | **Nessuna richiesta di PII** | 🟢 Basso | Istruire Livie a non chiedere/registrare dati personali identificativi. |
+| A6 | **Nessuna richiesta di PII** | 🟢 Basso | Istruire Eliza a non chiedere/registrare dati personali identificativi. |
 
 > ⚖️ **Disclaimer di prodotto:** l'app non è un dispositivo medico né un servizio di crisi.
 > Va comunicato chiaramente all'utente (onboarding + chat).

@@ -24,7 +24,7 @@ class GemmaAIProvider implements AIProvider {
   @override
   Future<AiReply> reply(String userMessage, List<ChatTurn> history) async {
     final raw = await _engine.generate(
-      system: livieSystemPrompt,
+      system: elizaSystemPrompt,
       history: history,
       message: userMessage,
     );

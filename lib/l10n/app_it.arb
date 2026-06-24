@@ -40,7 +40,7 @@
   "@moodRecorded": { "placeholders": { "mood": {} } },
   "moodAddDetails": "Aggiungi dettagli",
   "moodDetails": "Dettagli",
-  "moodTalkToLivie": "Vuoi parlarne con Livie? 💬",
+  "moodTalkToEliza": "Vuoi parlarne con Eliza? 💬",
   "detailsWhatInfluenced": "Cosa ha influito?",
   "detailsJournalOptional": "Diario (opzionale)",
 
@@ -107,9 +107,9 @@
   "infoImportantBody": "Open Well-Being non è un servizio medico né un servizio di emergenza. In caso di crisi, contatta un professionista o i numeri di emergenza.",
 
   "chatCrisis": "Sembra che tu stia attraversando un momento molto difficile.",
-  "chatHint": "Scrivi a Livie…",
+  "chatHint": "Scrivi a Eliza…",
   "chatSend": "Invia",
-  "chatTyping": "Livie sta scrivendo…",
+  "chatTyping": "Eliza sta scrivendo…",
 
   "settingsLoading": "Caricamento…",
   "settingsGuestMode": "Modalità: ospite · Obiettivi: {count}",
@@ -170,7 +170,7 @@
   "privInBriefH": "In breve",
   "privInBriefB": "Open Well-Being è un'app local-first: i tuoi dati (umore, diario, abitudini, profilo, conversazioni con l'assistente) restano sul tuo dispositivo. Nessun account obbligatorio, nessuna pubblicità, nessun tracciamento. L'assistente AI funziona interamente sul dispositivo.",
   "privDataH": "Quali dati e dove",
-  "privDataB": "Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Livie\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d'uso.",
+  "privDataB": "Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d'uso.",
   "privNetH": "Rete",
   "privNetB": "L'app funziona offline. Le uniche interazioni di rete sono: il download una tantum del modello AI da Hugging Face (un fornitore terzo, che può registrare dati tecnici come l'IP secondo la sua informativa; nessun tuo dato personale è incluso) e l'apertura del dialer per chiamare i numeri di emergenza. L'inferenza dell'assistente avviene in locale.",
   "privNoSaleH": "Niente profilazione, pubblicità o vendita",

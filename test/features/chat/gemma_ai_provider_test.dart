@@ -26,7 +26,7 @@ void main() {
     final p = GemmaAIProvider(eng);
     final out = await p.reply('mi sento giù', const [ChatTurn(ChatRole.user, 'ciao')]);
     expect(eng.lastMessage, 'mi sento giù');
-    expect(eng.lastSystem, livieSystemPrompt);
+    expect(eng.lastSystem, elizaSystemPrompt);
     expect(eng.lastHistory.length, 1);
     expect(out.text, 'Ti ascolto, vuoi raccontarmi di più?');
     expect(out.crisis, false);
