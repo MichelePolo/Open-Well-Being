@@ -1105,6 +1105,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Accetto'**
   String get onbAccept;
+
+  /// No description provided for @chatModelNeeded.
+  ///
+  /// In it, this message translates to:
+  /// **'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.'**
+  String get chatModelNeeded;
 }
 
 class _AppLocalizationsDelegate

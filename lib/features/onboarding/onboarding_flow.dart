@@ -56,25 +56,26 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: switch (_step) {
+            // Consenso PRIMA di chiedere qualsiasi dato.
             0 => _Welcome(onNext: () => setState(() => _step = 1)),
-            1 => _PersonalInfo(
+            1 => _Consent(onAccept: () => setState(() => _step = 2)),
+            2 => _PersonalInfo(
                 onSkip: () => setState(() {
                   _personal = null;
-                  _step = 2;
+                  _step = 3;
                 }),
                 onContinue: (data) => setState(() {
                   _personal = data;
-                  _step = 2;
+                  _step = 3;
                 }),
               ),
-            2 => _Goals(
+            _ => _Goals(
                 selected: _selected,
                 onToggle: (g) => setState(
                   () => _selected.contains(g) ? _selected.remove(g) : _selected.add(g),
                 ),
-                onNext: () => setState(() => _step = 3),
+                onNext: _finish, // ultimo step: completa l'onboarding
               ),
-            _ => _Consent(onAccept: _finish),
           },
         ),
       ),

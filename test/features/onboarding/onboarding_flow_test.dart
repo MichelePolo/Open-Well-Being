@@ -44,13 +44,13 @@ void main() {
       await pumpFlow(tester);
       await tester.tap(find.text('Inizia'));
       await tester.pump();
+      await tester.tap(find.text('Accetto')); // consenso (subito dopo benvenuto)
+      await tester.pump();
       // step wizard: salta
       await tester.tap(find.text('Salta'));
       await tester.pump();
       await tester.tap(find.text('Ansia'));
-      await tester.tap(find.text('Continua'));
-      await tester.pump();
-      await tester.tap(find.text('Accetto'));
+      await tester.tap(find.text('Continua')); // obiettivi → completa
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -68,6 +68,8 @@ void main() {
       await pumpFlow(tester);
       await tester.tap(find.text('Inizia'));
       await tester.pump();
+      await tester.tap(find.text('Accetto')); // consenso (subito dopo benvenuto)
+      await tester.pump();
       // compila nome + pronome
       await tester.enterText(find.byType(TextField).first, 'Marco');
       await tester.pump();
@@ -75,9 +77,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continua')); // esce dal wizard
       await tester.pump();
-      await tester.tap(find.text('Continua')); // obiettivi (nessuno selezionato)
-      await tester.pump();
-      await tester.tap(find.text('Accetto'));
+      await tester.tap(find.text('Continua')); // obiettivi → completa
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });

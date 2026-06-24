@@ -565,4 +565,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onbAccept => 'Accetto';
+
+  @override
+  String get chatModelNeeded =>
+      'Per parlare con Eliza serve il modello AI. Scaricalo per iniziare.';
 }

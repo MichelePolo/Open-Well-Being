@@ -185,5 +185,6 @@
   "skip": "Skip",
   "profileSaved": "Profile saved",
   "onbConsentTitle": "Privacy & data",
-  "onbAccept": "I accept"
+  "onbAccept": "I accept",
+  "chatModelNeeded": "To chat with Eliza you need the AI model. Download it to get started."
 }

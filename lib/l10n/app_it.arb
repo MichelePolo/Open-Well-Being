@@ -199,5 +199,6 @@
   "skip": "Salta",
   "profileSaved": "Profilo salvato",
   "onbConsentTitle": "Privacy e dati",
-  "onbAccept": "Accetto"
+  "onbAccept": "Accetto",
+  "chatModelNeeded": "Per parlare con Eliza serve il modello AI. Scaricalo per iniziare."
 }
