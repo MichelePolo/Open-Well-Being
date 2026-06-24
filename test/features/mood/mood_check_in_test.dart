@@ -7,6 +7,7 @@ import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/mood_repository.dart';
+import 'package:open_well_being/domain/models/mood_entry.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
 import 'package:open_well_being/features/mood/mood_check_in.dart';
 
@@ -87,5 +88,43 @@ home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
     });
     await tester.pump();
     expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
+  });
+
+  Widget harnessWith(MoodEntry initial) => ProviderScope(
+        overrides: [moodRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('it'),
+            home: Scaffold(body: MoodCheckIn(initial: initial))),
+      );
+
+  testWidgets('con initial mostra subito "Aggiungi dettagli" (editabile)', (tester) async {
+    final e = MoodEntry.create(moodScore: MoodScore.good);
+    await tester.runAsync(() async {
+      await repo.add(e);
+      await tester.pumpWidget(harnessWith(e));
+      await tester.pump();
+    });
+    await tester.pump();
+    expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
+  });
+
+  testWidgets('re-tap su un altro umore AGGIORNA la stessa entry (no duplicati)',
+      (tester) async {
+    final e = MoodEntry.create(moodScore: MoodScore.good);
+    await tester.runAsync(() async {
+      await repo.add(e);
+      await tester.pumpWidget(harnessWith(e));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Teso')); // cambia umore
+      await tester.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pump();
+    final all = MoodRepository(box).getInRange(DateTime(2000), DateTime(2100));
+    expect(all.length, 1); // aggiornata, non duplicata
+    expect(all.first.logId, e.logId);
+    expect(all.first.moodScore, MoodScore.bad); // "Teso" = bad
   });
 }

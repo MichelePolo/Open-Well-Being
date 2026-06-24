@@ -69,7 +69,8 @@ class MoodEntry {
         timestamp: DateTime.parse(j['timestamp'] as String),
         moodScore: MoodScore.fromValue(j['moodScore'] as int),
         triggers: (j['triggers'] as List)
-            .map((e) => TriggerTag.values.byName(e as String))
+            .map((e) => triggerTagFromName(e as String))
+            .whereType<TriggerTag>()
             .toList(),
         journalNote: j['journalNote'] as String?,
         sentimentAnalyzed: j['sentimentAnalyzed'] as String?,

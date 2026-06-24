@@ -39,17 +39,8 @@ class HomePage extends ConsumerWidget {
                 ?.copyWith(fontStyle: FontStyle.italic),
           ),
           const SizedBox(height: 16),
-          if (latest == null)
-            MoodCheckIn(onTalkToEliza: onTalkToEliza)
-          else
-            Text(
-              l10n.homeMoodToday(
-                moodLabel(l10n, latest.moodScore),
-                '${latest.timestamp.hour.toString().padLeft(2, '0')}:'
-                '${latest.timestamp.minute.toString().padLeft(2, '0')}',
-              ),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+          // Sempre visibile e modificabile: pre-caricato con l'umore di oggi (se c'è).
+          MoodCheckIn(initial: latest, onTalkToEliza: onTalkToEliza),
           const SizedBox(height: 24),
           HabitChecklist(
             onAddHabit: () async {
