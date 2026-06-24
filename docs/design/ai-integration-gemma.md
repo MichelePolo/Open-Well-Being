@@ -23,7 +23,7 @@ Eseguire un modello **Gemma** quantizzato direttamente sul telefono.
 Gemma 2 **non ha un ruolo "system" dedicato**: si inseriscono le istruzioni nel primo turno `user`.
 ```
 <start_of_turn>user
-[SYSTEM PROMPT di Livie]
+[SYSTEM PROMPT di Eliza]
 
 Cronologia recente:
 - Utente: ...

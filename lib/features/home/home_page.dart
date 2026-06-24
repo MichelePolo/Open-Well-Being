@@ -12,8 +12,8 @@ import '../learn/learn_catalog.dart';
 import '../mood/mood_check_in.dart';
 
 class HomePage extends ConsumerWidget {
-  const HomePage({super.key, this.onTalkToLivie});
-  final VoidCallback? onTalkToLivie;
+  const HomePage({super.key, this.onTalkToEliza});
+  final VoidCallback? onTalkToEliza;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,7 +31,7 @@ class HomePage extends ConsumerWidget {
           Text(l10n.homeGreeting, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 16),
           if (latest == null)
-            MoodCheckIn(onTalkToLivie: onTalkToLivie)
+            MoodCheckIn(onTalkToEliza: onTalkToEliza)
           else
             Text(
               l10n.homeMoodToday(

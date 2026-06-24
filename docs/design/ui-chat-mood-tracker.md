@@ -1,20 +1,20 @@
-# Design — UI/UX Chat (Livie) & Mood Tracker
+# Design — UI/UX Chat (Eliza) & Mood Tracker
 
 > Linguaggio visivo condiviso: toni caldi, animazioni fluide, stress visivo azzerato.
 > _Stato: proposta del committente + note di revisione tecnica._
 
 ---
 
-## PARTE 1 — Chat UI (Livie)
+## PARTE 1 — Chat UI (Eliza)
 
 Sensazione target: parlare con un amico fidato, non con un bot di assistenza.
 
 ### Layout (dall'alto in basso)
 1. **Header fluido** — avatar a cerchio con gradiente pesca/arancio che **pulsa** durante
-   l'elaborazione (sostituisce i tre puntini). Stato: "Livie • Al tuo fianco", font sans-serif morbido.
+   l'elaborazione (sostituisce i tre puntini). Stato: "Eliza • Al tuo fianco", font sans-serif morbido.
 2. **Area conversazione** — sfondo crema `#FDFBF7` (no bianco puro).
    - Bubble utente: a destra, terracotta chiaro o salvia, testo bianco, angoli molto arrotondati.
-   - Bubble Livie: a sinistra, senza bordo rigido, grigio-azzurro chiarissimo/trasparente, interlinea generosa.
+   - Bubble Eliza: a sinistra, senza bordo rigido, grigio-azzurro chiarissimo/trasparente, interlinea generosa.
 3. **Input area (fissa in basso)** — barra arrotondata che cresce fino a 5 righe.
    Bottone invio: freccia/aeroplanino in cerchio pesca; **disabilitato a campo vuoto**.
 
@@ -46,7 +46,7 @@ Selettore temporale in alto: **[Settimana] [Mese] [Anno]**.
 
 ## Integrazione tra i moduli
 
-Dopo un check-in con `mood_score` 1 o 2 → banner discreto: *"Ti va di parlarne 5 minuti con Livie?"*.
+Dopo un check-in con `mood_score` 1 o 2 → banner discreto: *"Ti va di parlarne 5 minuti con Eliza?"*.
 Al tap → Chat UI con **contesto pre-popolato** per Gemma:
 ```
 Nota di sistema: Oggi l'utente ha registrato un umore molto basso a causa di:

@@ -90,7 +90,7 @@ home: Scaffold(body: HomePage())),
     });
     await tester.pump();
     expect(find.text('Come ti senti?'), findsOneWidget); // MoodCheckIn ANCORA montato
-    expect(find.textContaining('Livie'), findsOneWidget); // banner low-mood
+    expect(find.textContaining('Eliza'), findsOneWidget); // banner low-mood
     expect(find.textContaining('Aggiungi dettagli'), findsOneWidget);
   });
 }

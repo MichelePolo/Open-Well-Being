@@ -33,7 +33,7 @@
   "moodRecorded": "Mood recorded: {mood}",
   "moodAddDetails": "Add details",
   "moodDetails": "Details",
-  "moodTalkToLivie": "Want to talk about it with Livie? 💬",
+  "moodTalkToEliza": "Want to talk about it with Eliza? 💬",
   "detailsWhatInfluenced": "What influenced it?",
   "detailsJournalOptional": "Journal (optional)",
 
@@ -97,9 +97,9 @@
   "infoImportantBody": "Open Well-Being is not a medical service nor an emergency service. In a crisis, contact a professional or emergency numbers.",
 
   "chatCrisis": "It sounds like you're going through a really difficult time.",
-  "chatHint": "Write to Livie…",
+  "chatHint": "Write to Eliza…",
   "chatSend": "Send",
-  "chatTyping": "Livie is typing…",
+  "chatTyping": "Eliza is typing…",
 
   "settingsLoading": "Loading…",
   "settingsGuestMode": "Mode: guest · Goals: {count}",
@@ -156,7 +156,7 @@
   "privInBriefH": "In short",
   "privInBriefB": "Open Well-Being is a local-first app: your data (mood, journal, habits, profile, conversations with the assistant) stays on your device. No mandatory account, no ads, no tracking. The AI assistant runs entirely on the device.",
   "privDataH": "What data and where",
-  "privDataB": "Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Livie\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.",
+  "privDataB": "Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Eliza\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.",
   "privNetH": "Network",
   "privNetB": "The app works offline. The only network interactions are: the one-time download of the AI model from Hugging Face (a third party that may log technical data such as your IP per its own policy; none of your personal data is included) and opening the dialer to call emergency numbers. The assistant's inference happens locally.",
   "privNoSaleH": "No profiling, ads, or sale",

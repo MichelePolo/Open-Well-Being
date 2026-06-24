@@ -19,7 +19,7 @@
 
    // se già fatto:
    "Umore registrato: Buono (11:30) • Tag: Lavoro, Caffè"
-   [ Banner: "Vuoi sfogarti con Livie in chat? 💬" ]
+   [ Banner: "Vuoi sfogarti con Eliza in chat? 💬" ]
 
 3. ABITUDINI DI OGGI
    Progresso: [====== 60% ======]

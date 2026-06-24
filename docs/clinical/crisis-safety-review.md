@@ -5,7 +5,7 @@
 Ultimo aggiornamento audit tecnico: 2026-06-23.
 
 ## 1. Scopo e contesto
-Open Well-Being è un'app di benessere mentale **local-first**, gratuita, con un companion AI ("Livie") basato su CBT. **Non è** un dispositivo medico né un servizio di emergenza/crisi. Questo documento copre il **guardrail anti-crisi**: come l'app rileva segnali di rischio (autolesionismo/suicidio) e cosa mostra all'utente.
+Open Well-Being è un'app di benessere mentale **local-first**, gratuita, con un companion AI ("Eliza") basato su CBT. **Non è** un dispositivo medico né un servizio di emergenza/crisi. Questo documento copre il **guardrail anti-crisi**: come l'app rileva segnali di rischio (autolesionismo/suicidio) e cosa mostra all'utente.
 
 ## 2. Architettura (difesa a più livelli)
 1. **Rilevatore deterministico on-device** — `lib/features/chat/crisis_detector.dart` (`isCrisisText`): confronto di sottostringhe su un lessico, dopo normalizzazione (minuscole, rimozione accenti, spazi). Conservativo per design (preferisce i falsi positivi). **Gira prima e indipendentemente dall'AI**, anche offline/ospite.

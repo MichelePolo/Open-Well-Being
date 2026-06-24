@@ -105,7 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moodDetails => 'Details';
 
   @override
-  String get moodTalkToLivie => 'Want to talk about it with Livie? 💬';
+  String get moodTalkToEliza => 'Want to talk about it with Eliza? 💬';
 
   @override
   String get detailsWhatInfluenced => 'What influenced it?';
@@ -298,13 +298,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'It sounds like you\'re going through a really difficult time.';
 
   @override
-  String get chatHint => 'Write to Livie…';
+  String get chatHint => 'Write to Eliza…';
 
   @override
   String get chatSend => 'Send';
 
   @override
-  String get chatTyping => 'Livie is typing…';
+  String get chatTyping => 'Eliza is typing…';
 
   @override
   String get settingsLoading => 'Loading…';
@@ -468,7 +468,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privDataB =>
-      'Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Livie\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.';
+      'Mood and check-ins, habits, profile (in guest mode: only the goals) and conversations with \"Eliza\" are stored locally in an encrypted store (AES-256). We do not collect name, contacts, location, advertising identifiers, or usage analytics.';
 
   @override
   String get privNetH => 'Network';

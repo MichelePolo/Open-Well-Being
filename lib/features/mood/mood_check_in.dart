@@ -25,8 +25,8 @@ const Map<MoodScore, IconData> _moodIcons = {
 };
 
 class MoodCheckIn extends ConsumerStatefulWidget {
-  const MoodCheckIn({super.key, this.onTalkToLivie});
-  final VoidCallback? onTalkToLivie;
+  const MoodCheckIn({super.key, this.onTalkToEliza});
+  final VoidCallback? onTalkToEliza;
 
   @override
   ConsumerState<MoodCheckIn> createState() => _MoodCheckInState();
@@ -89,8 +89,8 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
             const SizedBox(height: 8),
             Card(
               child: ListTile(
-                title: Text(l10n.moodTalkToLivie),
-                onTap: widget.onTalkToLivie,
+                title: Text(l10n.moodTalkToEliza),
+                onTap: widget.onTalkToEliza,
               ),
             ),
           ],

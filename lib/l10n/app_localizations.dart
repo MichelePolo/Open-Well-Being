@@ -266,11 +266,11 @@ abstract class AppLocalizations {
   /// **'Dettagli'**
   String get moodDetails;
 
-  /// No description provided for @moodTalkToLivie.
+  /// No description provided for @moodTalkToEliza.
   ///
   /// In it, this message translates to:
-  /// **'Vuoi parlarne con Livie? 💬'**
-  String get moodTalkToLivie;
+  /// **'Vuoi parlarne con Eliza? 💬'**
+  String get moodTalkToEliza;
 
   /// No description provided for @detailsWhatInfluenced.
   ///
@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatHint.
   ///
   /// In it, this message translates to:
-  /// **'Scrivi a Livie…'**
+  /// **'Scrivi a Eliza…'**
   String get chatHint;
 
   /// No description provided for @chatSend.
@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatTyping.
   ///
   /// In it, this message translates to:
-  /// **'Livie sta scrivendo…'**
+  /// **'Eliza sta scrivendo…'**
   String get chatTyping;
 
   /// No description provided for @settingsLoading.
@@ -929,7 +929,7 @@ abstract class AppLocalizations {
   /// No description provided for @privDataB.
   ///
   /// In it, this message translates to:
-  /// **'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Livie\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.'**
+  /// **'Umore e check-in, abitudini, profilo (in modalità ospite: solo gli obiettivi) e le conversazioni con \"Eliza\" sono salvati localmente in un archivio cifrato (AES-256). Non raccogliamo nome, contatti, posizione, identificativi pubblicitari né dati analitici d\'uso.'**
   String get privDataB;
 
   /// No description provided for @privNetH.

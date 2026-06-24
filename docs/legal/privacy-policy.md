@@ -22,7 +22,7 @@ Tutti i seguenti dati sono salvati **localmente** sul dispositivo, in un archivi
 - **Umore e check-in** (punteggio, data/ora, eventuali trigger e note del diario).
 - **Abitudini** (titolo, frequenza, promemoria, storico di completamento).
 - **Profilo** (in modalità ospite: obiettivi scelti; nessun dato anagrafico richiesto).
-- **Conversazioni con l'assistente "Livie"** (elaborate on-device).
+- **Conversazioni con l'assistente "Eliza"** (elaborate on-device).
 
 Non raccogliamo nome, indirizzo, contatti, posizione, identificativi pubblicitari, né dati
 analitici d'uso.

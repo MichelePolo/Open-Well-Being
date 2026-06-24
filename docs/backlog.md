@@ -67,7 +67,7 @@ con chat AI on-device reale. Restano gap di spec, wiring di piattaforma e lavori
   Col clinico resta l'espansione del lessico (G6: forme indirette/refusi/slang/metodo) e la verifica numeri.
 - ✅ (Piano 27) Lessico EN base (G2), output-guard che mostra le risorse su crisi nell'output (G3),
   messaggio di emergenza del prompt nella lingua dell'utente (G4), risorsa minori Telefono Azzurro (G5).
-- 🟡 Qualità 1B limitata (non sempre segue "sei Livie") → mitigabile con modello più grande.
+- 🟡 Qualità 1B limitata (non sempre segue "sei Eliza") → mitigabile con modello più grande.
 - 🟡 Minor: `Colors.red` → `colorScheme.error` nel tile "Cancella dati"; `delay(1000ms)` nel
   test delete da sostituire con attesa su condizione; pulsante **stop** nel MiniPlayer.
 - 🟡 Refresh reattivo: pagine usano `refreshTickProvider`; verificare nessun caso scoperto.

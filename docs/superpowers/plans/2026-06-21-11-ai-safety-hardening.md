@@ -57,7 +57,7 @@ In `lib/features/chat/ai_provider.dart` sostituisci la costante `livieSystemProm
 /// NB: un guardrail deterministico on-device (crisis_detector) intercetta i segnali di
 /// crisi PRIMA e indipendentemente da questo prompt: qui è il SECONDO livello di difesa.
 const String livieSystemPrompt = '''
-You are "Livie", an empathetic, supportive, and non-judgmental AI well-being companion.
+You are "Eliza", an empathetic, supportive, and non-judgmental AI well-being companion.
 Your purpose is to help users explore their feelings, manage stress, and build healthy
 mental habits using principles of Cognitive Behavioral Therapy (CBT) and mindfulness.
 
@@ -150,7 +150,7 @@ final RegExp _phone = RegExp(r'\+?\d[\d\s().-]{5,}\d');
 
 /// Rimuove PII di contatto (email, telefoni) dal testo PRIMA dell'invio all'LLM.
 /// Conservativo: NON tenta di rilevare nomi propri (mitigati dal system prompt
-/// che vieta a Livie di chiedere PII). Il testo mostrato all'utente resta l'originale.
+/// che vieta a Eliza di chiedere PII). Il testo mostrato all'utente resta l'originale.
 String redactPii(String input) =>
     input.replaceAll(_email, '[email]').replaceAll(_phone, '[telefono]');
 ```

@@ -86,7 +86,7 @@ git commit -m "feat: util dayBounds (inizio/fine giornata)"
 **Interfaces:**
 - Consumes: `moodRepositoryProvider` (Piano 02), `MoodEntry`/`MoodScore` (Piano 01), `AppColors`.
 - Produces:
-  - `class MoodCheckIn extends ConsumerStatefulWidget { const MoodCheckIn({super.key, this.onTalkToLivie}); final VoidCallback? onTalkToLivie; }` — mostra 5 icone-umore (con label semantica). Al tap salva `MoodEntry.create(moodScore: scelto)` via `moodRepositoryProvider`, poi mostra conferma "Umore registrato"; se lo stato è `bad`/`no` mostra un banner "Vuoi parlarne con Livie? 💬" che invoca `onTalkToLivie`.
+  - `class MoodCheckIn extends ConsumerStatefulWidget { const MoodCheckIn({super.key, this.onTalkToEliza}); final VoidCallback? onTalkToEliza; }` — mostra 5 icone-umore (con label semantica). Al tap salva `MoodEntry.create(moodScore: scelto)` via `moodRepositoryProvider`, poi mostra conferma "Umore registrato"; se lo stato è `bad`/`no` mostra un banner "Vuoi parlarne con Eliza? 💬" che invoca `onTalkToEliza`.
   - Mappa pubblica `const moodLabels = {MoodScore.bad:'Pessimo', MoodScore.no:'No', MoodScore.neutral:'Neutro', MoodScore.good:'Buono', MoodScore.amazing:'Fantastico'}`.
 
 - [ ] **Step 1: Scrivi il test (fallisce)**
@@ -123,7 +123,7 @@ void main() {
 
   Widget harness({VoidCallback? onTalk}) => ProviderScope(
         overrides: [moodRepositoryProvider.overrideWithValue(repo)],
-        child: MaterialApp(home: Scaffold(body: MoodCheckIn(onTalkToLivie: onTalk))),
+        child: MaterialApp(home: Scaffold(body: MoodCheckIn(onTalkToEliza: onTalk))),
       );
 
   testWidgets('tap su uno stato salva un MoodEntry e mostra conferma', (tester) async {
@@ -141,7 +141,7 @@ void main() {
     expect(find.textContaining('Umore registrato'), findsOneWidget);
   });
 
-  testWidgets('umore basso mostra il banner verso Livie', (tester) async {
+  testWidgets('umore basso mostra il banner verso Eliza', (tester) async {
     var tapped = false;
     await tester.runAsync(() async {
       await tester.pumpWidget(harness(onTalk: () => tapped = true));
@@ -151,8 +151,8 @@ void main() {
     });
     await tester.pump();
 
-    expect(find.textContaining('Livie'), findsOneWidget);
-    await tester.tap(find.textContaining('Livie'));
+    expect(find.textContaining('Eliza'), findsOneWidget);
+    await tester.tap(find.textContaining('Eliza'));
     await tester.pump();
     expect(tapped, true);
   });
@@ -165,7 +165,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pump();
-    expect(find.textContaining('Livie'), findsNothing);
+    expect(find.textContaining('Eliza'), findsNothing);
   });
 }
 ```
@@ -203,8 +203,8 @@ const Map<MoodScore, IconData> _moodIcons = {
 };
 
 class MoodCheckIn extends ConsumerStatefulWidget {
-  const MoodCheckIn({super.key, this.onTalkToLivie});
-  final VoidCallback? onTalkToLivie;
+  const MoodCheckIn({super.key, this.onTalkToEliza});
+  final VoidCallback? onTalkToEliza;
 
   @override
   ConsumerState<MoodCheckIn> createState() => _MoodCheckInState();
@@ -246,8 +246,8 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
             const SizedBox(height: 8),
             Card(
               child: ListTile(
-                title: const Text('Vuoi parlarne con Livie? 💬'),
-                onTap: widget.onTalkToLivie,
+                title: const Text('Vuoi parlarne con Eliza? 💬'),
+                onTap: widget.onTalkToEliza,
               ),
             ),
           ],
@@ -460,8 +460,8 @@ git commit -m "feat: AddDetailsScreen (trigger + diario)"
 **Interfaces:**
 - Consumes: `moodRepositoryProvider`, `MoodCheckIn` (Task 2), `dayBounds` (Task 1).
 - Produces:
-  - `class HomePage extends ConsumerWidget { const HomePage({super.key, this.onTalkToLivie}); final VoidCallback? onTalkToLivie; }` — saluto + : se NON c'è un mood registrato oggi mostra `MoodCheckIn`; se c'è, mostra "Umore di oggi: <label> (HH:mm)"; in fondo una card "Suggerimento del giorno" (placeholder statico).
-- Modifica `AppShell`: il body del tab 0 (Home) è `HomePage(onTalkToLivie: () => setState(() => _index = 1))` (porta al tab Chat).
+  - `class HomePage extends ConsumerWidget { const HomePage({super.key, this.onTalkToEliza}); final VoidCallback? onTalkToEliza; }` — saluto + : se NON c'è un mood registrato oggi mostra `MoodCheckIn`; se c'è, mostra "Umore di oggi: <label> (HH:mm)"; in fondo una card "Suggerimento del giorno" (placeholder statico).
+- Modifica `AppShell`: il body del tab 0 (Home) è `HomePage(onTalkToEliza: () => setState(() => _index = 1))` (porta al tab Chat).
 
 - [ ] **Step 1: Scrivi il test (fallisce)**
 
@@ -535,8 +535,8 @@ import '../../domain/models/mood_entry.dart';
 import '../mood/mood_check_in.dart';
 
 class HomePage extends ConsumerWidget {
-  const HomePage({super.key, this.onTalkToLivie});
-  final VoidCallback? onTalkToLivie;
+  const HomePage({super.key, this.onTalkToEliza});
+  final VoidCallback? onTalkToEliza;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -552,7 +552,7 @@ class HomePage extends ConsumerWidget {
           Text('Ciao 👋', style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 16),
           if (latest == null)
-            MoodCheckIn(onTalkToLivie: onTalkToLivie)
+            MoodCheckIn(onTalkToEliza: onTalkToEliza)
           else
             Text(
               'Umore di oggi: ${moodLabels[latest.moodScore]} '
@@ -577,7 +577,7 @@ class HomePage extends ConsumerWidget {
 Modifica `lib/features/shell/app_shell.dart`: importa `HomePage` e sostituisci il body quando `_index == 0`. Cambia la riga `body: PlaceholderPage(_labels[_index]),` con:
 ```dart
       body: _index == 0
-          ? HomePage(onTalkToLivie: () => setState(() => _index = 1))
+          ? HomePage(onTalkToEliza: () => setState(() => _index = 1))
           : PlaceholderPage(_labels[_index]),
 ```
 e aggiungi in testa `import '../home/home_page.dart';`.
@@ -611,4 +611,4 @@ git commit -m "feat: HomePage (check-in/riepilogo + suggerimento) integrata nell
 
 **Scan placeholder:** ✅ nessun TBD; codice/comandi reali in ogni step. Le note di aggiornamento ai test esistenti (shell) sono esplicite.
 
-**Coerenza tipi:** ✅ `dayBounds`, `MoodCheckIn`/`onTalkToLivie`, `moodLabels`, `AddDetailsScreen.moodScore`, `HomePage.onTalkToLivie` coerenti tra definizione e uso. `moodRepositoryProvider` (Piano 02) usato con override reale + `tester.runAsync` per i test che scrivono.
+**Coerenza tipi:** ✅ `dayBounds`, `MoodCheckIn`/`onTalkToEliza`, `moodLabels`, `AddDetailsScreen.moodScore`, `HomePage.onTalkToEliza` coerenti tra definizione e uso. `moodRepositoryProvider` (Piano 02) usato con override reale + `tester.runAsync` per i test che scrivono.
