@@ -31,6 +31,13 @@ class GemmaLlmEngine implements LlmEngine {
   LlmModelStatus _status = LlmModelStatus.absent;
   InferenceModel? _model;
 
+  /// Sessione di chat PERSISTENTE della conversazione corrente. Per i modelli
+  /// `.litertlm` su Android il template e la memoria dei turni sono gestiti dal
+  /// motore nativo: va riusata la stessa sessione, inviando solo il messaggio
+  /// nuovo a ogni turno. Ricrearla a ogni messaggio (come prima) perdeva il
+  /// contesto → risposte ripetitive/scollegate.
+  InferenceChat? _chat;
+
   @override
   LlmModelStatus get status => _status;
 
@@ -115,16 +122,24 @@ class GemmaLlmEngine implements LlmEngine {
     required String message,
   }) async {
     final model = await _activeModel();
-    // Chat "stateless": ricostruiamo il contesto a ogni chiamata. Il system
-    // prompt di sicurezza è iniettato nativamente; la history (già redatta a
-    // monte) viene rigiocata escludendo i turni di sistema (artefatti UI).
-    final chat = await model.createChat(systemInstruction: system);
-    for (final turn in history) {
-      if (turn.role == ChatRole.system) continue;
-      await chat.addQueryChunk(
-        Message.text(text: turn.text, isUser: turn.role == ChatRole.user),
-      );
+    // SESSIONE PERSISTENTE: una conversazione = una chat nativa che mantiene il
+    // contesto (turni utente E risposte del modello). `history` vuota = nuova
+    // conversazione → nuova sessione con il system prompt corrente. Altrimenti
+    // si riusa la sessione e si invia SOLO il messaggio nuovo: il motore nativo
+    // (.litertlm) ha già i turni precedenti nella sua KV-cache.
+    if (history.isEmpty || _chat == null) {
+      final chat = await model.createChat(systemInstruction: system);
+      // Fallback: se ricreiamo a metà conversazione (sessione persa), ripopola
+      // il contesto dalla history redatta, escludendo i turni di sistema (UI).
+      for (final turn in history) {
+        if (turn.role == ChatRole.system) continue;
+        await chat.addQueryChunk(
+          Message.text(text: turn.text, isUser: turn.role == ChatRole.user),
+        );
+      }
+      _chat = chat;
     }
+    final chat = _chat!;
     await chat.addQueryChunk(Message.text(text: message, isUser: true));
     final response = await chat.generateChatResponse();
     return switch (response) {
