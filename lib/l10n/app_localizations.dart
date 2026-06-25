@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbSyncTitle.
   ///
   /// In it, this message translates to:
-  /// **'Vuoi sincronizzare?'**
+  /// **'Sincronizzazione Account (Opzionale)'**
   String get onbSyncTitle;
 
   /// No description provided for @onbSyncBody.
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbGoalAnxiety.
   ///
   /// In it, this message translates to:
-  /// **'Ansia'**
+  /// **'Ridurre l\'Ansia'**
   String get onbGoalAnxiety;
 
   /// No description provided for @onbGoalProcrastination.
@@ -515,13 +515,13 @@ abstract class AppLocalizations {
   /// No description provided for @onbGoalSleep.
   ///
   /// In it, this message translates to:
-  /// **'Sonno'**
+  /// **'Migliorare il Sonno'**
   String get onbGoalSleep;
 
   /// No description provided for @onbGoalProductivity.
   ///
   /// In it, this message translates to:
-  /// **'Produttività'**
+  /// **'Aumentare la Produttività'**
   String get onbGoalProductivity;
 
   /// No description provided for @onbGoalAwareness.
@@ -1165,6 +1165,126 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Le tue voci appariranno qui. Registra il tuo umore per iniziare.'**
   String get diaryEmpty;
+
+  /// No description provided for @onbProjectTag.
+  ///
+  /// In it, this message translates to:
+  /// **'Project Open Well-Being'**
+  String get onbProjectTag;
+
+  /// No description provided for @onbWelcomeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Il benessere mentale, per tutti.'**
+  String get onbWelcomeTitle;
+
+  /// No description provided for @onbWelcomeBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Benvenuto su Open Well-Being, uno spazio digitale inclusivo e privato per monitorare il tuo stato d\'animo, coltivare sane abitudini ed esplorare pillole di psicologia comportamentale.'**
+  String get onbWelcomeBody;
+
+  /// No description provided for @onbPrivacyCardTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Trasparenza e Privacy al 100%'**
+  String get onbPrivacyCardTitle;
+
+  /// No description provided for @onbPrivacyCardBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Gratis per sempre. Nessun paywall, nessun conto alla rovescia promozionale, nessun acquisto in-app. I tuoi diari e dati sull\'umore rimangono protetti localmente sul tuo dispositivo.'**
+  String get onbPrivacyCardBody;
+
+  /// No description provided for @onbNameQuestion.
+  ///
+  /// In it, this message translates to:
+  /// **'Come possiamo chiamarti?'**
+  String get onbNameQuestion;
+
+  /// No description provided for @onbStartCta.
+  ///
+  /// In it, this message translates to:
+  /// **'Iniziamo l\'esplorazione'**
+  String get onbStartCta;
+
+  /// No description provided for @onbGoalsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Quali sono i tuoi obiettivi di benessere?'**
+  String get onbGoalsTitle;
+
+  /// No description provided for @onbGoalsSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona una o più aree su cui vorresti lavorare oggi. Ci aiuterà a evidenziare i contenuti ideali nella tua Home.'**
+  String get onbGoalsSubtitle;
+
+  /// No description provided for @onbGoalSelfEsteem.
+  ///
+  /// In it, this message translates to:
+  /// **'Sviluppare l\'Autostima'**
+  String get onbGoalSelfEsteem;
+
+  /// No description provided for @onbGoalStress.
+  ///
+  /// In it, this message translates to:
+  /// **'Gestire lo Stress'**
+  String get onbGoalStress;
+
+  /// No description provided for @onbGoalRelationships.
+  ///
+  /// In it, this message translates to:
+  /// **'Coltivare Relazioni Sane'**
+  String get onbGoalRelationships;
+
+  /// No description provided for @onbBack.
+  ///
+  /// In it, this message translates to:
+  /// **'Indietro'**
+  String get onbBack;
+
+  /// No description provided for @onbSyncSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi accedere con un account se desideri sincronizzare i dati su più dispositivi in futuro. In caso contrario, procedi in modalità Ospite: tutti i tuoi diari rimarranno esclusivamente su questo dispositivo.'**
+  String get onbSyncSubtitle;
+
+  /// No description provided for @onbSyncGoogle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizza con Google'**
+  String get onbSyncGoogle;
+
+  /// No description provided for @onbSyncApple.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizza con Apple'**
+  String get onbSyncApple;
+
+  /// No description provided for @onbSyncNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun obbligo: se premi \'Procedi in locale\', i dati verranno salvati unicamente nel database locale del tuo dispositivo (Privacy Totale).'**
+  String get onbSyncNote;
+
+  /// No description provided for @onbProceedLocal.
+  ///
+  /// In it, this message translates to:
+  /// **'Procedi in locale'**
+  String get onbProceedLocal;
+
+  /// No description provided for @onbSyncSoon.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione non ancora disponibile'**
+  String get onbSyncSoon;
+
+  /// No description provided for @onbPhase.
+  ///
+  /// In it, this message translates to:
+  /// **'Fase {n} di 3'**
+  String onbPhase(int n);
 }
 
 class _AppLocalizationsDelegate

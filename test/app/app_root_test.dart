@@ -48,7 +48,7 @@ void main() {
     // prima pump: stato loading; seconda pump: FutureProvider risolto
     await tester.pump();
     await tester.pump();
-    expect(find.text('Inizia'), findsOneWidget); // schermata di benvenuto
+    expect(find.text('Iniziamo l\'esplorazione'), findsOneWidget); // schermata di benvenuto
   });
 
   testWidgets('onboarding completato -> mostra AppShell', (tester) async {

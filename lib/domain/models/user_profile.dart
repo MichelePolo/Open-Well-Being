@@ -132,7 +132,8 @@ class UserProfile {
         userId: j['userId'] as String,
         onboardingCompleted: j['onboardingCompleted'] as bool,
         selectedGoals: (j['selectedGoals'] as List)
-            .map((e) => Goal.values.byName(e as String))
+            .map((e) => goalFromName(e as String))
+            .whereType<Goal>()
             .toList(),
         dailyStreak: j['dailyStreak'] as int,
         lastActiveDate: j['lastActiveDate'] == null

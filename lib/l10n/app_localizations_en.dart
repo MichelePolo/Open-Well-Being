@@ -219,7 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbWhatToWorkOn => 'What do you want to work on?';
 
   @override
-  String get onbSyncTitle => 'Want to sync?';
+  String get onbSyncTitle => 'Account Sync (Optional)';
 
   @override
   String get onbSyncBody =>
@@ -229,16 +229,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbContinueGuest => 'Continue as guest';
 
   @override
-  String get onbGoalAnxiety => 'Anxiety';
+  String get onbGoalAnxiety => 'Reduce Anxiety';
 
   @override
   String get onbGoalProcrastination => 'Procrastination';
 
   @override
-  String get onbGoalSleep => 'Sleep';
+  String get onbGoalSleep => 'Improve Sleep';
 
   @override
-  String get onbGoalProductivity => 'Productivity';
+  String get onbGoalProductivity => 'Boost Productivity';
 
   @override
   String get onbGoalAwareness => 'Awareness';
@@ -598,4 +598,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get diaryEmpty =>
       'Your entries will appear here. Log your mood to get started.';
+
+  @override
+  String get onbProjectTag => 'Project Open Well-Being';
+
+  @override
+  String get onbWelcomeTitle => 'Mental well-being, for everyone.';
+
+  @override
+  String get onbWelcomeBody =>
+      'Welcome to Open Well-Being, an inclusive and private digital space to track your mood, build healthy habits, and explore bites of behavioral psychology.';
+
+  @override
+  String get onbPrivacyCardTitle => '100% Transparency & Privacy';
+
+  @override
+  String get onbPrivacyCardBody =>
+      'Free forever. No paywall, no promotional countdown, no in-app purchases. Your journals and mood data stay protected locally on your device.';
+
+  @override
+  String get onbNameQuestion => 'What can we call you?';
+
+  @override
+  String get onbStartCta => 'Let\'s start exploring';
+
+  @override
+  String get onbGoalsTitle => 'What are your well-being goals?';
+
+  @override
+  String get onbGoalsSubtitle =>
+      'Select one or more areas you\'d like to work on today. It helps us highlight the right content on your Home.';
+
+  @override
+  String get onbGoalSelfEsteem => 'Build Self-Esteem';
+
+  @override
+  String get onbGoalStress => 'Manage Stress';
+
+  @override
+  String get onbGoalRelationships => 'Nurture Healthy Relationships';
+
+  @override
+  String get onbBack => 'Back';
+
+  @override
+  String get onbSyncSubtitle =>
+      'You can sign in with an account if you want to sync your data across devices in the future. Otherwise, continue as Guest: all your journals stay solely on this device.';
+
+  @override
+  String get onbSyncGoogle => 'Sync with Google';
+
+  @override
+  String get onbSyncApple => 'Sync with Apple';
+
+  @override
+  String get onbSyncNote =>
+      'No obligation: if you tap \'Continue locally\', your data is saved only in your device\'s local database (Total Privacy).';
+
+  @override
+  String get onbProceedLocal => 'Continue locally';
+
+  @override
+  String get onbSyncSoon => 'Sync is not available yet';
+
+  @override
+  String onbPhase(int n) {
+    return 'Step $n of 3';
+  }
 }
