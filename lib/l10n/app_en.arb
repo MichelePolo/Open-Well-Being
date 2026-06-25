@@ -229,7 +229,5 @@
   "habitsToday": "Today's habits",
   "habitRoutine": "Routine",
   "habitReminderShort": "Reminder: {time}",
-  "homeDiaryBadge": "Wellness Diary",
-  "libReadArticle": "Read article",
-  "readMinutes": "{minutes} min read"
+  "homeDiaryBadge": "Wellness Diary"
 }

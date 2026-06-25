@@ -246,8 +246,5 @@
   "habitRoutine": "Routine",
   "habitReminderShort": "Promemoria: {time}",
   "@habitReminderShort": {"placeholders": {"time": {}}},
-  "homeDiaryBadge": "Wellness Diary",
-  "libReadArticle": "Leggi articolo",
-  "readMinutes": "{minutes} min di lettura",
-  "@readMinutes": { "placeholders": { "minutes": {} } }
+  "homeDiaryBadge": "Wellness Diary"
 }

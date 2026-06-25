@@ -25,8 +25,8 @@ class ArticleReaderPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: SectionBadge(
-                    '${learnCategoryLabel(l10n, article.category)} · '
-                    '${l10n.readMinutes(article.minutes)}',
+                    l10n.contentMeta(
+                        learnCategoryLabel(l10n, article.category), article.minutes),
                     AppColors.terracotta,
                   ),
                 ),

@@ -142,22 +142,6 @@ class _ArticleCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: t.bodyMedium?.copyWith(color: muted, height: 1.35),
                 ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Text(
-                      l10n.libReadArticle.toUpperCase(),
-                      style: t.labelLarge?.copyWith(
-                        color: AppColors.terracotta,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    const Icon(Icons.arrow_forward,
-                        size: 18, color: AppColors.terracotta),
-                  ],
-                ),
               ],
             ),
           ),
