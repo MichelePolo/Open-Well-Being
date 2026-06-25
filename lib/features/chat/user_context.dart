@@ -5,11 +5,25 @@ const List<String> _months = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/// Costruisce il blocco di CONTESTO UTENTE da anteporre al system prompt di Eliza.
-/// Include SOLO i campi presenti nel profilo. Stringa vuota se non c'è nulla.
+/// Costruisce il blocco da anteporre al system prompt di Eliza:
+/// 1) una DIRETTIVA DI LINGUA forte ed esplicita (sempre presente) — risolve il
+///    fatto che il modello piccolo, con prompt tutto in inglese, talvolta
+///    rispondeva in inglese anche a messaggi italiani;
+/// 2) il CONTESTO UTENTE coi soli campi presenti nel profilo.
 /// In inglese (coerente col system prompt); i valori sono le parole dell'utente.
 /// [now] iniettabile per testare il caso "oggi è il compleanno".
-String buildUserContext(UserProfile p, {required DateTime now}) {
+/// [languageCode] è la lingua dell'app ('it'/'en') in cui Eliza DEVE rispondere.
+String buildUserContext(
+  UserProfile p, {
+  required DateTime now,
+  required String languageCode,
+}) {
+  final lang = languageCode == 'it' ? 'Italian (italiano)' : 'English';
+  final langDirective =
+      'LANGUAGE (critical): the user is writing in $lang. You MUST always reply '
+      'ONLY in $lang, even though these instructions are written in English. '
+      'Never switch to another language.';
+
   final lines = <String>[];
 
   final name = p.firstName?.trim();
@@ -43,7 +57,9 @@ String buildUserContext(UserProfile p, {required DateTime now}) {
     );
   }
 
-  if (lines.isEmpty) return '';
-  return '\n\nUSER CONTEXT (the person you are talking to). '
-      'Use it naturally; do not list it back.\n${lines.join('\n')}\n';
+  final ctx = lines.isEmpty
+      ? ''
+      : '\n\nUSER CONTEXT (the person you are talking to). '
+          'Use it naturally; do not list it back.\n${lines.join('\n')}';
+  return '\n\n$langDirective$ctx\n';
 }
