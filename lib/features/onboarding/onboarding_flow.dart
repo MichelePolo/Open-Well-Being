@@ -388,25 +388,19 @@ class _Phase2Goals extends StatelessWidget {
             style: t.bodySmall
                 ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 18),
-        LayoutBuilder(builder: (context, c) {
-          final w = (c.maxWidth - 12) / 2;
-          return Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              for (final g in Goal.values)
-                SizedBox(
-                  width: w,
-                  child: _GoalTile(
-                    label: goalLabel(l10n, g),
-                    selected: selected.contains(g),
-                    onTap: () => onToggle(g),
-                  ),
-                ),
-            ],
-          );
-        }),
-        const SizedBox(height: 22),
+        // Obiettivi a larghezza piena, impilati (uno per riga).
+        for (final g in Goal.values) ...[
+          SizedBox(
+            width: double.infinity,
+            child: _GoalTile(
+              label: goalLabel(l10n, g),
+              selected: selected.contains(g),
+              onTap: () => onToggle(g),
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 10),
         Row(
           children: [
             _SecondaryButton(label: l10n.onbBack, onPressed: onBack),
