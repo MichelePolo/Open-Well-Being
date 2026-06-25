@@ -7,7 +7,6 @@ import '../home/home_page.dart';
 import '../learn/library_page.dart';
 import '../settings/settings_page.dart';
 import '../stats/stats_page.dart';
-import 'placeholder_page.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -44,13 +43,17 @@ class _AppShellState extends State<AppShell> {
         ],
         title: Text(labels[_index]),
       ),
-      body: switch (_index) {
-        0 => HomePage(onTalkToEliza: () => setState(() => _index = 1)),
-        1 => const ChatPage(),
-        2 => const LibraryPage(),
-        3 => const MoodHistoryPage(),
-        _ => PlaceholderPage(labels[_index]),
-      },
+      // IndexedStack: tutti i tab restano MONTATI → lo stato (es. la
+      // conversazione con Eliza) non si azzera cambiando scheda.
+      body: IndexedStack(
+        index: _index,
+        children: [
+          HomePage(onTalkToEliza: () => setState(() => _index = 1)),
+          const ChatPage(),
+          const LibraryPage(),
+          const MoodHistoryPage(),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
