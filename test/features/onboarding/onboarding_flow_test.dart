@@ -7,7 +7,7 @@ import 'package:open_well_being/l10n/app_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/profile_repository.dart';
-import 'package:open_well_being/domain/models/user_profile.dart';
+import 'package:open_well_being/domain/vocab/goal.dart';
 import 'package:open_well_being/features/onboarding/onboarding_flow.dart';
 
 void main() {
@@ -38,53 +38,51 @@ void main() {
     ));
   }
 
-  testWidgets('completa onboarding saltando il wizard e PERSISTE il profilo',
+  Future<void> tapVisible(WidgetTester tester, Finder f) async {
+    await tester.ensureVisible(f);
+    await tester.pump();
+    await tester.tap(f);
+    await tester.pump();
+  }
+
+  testWidgets('flusso completo: nome → obiettivo → procedi in locale, persiste',
       (tester) async {
     await tester.runAsync(() async {
       await pumpFlow(tester);
-      await tester.tap(find.text('Inizia'));
-      await tester.pump();
-      await tester.tap(find.text('Accetto')); // consenso (subito dopo benvenuto)
-      await tester.pump();
-      // step wizard: salta
-      await tester.tap(find.text('Salta'));
-      await tester.pump();
-      await tester.tap(find.text('Ansia'));
-      await tester.tap(find.text('Continua')); // obiettivi → completa
-      await tester.pump();
+      // Fase 1
+      expect(find.text('Iniziamo l\'esplorazione'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Michele');
+      await tapVisible(tester, find.text('Iniziamo l\'esplorazione'));
+      // Fase 2
+      expect(find.text('Quali sono i tuoi obiettivi di benessere?'), findsOneWidget);
+      await tapVisible(tester, find.text('Ridurre l\'Ansia'));
+      await tapVisible(tester, find.text('Continua'));
+      // Fase 3
+      expect(find.text('Sincronizzazione Account (Opzionale)'), findsOneWidget);
+      await tapVisible(tester, find.text('Procedi in locale'));
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
 
     final reread = await ProfileRepository(box).loadOrCreateGuest();
     expect(reread.onboardingCompleted, true);
-    expect(reread.selectedGoals, isNotEmpty);
-    // saltato → nessun dato personale
-    expect(reread.firstName, isNull);
-    expect(reread.pronoun, Pronoun.nonSpecificato);
+    expect(reread.firstName, 'Michele');
+    expect(reread.selectedGoals, contains(Goal.reduceAnxiety));
   });
 
-  testWidgets('il wizard salva nome e pronome nel profilo', (tester) async {
-    await tester.runAsync(() async {
-      await pumpFlow(tester);
-      await tester.tap(find.text('Inizia'));
-      await tester.pump();
-      await tester.tap(find.text('Accetto')); // consenso (subito dopo benvenuto)
-      await tester.pump();
-      // compila nome + pronome
-      await tester.enterText(find.byType(TextField).first, 'Marco');
-      await tester.pump();
-      await tester.tap(find.text('lui (maschile)'));
-      await tester.pump();
-      await tester.tap(find.text('Continua')); // esce dal wizard
-      await tester.pump();
-      await tester.tap(find.text('Continua')); // obiettivi → completa
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
+  testWidgets('Google/Apple mostrano "presto disponibile"', (tester) async {
+    await pumpFlow(tester);
+    await tapVisible(tester, find.text('Iniziamo l\'esplorazione')); // → Fase 2
+    await tapVisible(tester, find.text('Continua')); // → Fase 3 (anche senza obiettivi)
+    await tapVisible(tester, find.text('Sincronizza con Google'));
+    await tester.pump();
+    expect(find.text('Sincronizzazione non ancora disponibile'), findsOneWidget);
+  });
 
-    final reread = await ProfileRepository(box).loadOrCreateGuest();
-    expect(reread.firstName, 'Marco');
-    expect(reread.pronoun, Pronoun.lui);
-    expect(reread.onboardingCompleted, true);
+  testWidgets('Indietro torna alla fase precedente', (tester) async {
+    await pumpFlow(tester);
+    await tapVisible(tester, find.text('Iniziamo l\'esplorazione')); // → Fase 2
+    expect(find.text('Quali sono i tuoi obiettivi di benessere?'), findsOneWidget);
+    await tapVisible(tester, find.text('Indietro')); // → Fase 1
+    expect(find.text('Iniziamo l\'esplorazione'), findsOneWidget);
   });
 }

@@ -54,6 +54,16 @@ flutter:
   uses-material-design: true
   assets:
     - assets/audio/
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins/Poppins-Bold.ttf
+          weight: 700
 
 # Icona app — `dart run flutter_launcher_icons`.
 # Adaptive icon: la scena va nel BACKGROUND (riempie 108dp edge-to-edge),

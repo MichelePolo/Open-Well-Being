@@ -219,7 +219,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onbWhatToWorkOn => 'Su cosa vuoi lavorare?';
 
   @override
-  String get onbSyncTitle => 'Vuoi sincronizzare?';
+  String get onbSyncTitle => 'Sincronizzazione Account (Opzionale)';
 
   @override
   String get onbSyncBody =>
@@ -229,16 +229,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onbContinueGuest => 'Continua come ospite';
 
   @override
-  String get onbGoalAnxiety => 'Ansia';
+  String get onbGoalAnxiety => 'Ridurre l\'Ansia';
 
   @override
   String get onbGoalProcrastination => 'Procrastinazione';
 
   @override
-  String get onbGoalSleep => 'Sonno';
+  String get onbGoalSleep => 'Migliorare il Sonno';
 
   @override
-  String get onbGoalProductivity => 'Produttività';
+  String get onbGoalProductivity => 'Aumentare la Produttività';
 
   @override
   String get onbGoalAwareness => 'Consapevolezza';
@@ -600,4 +600,71 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get diaryEmpty =>
       'Le tue voci appariranno qui. Registra il tuo umore per iniziare.';
+
+  @override
+  String get onbProjectTag => 'Project Open Well-Being';
+
+  @override
+  String get onbWelcomeTitle => 'Il benessere mentale, per tutti.';
+
+  @override
+  String get onbWelcomeBody =>
+      'Benvenuto su Open Well-Being, uno spazio digitale inclusivo e privato per monitorare il tuo stato d\'animo, coltivare sane abitudini ed esplorare pillole di psicologia comportamentale.';
+
+  @override
+  String get onbPrivacyCardTitle => 'Trasparenza e Privacy al 100%';
+
+  @override
+  String get onbPrivacyCardBody =>
+      'Gratis per sempre. Nessun paywall, nessun conto alla rovescia promozionale, nessun acquisto in-app. I tuoi diari e dati sull\'umore rimangono protetti localmente sul tuo dispositivo.';
+
+  @override
+  String get onbNameQuestion => 'Come possiamo chiamarti?';
+
+  @override
+  String get onbStartCta => 'Iniziamo l\'esplorazione';
+
+  @override
+  String get onbGoalsTitle => 'Quali sono i tuoi obiettivi di benessere?';
+
+  @override
+  String get onbGoalsSubtitle =>
+      'Seleziona una o più aree su cui vorresti lavorare oggi. Ci aiuterà a evidenziare i contenuti ideali nella tua Home.';
+
+  @override
+  String get onbGoalSelfEsteem => 'Sviluppare l\'Autostima';
+
+  @override
+  String get onbGoalStress => 'Gestire lo Stress';
+
+  @override
+  String get onbGoalRelationships => 'Coltivare Relazioni Sane';
+
+  @override
+  String get onbBack => 'Indietro';
+
+  @override
+  String get onbSyncSubtitle =>
+      'Puoi accedere con un account se desideri sincronizzare i dati su più dispositivi in futuro. In caso contrario, procedi in modalità Ospite: tutti i tuoi diari rimarranno esclusivamente su questo dispositivo.';
+
+  @override
+  String get onbSyncGoogle => 'Sincronizza con Google';
+
+  @override
+  String get onbSyncApple => 'Sincronizza con Apple';
+
+  @override
+  String get onbSyncNote =>
+      'Nessun obbligo: se premi \'Procedi in locale\', i dati verranno salvati unicamente nel database locale del tuo dispositivo (Privacy Totale).';
+
+  @override
+  String get onbProceedLocal => 'Procedi in locale';
+
+  @override
+  String get onbSyncSoon => 'Sincronizzazione non ancora disponibile';
+
+  @override
+  String onbPhase(int n) {
+    return 'Fase $n di 3';
+  }
 }
