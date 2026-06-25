@@ -245,5 +245,6 @@
   "habitsToday": "Abitudini di Oggi",
   "habitRoutine": "Routine",
   "habitReminderShort": "Promemoria: {time}",
-  "@habitReminderShort": {"placeholders": {"time": {}}}
+  "@habitReminderShort": {"placeholders": {"time": {}}},
+  "homeDiaryBadge": "Wellness Diary"
 }

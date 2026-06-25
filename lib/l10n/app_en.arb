@@ -228,5 +228,6 @@
   "profileResetBody": "Permanently deletes all your local data (mood, journal, habits, profile). The downloaded AI model stays. This cannot be undone.",
   "habitsToday": "Today's habits",
   "habitRoutine": "Routine",
-  "habitReminderShort": "Reminder: {time}"
+  "habitReminderShort": "Reminder: {time}",
+  "homeDiaryBadge": "Wellness Diary"
 }

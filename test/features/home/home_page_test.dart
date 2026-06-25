@@ -49,6 +49,7 @@ home: Scaffold(body: HomePage())),
   testWidgets('senza mood di oggi mostra il check-in', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
+    expect(find.text('WELLNESS DIARY'), findsOneWidget); // badge
     expect(find.text('Come ti senti oggi?'), findsOneWidget);
     expect(find.textContaining('Suggerimento'), findsOneWidget);
   });

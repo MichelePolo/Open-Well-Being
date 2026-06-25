@@ -712,4 +712,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String habitReminderShort(Object time) {
     return 'Promemoria: $time';
   }
+
+  @override
+  String get homeDiaryBadge => 'Wellness Diary';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/util/dates.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../l10n/app_localizations.dart';
@@ -31,6 +32,22 @@ class HomePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.terracotta.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              l10n.homeDiaryBadge.toUpperCase(),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppColors.terracotta,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
+            ),
+          ),
+          const SizedBox(height: 8),
           Text(
             hasName ? l10n.homeMoodQuestionNamed(name) : l10n.homeMoodQuestionAnon,
             style: Theme.of(context)
@@ -41,7 +58,7 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 16),
           // Sempre visibile e modificabile: pre-caricato con l'umore di oggi (se c'è).
           MoodCheckIn(initial: latest, onTalkToEliza: onTalkToEliza),
-          const SizedBox(height: 24),
+          const Divider(height: 40),
           HabitChecklist(
             onAddHabit: () async {
               await Navigator.of(context).push<bool>(
@@ -51,7 +68,7 @@ class HomePage extends ConsumerWidget {
               );
             },
           ),
-          const SizedBox(height: 24),
+          const Divider(height: 40),
           Builder(builder: (context) {
             final suggestion = dailySuggestion(DateTime.now(),
                 lang: Localizations.localeOf(context).languageCode);

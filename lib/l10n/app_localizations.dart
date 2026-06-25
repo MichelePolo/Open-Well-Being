@@ -1363,6 +1363,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Promemoria: {time}'**
   String habitReminderShort(Object time);
+
+  /// No description provided for @homeDiaryBadge.
+  ///
+  /// In it, this message translates to:
+  /// **'Wellness Diary'**
+  String get homeDiaryBadge;
 }
 
 class _AppLocalizationsDelegate
