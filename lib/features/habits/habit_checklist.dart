@@ -49,8 +49,9 @@ class _HabitChecklistState extends ConsumerState<HabitChecklist> {
                 children: [
                   _RoutineBadge(l10n.habitRoutine),
                   const SizedBox(height: 6),
+                  // Stesso stile dell'intestazione del check-in (headlineSmall corsivo).
                   Text(l10n.habitsToday,
-                      style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                      style: t.headlineSmall?.copyWith(fontStyle: FontStyle.italic)),
                 ],
               ),
             ),
