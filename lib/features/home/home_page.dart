@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/util/dates.dart';
+import '../../core/widgets/section_badge.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../l10n/app_localizations.dart';
 import '../habits/add_habit_screen.dart';
@@ -35,7 +36,7 @@ class HomePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SectionBadge(l10n.homeDiaryBadge, AppColors.terracotta),
+          SectionBadge(l10n.homeDiaryBadge, AppColors.terracotta),
           const SizedBox(height: 8),
           Text(
             hasName ? l10n.homeMoodQuestionNamed(name) : l10n.homeMoodQuestionAnon,
@@ -58,7 +59,7 @@ class HomePage extends ConsumerWidget {
             },
           ),
           const Divider(height: 40),
-          const _SectionBadge('CBT', _cbtBlue),
+          const SectionBadge('CBT', _cbtBlue),
           const SizedBox(height: 8),
           Text(
             l10n.homeTipOfDay,
@@ -88,29 +89,3 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-/// Etichetta-sezione in maiuscoletto spaziato dentro una pill tenue,
-/// declinata nel colore della sezione (es. WELLNESS DIARY, CBT).
-class _SectionBadge extends StatelessWidget {
-  const _SectionBadge(this.text, this.color);
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        text.toUpperCase(),
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
-            ),
-      ),
-    );
-  }
-}

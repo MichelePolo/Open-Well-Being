@@ -712,4 +712,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDiaryBadge => 'Wellness Diary';
+
+  @override
+  String get libReadArticle => 'Read article';
 }

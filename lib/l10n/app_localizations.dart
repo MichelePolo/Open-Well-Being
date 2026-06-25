@@ -1369,6 +1369,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Wellness Diary'**
   String get homeDiaryBadge;
+
+  /// No description provided for @libReadArticle.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi articolo'**
+  String get libReadArticle;
 }
 
 class _AppLocalizationsDelegate
