@@ -20,7 +20,7 @@
 
   "homeGreeting": "Hi 👋",
   "homeMoodToday": "Today's mood: {mood} ({time})",
-  "homeTipOfDay": "Tip of the day",
+  "homeTipOfDay": "Tip of the Day",
   "contentMeta": "{category} · {minutes} min",
   "tipMeta": "{title} · {minutes} min",
 

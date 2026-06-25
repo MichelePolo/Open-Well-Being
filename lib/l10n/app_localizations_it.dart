@@ -63,7 +63,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeTipOfDay => 'Suggerimento del giorno';
+  String get homeTipOfDay => 'Suggerimento del Giorno';
 
   @override
   String contentMeta(Object category, Object minutes) {

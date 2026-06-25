@@ -24,7 +24,7 @@
   "homeGreeting": "Ciao 👋",
   "homeMoodToday": "Umore di oggi: {mood} ({time})",
   "@homeMoodToday": { "placeholders": { "mood": {}, "time": {} } },
-  "homeTipOfDay": "Suggerimento del giorno",
+  "homeTipOfDay": "Suggerimento del Giorno",
   "contentMeta": "{category} · {minutes} min",
   "@contentMeta": { "placeholders": { "category": {}, "minutes": {} } },
   "tipMeta": "{title} · {minutes} min",

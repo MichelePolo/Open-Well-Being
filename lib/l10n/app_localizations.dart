@@ -197,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeTipOfDay.
   ///
   /// In it, this message translates to:
-  /// **'Suggerimento del giorno'**
+  /// **'Suggerimento del Giorno'**
   String get homeTipOfDay;
 
   /// No description provided for @contentMeta.

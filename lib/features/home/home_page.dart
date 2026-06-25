@@ -9,8 +9,11 @@ import '../../l10n/app_localizations.dart';
 import '../habits/add_habit_screen.dart';
 import '../habits/habit_checklist.dart';
 import '../learn/article_reader_page.dart';
+import '../learn/learn_article.dart';
 import '../learn/learn_catalog.dart';
 import '../mood/mood_check_in.dart';
+
+const Color _cbtBlue = Color(0xFF5C7CB8);
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key, this.onTalkToEliza});
@@ -32,21 +35,7 @@ class HomePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.terracotta.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              l10n.homeDiaryBadge.toUpperCase(),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.terracotta,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                  ),
-            ),
-          ),
+          _SectionBadge(l10n.homeDiaryBadge, AppColors.terracotta),
           const SizedBox(height: 8),
           Text(
             hasName ? l10n.homeMoodQuestionNamed(name) : l10n.homeMoodQuestionAnon,
@@ -69,13 +58,24 @@ class HomePage extends ConsumerWidget {
             },
           ),
           const Divider(height: 40),
+          const _SectionBadge('CBT', _cbtBlue),
+          const SizedBox(height: 8),
+          Text(
+            l10n.homeTipOfDay,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontStyle: FontStyle.italic),
+          ),
+          const SizedBox(height: 12),
           Builder(builder: (context) {
             final suggestion = dailySuggestion(DateTime.now(),
                 lang: Localizations.localeOf(context).languageCode);
             return Card(
               child: ListTile(
-                title: Text(l10n.homeTipOfDay),
-                subtitle: Text(l10n.tipMeta(suggestion.title, suggestion.minutes)),
+                title: Text(suggestion.title),
+                subtitle: Text(l10n.contentMeta(
+                    learnCategoryLabel(l10n, suggestion.category), suggestion.minutes)),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => ArticleReaderPage(article: suggestion)),
                 ),
@@ -83,6 +83,33 @@ class HomePage extends ConsumerWidget {
             );
           }),
         ],
+      ),
+    );
+  }
+}
+
+/// Etichetta-sezione in maiuscoletto spaziato dentro una pill tenue,
+/// declinata nel colore della sezione (es. WELLNESS DIARY, CBT).
+class _SectionBadge extends StatelessWidget {
+  const _SectionBadge(this.text, this.color);
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        text.toUpperCase(),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.2,
+            ),
       ),
     );
   }

@@ -77,8 +77,8 @@ home: Scaffold(body: HomePage())),
   testWidgets('la card suggerimento apre il lettore', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    // il titolo del suggerimento del giorno è cliccabile
-    await tester.tap(find.textContaining('Suggerimento del giorno'));
+    // l'anteprima del suggerimento (card) è cliccabile
+    await tester.tap(find.byType(Card));
     await tester.pumpAndSettle();
     // si apre un ArticleReaderPage
     expect(find.byType(ArticleReaderPage, skipOffstage: false), findsOneWidget);
