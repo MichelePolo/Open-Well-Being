@@ -701,4 +701,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get profileResetBody =>
       'Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.';
+
+  @override
+  String get habitsToday => 'Abitudini di Oggi';
+
+  @override
+  String get habitRoutine => 'Routine';
+
+  @override
+  String habitReminderShort(Object time) {
+    return 'Promemoria: $time';
+  }
 }

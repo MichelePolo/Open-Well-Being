@@ -69,8 +69,8 @@ home: Scaffold(body: HomePage())),
   testWidgets('la Home mostra la checklist delle abitudini', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    expect(find.text('Le tue abitudini'), findsOneWidget);
-    expect(find.text('Aggiungi abitudine'), findsOneWidget);
+    expect(find.text('Abitudini di Oggi'), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsOneWidget);
   });
 
   testWidgets('la card suggerimento apre il lettore', (tester) async {

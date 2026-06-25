@@ -225,5 +225,8 @@
   "profileActiveAreas": "Active focus areas",
   "profileOfflineLocal": "Local-only, offline",
   "profileResetAll": "Reset all data",
-  "profileResetBody": "Permanently deletes all your local data (mood, journal, habits, profile). The downloaded AI model stays. This cannot be undone."
+  "profileResetBody": "Permanently deletes all your local data (mood, journal, habits, profile). The downloaded AI model stays. This cannot be undone.",
+  "habitsToday": "Today's habits",
+  "habitRoutine": "Routine",
+  "habitReminderShort": "Reminder: {time}"
 }

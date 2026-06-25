@@ -241,5 +241,9 @@
   "profileActiveAreas": "Aree di lavoro attive",
   "profileOfflineLocal": "Solo locale offline",
   "profileResetAll": "Resetta tutti i dati",
-  "profileResetBody": "Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile."
+  "profileResetBody": "Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.",
+  "habitsToday": "Abitudini di Oggi",
+  "habitRoutine": "Routine",
+  "habitReminderShort": "Promemoria: {time}",
+  "@habitReminderShort": {"placeholders": {"time": {}}}
 }
