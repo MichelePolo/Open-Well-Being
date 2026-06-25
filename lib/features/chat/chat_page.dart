@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
@@ -162,8 +163,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
                   child: TextField(
@@ -175,15 +177,31 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                     onSubmitted: (_) => _send(),
                     decoration: InputDecoration(
                       hintText: l10n.chatHint,
-                      border: const OutlineInputBorder(),
+                      filled: true,
+                      fillColor: Colors.white,
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(28),
+                        borderSide: const BorderSide(color: Color(0xFFE7E1DB)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(28),
+                        borderSide:
+                            const BorderSide(color: AppColors.ctaStart, width: 1.5),
+                      ),
+                      disabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(28),
+                        borderSide: const BorderSide(color: Color(0xFFEFEAE4)),
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 4),
-                IconButton(
-                  icon: const Icon(Icons.send),
+                const SizedBox(width: 8),
+                _SendButton(
+                  enabled: modelReady && !_generating,
                   tooltip: l10n.chatSend,
-                  onPressed: (!modelReady || _generating) ? null : _send,
+                  onTap: _send,
                 ),
               ],
             ),
@@ -219,28 +237,77 @@ class _MessageBubble extends StatelessWidget {
     }
 
     final isUser = turn.role == ChatRole.user;
-    final bg = isUser ? scheme.primaryContainer : scheme.surfaceContainerHighest;
-    final fg = isUser ? scheme.onPrimaryContainer : scheme.onSurface;
-    const radius = Radius.circular(16);
 
     return Align(
       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.78,
+          maxWidth: MediaQuery.of(context).size.width * 0.76,
         ),
         decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.only(
-            topLeft: radius,
-            topRight: radius,
-            bottomLeft: isUser ? radius : Radius.zero,
-            bottomRight: isUser ? Radius.zero : radius,
+          gradient: isUser ? AppColors.ctaGradient : null,
+          color: isUser ? null : Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: isUser
+                  ? AppColors.ctaEnd.withValues(alpha: 0.22)
+                  : Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Text(
+          turn.text,
+          style: TextStyle(
+            color: isUser ? Colors.white : AppColors.textDark,
+            height: 1.35,
           ),
         ),
-        child: Text(turn.text, style: TextStyle(color: fg)),
+      ),
+    );
+  }
+}
+
+/// Bottone d'invio circolare a gradiente (testo bianco), come da mockup.
+class _SendButton extends StatelessWidget {
+  const _SendButton({
+    required this.enabled,
+    required this.tooltip,
+    required this.onTap,
+  });
+  final bool enabled;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        gradient: enabled ? AppColors.ctaGradient : null,
+        color: enabled ? null : const Color(0xFFE0DAD3),
+        shape: BoxShape.circle,
+        boxShadow: enabled
+            ? [
+                BoxShadow(
+                  color: AppColors.ctaEnd.withValues(alpha: 0.30),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ]
+            : null,
+      ),
+      child: IconButton(
+        icon: const Icon(Icons.send),
+        color: Colors.white,
+        disabledColor: Colors.white,
+        tooltip: tooltip,
+        onPressed: enabled ? onTap : null,
       ),
     );
   }
@@ -256,11 +323,18 @@ class _TypingIndicator extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: scheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(16),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
