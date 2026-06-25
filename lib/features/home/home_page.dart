@@ -9,8 +9,8 @@ import '../../domain/models/mood_entry.dart';
 import '../../l10n/app_localizations.dart';
 import '../habits/add_habit_screen.dart';
 import '../habits/habit_checklist.dart';
+import '../learn/article_card.dart';
 import '../learn/article_reader_page.dart';
-import '../learn/learn_article.dart';
 import '../learn/learn_catalog.dart';
 import '../mood/mood_check_in.dart';
 
@@ -72,14 +72,10 @@ class HomePage extends ConsumerWidget {
           Builder(builder: (context) {
             final suggestion = dailySuggestion(DateTime.now(),
                 lang: Localizations.localeOf(context).languageCode);
-            return Card(
-              child: ListTile(
-                title: Text(suggestion.title),
-                subtitle: Text(l10n.contentMeta(
-                    learnCategoryLabel(l10n, suggestion.category), suggestion.minutes)),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => ArticleReaderPage(article: suggestion)),
-                ),
+            return ArticleCard(
+              article: suggestion,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => ArticleReaderPage(article: suggestion)),
               ),
             );
           }),

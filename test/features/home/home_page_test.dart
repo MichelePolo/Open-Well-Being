@@ -11,6 +11,7 @@ import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/domain/models/mood_entry.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
 import 'package:open_well_being/features/home/home_page.dart';
+import 'package:open_well_being/features/learn/article_card.dart';
 import 'package:open_well_being/features/learn/article_reader_page.dart';
 
 void main() {
@@ -77,8 +78,8 @@ home: Scaffold(body: HomePage())),
   testWidgets('la card suggerimento apre il lettore', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    // l'anteprima del suggerimento (card) è cliccabile
-    await tester.tap(find.byType(Card));
+    // l'anteprima del suggerimento (ArticleCard) è cliccabile
+    await tester.tap(find.byType(ArticleCard));
     await tester.pumpAndSettle();
     // si apre un ArticleReaderPage
     expect(find.byType(ArticleReaderPage, skipOffstage: false), findsOneWidget);
