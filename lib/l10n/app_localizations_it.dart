@@ -718,4 +718,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get libReadArticle => 'Leggi articolo';
+
+  @override
+  String readMinutes(Object minutes) {
+    return '$minutes min di lettura';
+  }
 }

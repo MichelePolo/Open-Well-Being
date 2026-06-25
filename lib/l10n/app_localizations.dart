@@ -1375,6 +1375,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Leggi articolo'**
   String get libReadArticle;
+
+  /// No description provided for @readMinutes.
+  ///
+  /// In it, this message translates to:
+  /// **'{minutes} min di lettura'**
+  String readMinutes(Object minutes);
 }
 
 class _AppLocalizationsDelegate
