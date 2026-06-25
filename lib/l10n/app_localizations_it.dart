@@ -667,4 +667,38 @@ class AppLocalizationsIt extends AppLocalizations {
   String onbPhase(int n) {
     return 'Fase $n di 3';
   }
+
+  @override
+  String get profileAdvancedTitle => 'Info Progetto & Opzioni Avanzate';
+
+  @override
+  String get profileFreeBadge => '100% Free';
+
+  @override
+  String get profileProjectBody =>
+      'Questo progetto offre un\'alternativa completamente gratuita, aperta e privacy-first alle tradizionali app di benessere mentale commerciali. I tuoi dati restano esclusivamente all\'interno del tuo dispositivo.';
+
+  @override
+  String get profileBullet1 => '100% Gratuito, senza pubblicità o paywall';
+
+  @override
+  String get profileBullet2 =>
+      'Privacy assoluta (i dati non lasciano mai il dispositivo)';
+
+  @override
+  String get profileBullet3 =>
+      'Salvato in un archivio locale cifrato (AES-256)';
+
+  @override
+  String get profileActiveAreas => 'Aree di lavoro attive';
+
+  @override
+  String get profileOfflineLocal => 'Solo locale offline';
+
+  @override
+  String get profileResetAll => 'Resetta tutti i dati';
+
+  @override
+  String get profileResetBody =>
+      'Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.';
 }

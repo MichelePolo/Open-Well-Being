@@ -1285,6 +1285,66 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Fase {n} di 3'**
   String onbPhase(int n);
+
+  /// No description provided for @profileAdvancedTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Info Progetto & Opzioni Avanzate'**
+  String get profileAdvancedTitle;
+
+  /// No description provided for @profileFreeBadge.
+  ///
+  /// In it, this message translates to:
+  /// **'100% Free'**
+  String get profileFreeBadge;
+
+  /// No description provided for @profileProjectBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo progetto offre un\'alternativa completamente gratuita, aperta e privacy-first alle tradizionali app di benessere mentale commerciali. I tuoi dati restano esclusivamente all\'interno del tuo dispositivo.'**
+  String get profileProjectBody;
+
+  /// No description provided for @profileBullet1.
+  ///
+  /// In it, this message translates to:
+  /// **'100% Gratuito, senza pubblicità o paywall'**
+  String get profileBullet1;
+
+  /// No description provided for @profileBullet2.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy assoluta (i dati non lasciano mai il dispositivo)'**
+  String get profileBullet2;
+
+  /// No description provided for @profileBullet3.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvato in un archivio locale cifrato (AES-256)'**
+  String get profileBullet3;
+
+  /// No description provided for @profileActiveAreas.
+  ///
+  /// In it, this message translates to:
+  /// **'Aree di lavoro attive'**
+  String get profileActiveAreas;
+
+  /// No description provided for @profileOfflineLocal.
+  ///
+  /// In it, this message translates to:
+  /// **'Solo locale offline'**
+  String get profileOfflineLocal;
+
+  /// No description provided for @profileResetAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Resetta tutti i dati'**
+  String get profileResetAll;
+
+  /// No description provided for @profileResetBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.'**
+  String get profileResetBody;
 }
 
 class _AppLocalizationsDelegate

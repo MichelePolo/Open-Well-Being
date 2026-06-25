@@ -665,4 +665,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String onbPhase(int n) {
     return 'Step $n of 3';
   }
+
+  @override
+  String get profileAdvancedTitle => 'Project Info & Advanced Options';
+
+  @override
+  String get profileFreeBadge => '100% Free';
+
+  @override
+  String get profileProjectBody =>
+      'This project offers a completely free, open, privacy-first alternative to traditional commercial mental well-being apps. Your data stays solely on your device.';
+
+  @override
+  String get profileBullet1 => '100% Free, no ads or paywall';
+
+  @override
+  String get profileBullet2 =>
+      'Absolute privacy (data never leaves your device)';
+
+  @override
+  String get profileBullet3 => 'Stored in an encrypted local store (AES-256)';
+
+  @override
+  String get profileActiveAreas => 'Active focus areas';
+
+  @override
+  String get profileOfflineLocal => 'Local-only, offline';
+
+  @override
+  String get profileResetAll => 'Reset all data';
+
+  @override
+  String get profileResetBody =>
+      'Permanently deletes all your local data (mood, journal, habits, profile). The downloaded AI model stays. This cannot be undone.';
 }

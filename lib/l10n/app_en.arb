@@ -215,5 +215,15 @@
   "onbSyncNote": "No obligation: if you tap 'Continue locally', your data is saved only in your device's local database (Total Privacy).",
   "onbProceedLocal": "Continue locally",
   "onbSyncSoon": "Sync is not available yet",
-  "onbPhase": "Step {n} of 3"
+  "onbPhase": "Step {n} of 3",
+  "profileAdvancedTitle": "Project Info & Advanced Options",
+  "profileFreeBadge": "100% Free",
+  "profileProjectBody": "This project offers a completely free, open, privacy-first alternative to traditional commercial mental well-being apps. Your data stays solely on your device.",
+  "profileBullet1": "100% Free, no ads or paywall",
+  "profileBullet2": "Absolute privacy (data never leaves your device)",
+  "profileBullet3": "Stored in an encrypted local store (AES-256)",
+  "profileActiveAreas": "Active focus areas",
+  "profileOfflineLocal": "Local-only, offline",
+  "profileResetAll": "Reset all data",
+  "profileResetBody": "Permanently deletes all your local data (mood, journal, habits, profile). The downloaded AI model stays. This cannot be undone."
 }
