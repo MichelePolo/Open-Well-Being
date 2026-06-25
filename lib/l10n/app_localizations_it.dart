@@ -305,7 +305,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sembra che tu stia attraversando un momento molto difficile.';
 
   @override
-  String get chatHint => 'Scrivi a Eliza…';
+  String get chatHint => 'Scrivi un messaggio…';
 
   @override
   String get chatSend => 'Invia';

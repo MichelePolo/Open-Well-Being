@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatHint.
   ///
   /// In it, this message translates to:
-  /// **'Scrivi a Eliza…'**
+  /// **'Scrivi un messaggio…'**
   String get chatHint;
 
   /// No description provided for @chatSend.

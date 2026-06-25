@@ -15,7 +15,7 @@ class GemmaLlmEngine implements LlmEngine {
     this.modelUrl =
         'https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm',
     this.modelFilename = 'gemma-4-E2B-it.litertlm',
-    this.maxTokens = 1024,
+    this.maxTokens = 2049,
   });
 
   /// URL del file `.litertlm` (Gemma 4 E2B) su HuggingFace. La variante mobile
@@ -25,7 +25,10 @@ class GemmaLlmEngine implements LlmEngine {
   /// Nome file locale, usato per verificare se il modello è già installato.
   final String modelFilename;
 
-  /// Finestra di contesto (KV-cache). I modelli richiedono almeno 1024.
+  /// Finestra di contesto (KV-cache): system prompt + tutti i turni + risposta.
+  /// Minimo richiesto 1024; alzato a 2049 per tenere conversazioni più lunghe
+  /// (~doppia memoria di dialogo) a costo di più RAM/latenza. Oltre la finestra,
+  /// flutter_gemma scarta i turni più vecchi (finestra scorrevole).
   final int maxTokens;
 
   LlmModelStatus _status = LlmModelStatus.absent;

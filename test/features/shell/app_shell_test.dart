@@ -8,8 +8,26 @@ import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/data/profile_repository.dart';
+import 'package:open_well_being/features/chat/ai_provider.dart';
+import 'package:open_well_being/features/chat/gemma_model_controller.dart';
+import 'package:open_well_being/features/chat/llm_engine.dart';
 import 'package:open_well_being/features/shell/app_shell.dart';
 import 'package:open_well_being/l10n/app_localizations.dart';
+
+/// AI finta: risposta fissa (basta per testare l'UI della chat).
+class _FakeAi implements AIProvider {
+  @override
+  Future<AiReply> reply(String userMessage, List<ChatTurn> history,
+          {String? userContext}) async =>
+      const AiReply('ok');
+}
+
+/// Modello "pronto" così l'input chat è abilitato nei test.
+class _ReadyModel extends GemmaModelController {
+  @override
+  GemmaModelState build() =>
+      const GemmaModelState(status: LlmModelStatus.ready, progress: 1);
+}
 
 void main() {
   late Directory tmp;
@@ -64,6 +82,37 @@ void main() {
     await tester.tap(find.text('Diario'));
     await tester.pumpAndSettle();
     expect(find.textContaining('appariranno qui'), findsOneWidget);
+  });
+
+  testWidgets('lo stato della chat persiste cambiando tab', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        moodRepositoryProvider.overrideWithValue(repo),
+        habitRepositoryProvider.overrideWithValue(habitRepo),
+        aiProviderProvider.overrideWithValue(_FakeAi()),
+        gemmaModelControllerProvider.overrideWith(_ReadyModel.new),
+      ],
+      child: const MaterialApp(
+        locale: Locale('it'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AppShell(),
+      ),
+    ));
+    await tester.pump();
+    // vai in Chat e invia un messaggio
+    await tester.tap(find.byIcon(Icons.chat_bubble_outline));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ciao eliza');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('ciao eliza'), findsOneWidget);
+    // cambia tab e torna: il messaggio deve essere ancora lì
+    await tester.tap(find.byIcon(Icons.home_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.chat_bubble_outline));
+    await tester.pumpAndSettle();
+    expect(find.text('ciao eliza'), findsOneWidget);
   });
 
   testWidgets('toccando Libreria cambia il body', (tester) async {
