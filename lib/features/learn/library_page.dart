@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../soundscapes/mini_player.dart';
 import '../soundscapes/soundscape_list.dart';
+import 'article_card.dart';
 import 'article_reader_page.dart';
 import 'learn_article.dart';
 import 'learn_catalog.dart';
@@ -67,15 +68,13 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
           Expanded(
             child: ListView(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               children: [
                 for (final a in articles)
-                  Card(
-                    child: ListTile(
-                      title: Text(a.title),
-                      subtitle: Text(l10n.contentMeta(learnCategoryLabel(l10n, a.category), a.minutes)),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
-                      ),
+                  ArticleCard(
+                    article: a,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => ArticleReaderPage(article: a)),
                     ),
                   ),
               ],
@@ -88,3 +87,4 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 }
+

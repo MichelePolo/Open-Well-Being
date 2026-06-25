@@ -63,7 +63,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeTipOfDay => 'Suggerimento del giorno';
+  String get homeTipOfDay => 'Suggerimento del Giorno';
 
   @override
   String contentMeta(Object category, Object minutes) {
@@ -701,4 +701,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get profileResetBody =>
       'Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.';
+
+  @override
+  String get habitsToday => 'Abitudini di Oggi';
+
+  @override
+  String get habitRoutine => 'Routine';
+
+  @override
+  String habitReminderShort(Object time) {
+    return 'Promemoria: $time';
+  }
+
+  @override
+  String get homeDiaryBadge => 'Wellness Diary';
 }

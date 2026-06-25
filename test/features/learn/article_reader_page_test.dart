@@ -20,7 +20,7 @@ void main() {
 home: ArticleReaderPage(article: article)));
     expect(find.text('Titolo Test'), findsWidgets);
     expect(find.text('Corpo dell\'articolo di prova.'), findsOneWidget);
-    expect(find.textContaining('3 min'), findsOneWidget);
+    expect(find.textContaining('3 MIN'), findsOneWidget);
     expect(find.textContaining('non sostituisce un consiglio medico'), findsOneWidget);
   });
 }

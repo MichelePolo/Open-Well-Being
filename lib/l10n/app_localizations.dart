@@ -197,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeTipOfDay.
   ///
   /// In it, this message translates to:
-  /// **'Suggerimento del giorno'**
+  /// **'Suggerimento del Giorno'**
   String get homeTipOfDay;
 
   /// No description provided for @contentMeta.
@@ -1345,6 +1345,30 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.'**
   String get profileResetBody;
+
+  /// No description provided for @habitsToday.
+  ///
+  /// In it, this message translates to:
+  /// **'Abitudini di Oggi'**
+  String get habitsToday;
+
+  /// No description provided for @habitRoutine.
+  ///
+  /// In it, this message translates to:
+  /// **'Routine'**
+  String get habitRoutine;
+
+  /// No description provided for @habitReminderShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Promemoria: {time}'**
+  String habitReminderShort(Object time);
+
+  /// No description provided for @homeDiaryBadge.
+  ///
+  /// In it, this message translates to:
+  /// **'Wellness Diary'**
+  String get homeDiaryBadge;
 }
 
 class _AppLocalizationsDelegate

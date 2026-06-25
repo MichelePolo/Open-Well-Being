@@ -30,15 +30,15 @@ void main() {
     await tmp.delete(recursive: true);
   });
 
-  Habit daily(String id, String title) => Habit(
+  Habit daily(String id, String title, {bool reminder = false, String? time}) => Habit(
         habitId: id,
         title: title,
         category: HabitCategory.body,
         frequency: HabitFrequency.daily,
         daysOfWeek: const {},
         createdAt: DateTime.utc(2026, 6, 1),
-        reminderEnabled: false,
-        reminderTime: null,
+        reminderEnabled: reminder,
+        reminderTime: time,
         history: const {},
         schemaVersion: kSchemaVersion,
       );
@@ -59,85 +59,63 @@ void main() {
   Widget harness() => ProviderScope(
         overrides: [habitRepositoryProvider.overrideWithValue(repo)],
         child: const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: Locale('it'),
-home: Scaffold(body: HabitChecklist())),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale('it'),
+            home: Scaffold(body: SingleChildScrollView(child: HabitChecklist()))),
       );
 
-  testWidgets('mostra anche le abitudini con giorni scelti non previsti oggi', (tester) async {
-    // un giorno della settimana diverso da oggi (i "giorni scelti" non devono
-    // più nascondere l'abitudine: valgono solo per i promemoria).
+  testWidgets('header "Abitudini di Oggi" + badge ROUTINE + bottone "+"', (tester) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    expect(find.text('Abitudini di Oggi'), findsOneWidget);
+    expect(find.text('ROUTINE'), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsOneWidget);
+  });
+
+  testWidgets('mostra tutte le abitudini (anche giorni scelti non di oggi)', (tester) async {
     final notToday = {DateTime.now().weekday % 7 + 1};
     await tester.runAsync(() async {
+      await repo.upsert(daily('h1', 'Bere acqua'));
+      await repo.upsert(daily('h2', 'Meditazione'));
       await repo.upsert(custom('h3', 'Yoga', notToday));
       await tester.pumpWidget(harness());
       await tester.pump();
     });
     await tester.pump();
+    expect(find.text('Bere acqua'), findsOneWidget);
+    expect(find.text('Meditazione'), findsOneWidget);
     expect(find.text('Yoga'), findsOneWidget);
   });
 
-  testWidgets('mostra le abitudini di oggi', (tester) async {
+  testWidgets('una abitudine completata è barrata', (tester) async {
     await tester.runAsync(() async {
-      await repo.upsert(daily('h1', 'Bere acqua'));
       await repo.upsert(daily('h2', 'Meditazione'));
+      await repo.setCompletion('h2', DateTime.now(), true);
       await tester.pumpWidget(harness());
       await tester.pump();
     });
     await tester.pump();
-    expect(find.text('Bere acqua'), findsOneWidget);
-    expect(find.text('Meditazione'), findsOneWidget);
+    final txt = tester.widget<Text>(find.text('Meditazione'));
+    expect(txt.style?.decoration, TextDecoration.lineThrough);
   });
 
-  testWidgets('completate in sezione separata e ingrigita; da fare in evidenza', (tester) async {
+  testWidgets('mostra il promemoria quando presente', (tester) async {
     await tester.runAsync(() async {
-      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
-      await repo.upsert(daily('h2', 'Meditazione'));
-      await repo.setCompletion('h2', DateTime.now(), true); // completata
+      await repo.upsert(daily('h1', 'Bere acqua', reminder: true, time: '08:00'));
       await tester.pumpWidget(harness());
       await tester.pump();
     });
     await tester.pump();
-
-    // due sezioni accordion
-    expect(find.textContaining('Da fare'), findsOneWidget);
-    expect(find.textContaining('Completate'), findsOneWidget);
-    // "Da fare" espansa: la non-completata è visibile
-    expect(find.text('Bere acqua'), findsOneWidget);
-    // "Completate" collassata: la completata appare solo dopo l'espansione
-    expect(find.text('Meditazione'), findsNothing);
-    await tester.tap(find.textContaining('Completate'));
-    await tester.pumpAndSettle();
-    expect(find.text('Meditazione'), findsOneWidget);
-    // ...ed è ingrigita/barrata
-    final completed = tester.widget<Text>(find.text('Meditazione'));
-    expect(completed.style?.decoration, TextDecoration.lineThrough);
+    expect(find.textContaining('08:00'), findsOneWidget);
   });
 
-  testWidgets('intestazioni: "Da fare" col colore app, "Completate" ingrigita', (tester) async {
-    await tester.runAsync(() async {
-      await repo.upsert(daily('h1', 'Bere acqua')); // da fare
-      await repo.upsert(daily('h2', 'Meditazione'));
-      await repo.setCompletion('h2', DateTime.now(), true); // completata
-      await tester.pumpWidget(harness());
-      await tester.pump();
-    });
-    await tester.pump();
-
-    final ctx = tester.element(find.byType(HabitChecklist));
-    final scheme = Theme.of(ctx).colorScheme;
-    final disabled = Theme.of(ctx).disabledColor;
-    expect(tester.widget<Text>(find.text('Da fare · 1')).style?.color, scheme.primary);
-    expect(tester.widget<Text>(find.text('Completate · 1')).style?.color, disabled);
-  });
-
-  testWidgets('spuntare una abitudine la segna completata oggi', (tester) async {
+  testWidgets('toccando una card la segna completata oggi', (tester) async {
     await tester.runAsync(() async {
       await repo.upsert(daily('h1', 'Bere acqua'));
       await tester.pumpWidget(harness());
       await tester.pump();
-      await tester.tap(find.byType(Checkbox).first);
+      await tester.tap(find.text('Bere acqua'));
       await tester.pump();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -146,19 +124,11 @@ home: Scaffold(body: HabitChecklist())),
     expect(reread!.history[dateKey(DateTime.now())], true);
   });
 
-  testWidgets('mostra il bottone aggiungi abitudine', (tester) async {
-    await tester.pumpWidget(harness());
-    await tester.pump();
-    expect(find.text('Aggiungi abitudine'), findsOneWidget);
-  });
-
   testWidgets('si aggiorna quando il refresh tick cambia', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(harness());
       await tester.pump();
-      // aggiungo un'abitudine DOPO il primo render
       await repo.upsert(daily('h1', 'Bere acqua'));
-      // bump del tick tramite il container del widget
       final ctx = tester.element(find.byType(HabitChecklist));
       final container = ProviderScope.containerOf(ctx);
       container.read(refreshTickProvider.notifier).state++;

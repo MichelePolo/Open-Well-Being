@@ -11,6 +11,7 @@ import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/domain/models/mood_entry.dart';
 import 'package:open_well_being/domain/vocab/mood_score.dart';
 import 'package:open_well_being/features/home/home_page.dart';
+import 'package:open_well_being/features/learn/article_card.dart';
 import 'package:open_well_being/features/learn/article_reader_page.dart';
 
 void main() {
@@ -49,6 +50,7 @@ home: Scaffold(body: HomePage())),
   testWidgets('senza mood di oggi mostra il check-in', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
+    expect(find.text('WELLNESS DIARY'), findsOneWidget); // badge
     expect(find.text('Come ti senti oggi?'), findsOneWidget);
     expect(find.textContaining('Suggerimento'), findsOneWidget);
   });
@@ -69,15 +71,15 @@ home: Scaffold(body: HomePage())),
   testWidgets('la Home mostra la checklist delle abitudini', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    expect(find.text('Le tue abitudini'), findsOneWidget);
-    expect(find.text('Aggiungi abitudine'), findsOneWidget);
+    expect(find.text('Abitudini di Oggi'), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsOneWidget);
   });
 
   testWidgets('la card suggerimento apre il lettore', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    // il titolo del suggerimento del giorno è cliccabile
-    await tester.tap(find.textContaining('Suggerimento del giorno'));
+    // l'anteprima del suggerimento (ArticleCard) è cliccabile
+    await tester.tap(find.byType(ArticleCard));
     await tester.pumpAndSettle();
     // si apre un ArticleReaderPage
     expect(find.byType(ArticleReaderPage, skipOffstage: false), findsOneWidget);

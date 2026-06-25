@@ -24,7 +24,7 @@
   "homeGreeting": "Ciao 👋",
   "homeMoodToday": "Umore di oggi: {mood} ({time})",
   "@homeMoodToday": { "placeholders": { "mood": {}, "time": {} } },
-  "homeTipOfDay": "Suggerimento del giorno",
+  "homeTipOfDay": "Suggerimento del Giorno",
   "contentMeta": "{category} · {minutes} min",
   "@contentMeta": { "placeholders": { "category": {}, "minutes": {} } },
   "tipMeta": "{title} · {minutes} min",
@@ -241,5 +241,10 @@
   "profileActiveAreas": "Aree di lavoro attive",
   "profileOfflineLocal": "Solo locale offline",
   "profileResetAll": "Resetta tutti i dati",
-  "profileResetBody": "Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile."
+  "profileResetBody": "Elimina in modo permanente tutti i tuoi dati locali (umore, diario, abitudini, profilo). Il modello AI scaricato resta. Operazione irreversibile.",
+  "habitsToday": "Abitudini di Oggi",
+  "habitRoutine": "Routine",
+  "habitReminderShort": "Promemoria: {time}",
+  "@habitReminderShort": {"placeholders": {"time": {}}},
+  "homeDiaryBadge": "Wellness Diary"
 }
