@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../domain/models/user_profile.dart';
 import '../../l10n/app_localizations.dart';
 import 'ai_provider.dart';
 import 'crisis_detector.dart';
@@ -62,15 +63,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       _generating = true;
     });
     final safeMessage = redactPii(text);
-    // Contesto utente (nome/pronome/occupazione/compleanno) per personalizzare Eliza.
-    // Best-effort: se il profilo non è disponibile, si procede senza personalizzazione.
-    String userContext = '';
+    // Lingua dell'app: Eliza DEVE rispondere in questa lingua (vedi direttiva in
+    // buildUserContext). Catturata prima dell'await (no context dopo async gap).
+    final languageCode = Localizations.localeOf(context).languageCode;
+    // Contesto utente (lingua + nome/pronome/occupazione/compleanno).
+    // Best-effort sul profilo: la direttiva di lingua è comunque sempre presente.
+    UserProfile profile;
     try {
-      final profile = await ref.read(profileRepositoryProvider).loadOrCreateGuest();
-      userContext = buildUserContext(profile, now: DateTime.now());
+      profile = await ref.read(profileRepositoryProvider).loadOrCreateGuest();
     } catch (_) {
-      // nessuna personalizzazione
+      profile = UserProfile.guest();
     }
+    final userContext =
+        buildUserContext(profile, now: DateTime.now(), languageCode: languageCode);
     try {
       final reply = await ref
           .read(aiProviderProvider)
