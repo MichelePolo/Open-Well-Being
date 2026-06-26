@@ -82,6 +82,8 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
                     emoji: _moodEmoji[score]!,
                     label: moodLabel(l10n, score),
                     selected: _saved?.moodScore == score,
+                    // a selezione fatta, le non-scelte si ingrigiscono/offuscano
+                    dimmed: _saved != null && _saved!.moodScore != score,
                     enabled: true, // sempre modificabile
                     onTap: () => _select(score),
                   ),
@@ -131,6 +133,7 @@ class _MoodOption extends StatelessWidget {
     required this.emoji,
     required this.label,
     required this.selected,
+    required this.dimmed,
     required this.enabled,
     required this.onTap,
   });
@@ -138,8 +141,17 @@ class _MoodOption extends StatelessWidget {
   final String emoji;
   final String label;
   final bool selected;
+  final bool dimmed;
   final bool enabled;
   final VoidCallback onTap;
+
+  // Matrice di desaturazione (greyscale) per le emoji non selezionate.
+  static const ColorFilter _greyscale = ColorFilter.matrix(<double>[
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0, 0, 0, 1, 0,
+  ]);
 
   @override
   Widget build(BuildContext context) {
@@ -168,23 +180,31 @@ class _MoodOption extends StatelessWidget {
                   ],
                 )
               : null,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(emoji, style: const TextStyle(fontSize: 28)),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: selected ? AppColors.terracotta : scheme.onSurfaceVariant,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+          child: Opacity(
+            opacity: dimmed ? 0.45 : 1.0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                dimmed
+                    ? ColorFiltered(
+                        colorFilter: _greyscale,
+                        child: Text(emoji, style: const TextStyle(fontSize: 28)),
+                      )
+                    : Text(emoji, style: const TextStyle(fontSize: 28)),
+                const SizedBox(height: 6),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: selected ? AppColors.terracotta : scheme.onSurfaceVariant,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
