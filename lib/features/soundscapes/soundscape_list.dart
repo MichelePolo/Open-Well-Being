@@ -7,16 +7,6 @@ import 'playback_controller.dart';
 import 'soundscape_catalog.dart';
 import 'soundscape_track.dart';
 
-/// Gradienti delle thumbnail, ciclati per dare varietà alla lista.
-const List<List<Color>> _gradients = [
-  [Color(0xFF1F6F54), Color(0xFF0B3D2E)], // verde
-  [Color(0xFF2B3A52), Color(0xFF131C2B)], // navy
-  [Color(0xFF5B2A86), Color(0xFF311B5B)], // viola
-  [Color(0xFFC2410C), Color(0xFF7A1F12)], // arancio→rosso
-  [Color(0xFF0E6BA8), Color(0xFF073B57)], // blu
-  [Color(0xFF1F7A6E), Color(0xFF0C3B36)], // teal
-];
-
 const Color _slate = Color(0xFF94A3B8);
 
 class SoundscapeList extends ConsumerWidget {
@@ -50,16 +40,9 @@ class SoundscapeList extends ConsumerWidget {
               ),
             ],
           ),
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
           child: Row(
             children: [
-              _PlayThumb(
-                gradient: _gradients[i % _gradients.length],
-                playing: playing,
-                label: playing ? l10n.a11yPause : l10n.a11yPlay,
-                onTap: () => playing ? ctrl.pause() : ctrl.play(track),
-              ),
-              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,6 +62,12 @@ class SoundscapeList extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 12),
+              _PlayButton(
+                playing: playing,
+                label: playing ? l10n.a11yPause : l10n.a11yPlay,
+                onTap: () => playing ? ctrl.pause() : ctrl.play(track),
+              ),
             ],
           ),
         );
@@ -87,14 +76,13 @@ class SoundscapeList extends ConsumerWidget {
   }
 }
 
-class _PlayThumb extends StatelessWidget {
-  const _PlayThumb({
-    required this.gradient,
+/// Pulsante play/pausa circolare col gradiente primario dell'app.
+class _PlayButton extends StatelessWidget {
+  const _PlayButton({
     required this.playing,
     required this.label,
     required this.onTap,
   });
-  final List<Color> gradient;
   final bool playing;
   final String label;
   final VoidCallback onTap;
@@ -105,24 +93,31 @@ class _PlayThumb extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: gradient,
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+      child: Container(
+        width: 52,
+        height: 52,
+        decoration: BoxDecoration(
+          gradient: AppColors.ctaGradient,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.ctaEnd.withValues(alpha: 0.30),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
             ),
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Icon(
-            playing ? Icons.pause : Icons.play_arrow,
-            color: Colors.white,
-            size: 30,
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Icon(
+              playing ? Icons.pause : Icons.play_arrow,
+              color: Colors.white,
+              size: 28,
+            ),
           ),
         ),
       ),

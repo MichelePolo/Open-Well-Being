@@ -712,4 +712,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDiaryBadge => 'Wellness Diary';
+
+  @override
+  String get settingsWhyEliza => 'Why Eliza';
+
+  @override
+  String get whyElizaIntro =>
+      'The name “Eliza” has deep roots, weaving together computing, theatre and ancient myth.';
+
+  @override
+  String get whyElizaChatbotTitle => 'ELIZA, the first chatbot';
+
+  @override
+  String get whyElizaChatbotBody =>
+      'Built by Joseph Weizenbaum at MIT between 1964 and 1966, ELIZA is one of the very first chatbots. Its most famous script, DOCTOR, mimicked a psychotherapist by replying with open questions. Though simple, many people confided in it as if it were human — an early, striking sign of the emotional bond between us and machines.';
+
+  @override
+  String get whyElizaShawTitle => 'Eliza Doolittle and Shaw\'s “Pygmalion”';
+
+  @override
+  String get whyElizaShawBody =>
+      'Weizenbaum picked the name after Eliza Doolittle, the heroine of George Bernard Shaw\'s “Pygmalion” (1913): a young flower girl who, through learning, speaks ever more refinedly and transforms. Like her, the chatbot could be “taught” to converse in richer and richer ways.';
+
+  @override
+  String get whyElizaOvidTitle => 'Pygmalion and Galatea (Ovid)';
+
+  @override
+  String get whyElizaOvidBody =>
+      'Shaw in turn draws on the myth told by Ovid in the “Metamorphoses”: the sculptor Pygmalion carves an ivory statue so perfect he falls in love with it; the goddess Venus brings it to life and it becomes Galatea. It is the archetype of creation coming alive — the same thread linking an ancient myth to a modern chatbot, all the way to Eliza.';
+
+  @override
+  String get whyElizaOpenWikipedia => 'Open on Wikipedia';
 }

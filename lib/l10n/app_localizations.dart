@@ -1369,6 +1369,60 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Wellness Diary'**
   String get homeDiaryBadge;
+
+  /// No description provided for @settingsWhyEliza.
+  ///
+  /// In it, this message translates to:
+  /// **'Perché Eliza'**
+  String get settingsWhyEliza;
+
+  /// No description provided for @whyElizaIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Il nome «Eliza» ha radici profonde, che intrecciano informatica, teatro e mito antico.'**
+  String get whyElizaIntro;
+
+  /// No description provided for @whyElizaChatbotTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'ELIZA, il primo chatbot'**
+  String get whyElizaChatbotTitle;
+
+  /// No description provided for @whyElizaChatbotBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Creato da Joseph Weizenbaum al MIT tra il 1964 e il 1966, ELIZA è uno dei primissimi chatbot della storia. Il suo copione più celebre, DOCTOR, imitava un psicoterapeuta rispondendo con domande aperte. Pur essendo semplice, molte persone si confidavano con lei come con un essere umano: un primo, sorprendente segno del legame emotivo tra noi e le macchine.'**
+  String get whyElizaChatbotBody;
+
+  /// No description provided for @whyElizaShawTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliza Doolittle e il «Pigmalione» di Shaw'**
+  String get whyElizaShawTitle;
+
+  /// No description provided for @whyElizaShawBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Weizenbaum scelse il nome ispirandosi a Eliza Doolittle, protagonista di «Pigmalione» (1913) di George Bernard Shaw: una giovane fioraia che, attraverso l\'apprendimento, impara a esprimersi sempre meglio e si trasforma. Come lei, anche il chatbot poteva «essere educato» a conversare in modo via via più ricco.'**
+  String get whyElizaShawBody;
+
+  /// No description provided for @whyElizaOvidTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Pigmalione e Galatea (Ovidio)'**
+  String get whyElizaOvidTitle;
+
+  /// No description provided for @whyElizaOvidBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Shaw a sua volta riprende il mito narrato da Ovidio nelle «Metamorfosi»: lo scultore Pigmalione crea una statua d\'avorio così perfetta da innamorarsene; la dea Venere le dona la vita ed essa diventa Galatea. È l\'archetipo della creazione che prende vita — lo stesso filo che unisce un mito antico a un chatbot moderno, fino a Eliza.'**
+  String get whyElizaOvidBody;
+
+  /// No description provided for @whyElizaOpenWikipedia.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri su Wikipedia'**
+  String get whyElizaOpenWikipedia;
 }
 
 class _AppLocalizationsDelegate
