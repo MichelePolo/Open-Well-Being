@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
@@ -14,6 +15,9 @@ import 'llm_engine.dart';
 import 'phone_dialer.dart';
 import 'pii_redactor.dart';
 import 'user_context.dart';
+
+/// Destinatario delle segnalazioni di contenuti generati dall'AI (policy Play GenAI).
+const String _reportEmail = 'michele.polo@gmail.com';
 
 class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({super.key});
@@ -142,6 +146,32 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     );
   }
 
+  /// Segnalazione di una risposta dell'AI (policy Play sui contenuti generativi).
+  /// L'utente sceglie un motivo; si apre la sua app email con un testo precompilato.
+  /// Nessun dato viene inviato automaticamente (privacy: l'utente controlla l'invio).
+  Future<void> _reportMessage(String responseText) async {
+    final l10n = AppLocalizations.of(context)!;
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (_) => _ReportDialog(l10n: l10n),
+    );
+    if (reason == null || !mounted) return;
+    final body = '${l10n.chatReportEmailReason}: $reason\n\n'
+        '${l10n.chatReportEmailResponse}:\n"$responseText"\n\n'
+        '${l10n.chatReportEmailHint}';
+    final uri = Uri.parse('mailto:$_reportEmail'
+        '?subject=${Uri.encodeComponent(l10n.chatReportEmailSubject)}'
+        '&body=${Uri.encodeComponent(body)}');
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // best-effort: se non c'è un client email, mostriamo comunque il grazie.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.chatReportThanks)));
+  }
+
   /// Apre il date picker e salva la data di nascita sul profilo (per chi ha già
   /// fatto l'onboarding senza inserirla); il gate si aggiorna via invalidate.
   Future<void> _setBirthDate(UserProfile profile) async {
@@ -216,7 +246,13 @@ class _ChatPageState extends ConsumerState<ChatPage> {
             controller: _scroll,
             padding: const EdgeInsets.all(12),
             children: [
-              for (final t in _turns) _MessageBubble(turn: t),
+              for (final t in _turns)
+                _MessageBubble(
+                  turn: t,
+                  // Solo le risposte di Eliza sono segnalabili (policy Play GenAI).
+                  onReport:
+                      t.role == ChatRole.eliza ? () => _reportMessage(t.text) : null,
+                ),
               if (_generating) const _TypingIndicator(),
               if (_crisis) ...[
                 const SizedBox(height: 8),
@@ -282,8 +318,11 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 /// Bolla di un messaggio: utente a destra (colore primario), Eliza a sinistra
 /// (superficie), messaggi di sistema centrati e discreti.
 class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.turn});
+  const _MessageBubble({required this.turn, this.onReport});
   final ChatTurn turn;
+
+  /// Se valorizzato (solo risposte di Eliza), mostra l'azione "Segnala".
+  final VoidCallback? onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -305,36 +344,135 @@ class _MessageBubble extends StatelessWidget {
 
     final isUser = turn.role == ChatRole.user;
 
-    return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 5),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.76,
-        ),
-        decoration: BoxDecoration(
-          gradient: isUser ? AppColors.ctaGradient : null,
-          color: isUser ? null : Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: isUser
-                  ? AppColors.ctaEnd.withValues(alpha: 0.22)
-                  : Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Text(
-          turn.text,
-          style: TextStyle(
-            color: isUser ? Colors.white : AppColors.textDark,
-            height: 1.35,
+    final bubble = Container(
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width * 0.76,
+      ),
+      decoration: BoxDecoration(
+        gradient: isUser ? AppColors.ctaGradient : null,
+        color: isUser ? null : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: isUser
+                ? AppColors.ctaEnd.withValues(alpha: 0.22)
+                : Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
           ),
+        ],
+      ),
+      child: Text(
+        turn.text,
+        style: TextStyle(
+          color: isUser ? Colors.white : AppColors.textDark,
+          height: 1.35,
         ),
       ),
+    );
+
+    return Align(
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Column(
+        crossAxisAlignment:
+            isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          bubble,
+          if (onReport != null) _ReportLink(onTap: onReport!),
+        ],
+      ),
+    );
+  }
+}
+
+/// Azione discreta "Segnala" sotto le risposte di Eliza (conformità Play GenAI).
+class _ReportLink extends StatelessWidget {
+  const _ReportLink({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(6, 2, 6, 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.flag_outlined, size: 14, color: muted),
+            const SizedBox(width: 4),
+            Text(AppLocalizations.of(context)!.chatReport,
+                style: TextStyle(fontSize: 12, color: muted)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Dialog di segnalazione: scelta del motivo, poi invio via email (a cura dell'utente).
+class _ReportDialog extends StatefulWidget {
+  const _ReportDialog({required this.l10n});
+  final AppLocalizations l10n;
+
+  @override
+  State<_ReportDialog> createState() => _ReportDialogState();
+}
+
+class _ReportDialogState extends State<_ReportDialog> {
+  int _sel = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = widget.l10n;
+    final reasons = [
+      l.chatReportReasonOffensive,
+      l.chatReportReasonHarmful,
+      l.chatReportReasonInaccurate,
+      l.chatReportReasonOther,
+    ];
+    return AlertDialog(
+      title: Text(l.chatReportTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.chatReportIntro,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  )),
+          const SizedBox(height: 8),
+          RadioGroup<int>(
+            groupValue: _sel,
+            onChanged: (v) => setState(() => _sel = v ?? 0),
+            child: Column(
+              children: [
+                for (int i = 0; i < reasons.length; i++)
+                  RadioListTile<int>(
+                    value: i,
+                    title: Text(reasons[i]),
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(reasons[_sel]),
+          child: Text(l.chatReportSend),
+        ),
+      ],
     );
   }
 }

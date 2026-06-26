@@ -1459,6 +1459,84 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Inserisci data di nascita'**
   String get chatSetBirthDate;
+
+  /// No description provided for @chatReport.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnala'**
+  String get chatReport;
+
+  /// No description provided for @chatReportTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnala risposta'**
+  String get chatReportTitle;
+
+  /// No description provided for @chatReportIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Aiutaci a migliorare Eliza. Si aprirà la tua app email: nessun dato viene inviato automaticamente e puoi modificare il messaggio prima di inviarlo.'**
+  String get chatReportIntro;
+
+  /// No description provided for @chatReportReasonOffensive.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuto offensivo o inappropriato'**
+  String get chatReportReasonOffensive;
+
+  /// No description provided for @chatReportReasonHarmful.
+  ///
+  /// In it, this message translates to:
+  /// **'Contenuto pericoloso o dannoso'**
+  String get chatReportReasonHarmful;
+
+  /// No description provided for @chatReportReasonInaccurate.
+  ///
+  /// In it, this message translates to:
+  /// **'Informazione errata o fuorviante'**
+  String get chatReportReasonInaccurate;
+
+  /// No description provided for @chatReportReasonOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get chatReportReasonOther;
+
+  /// No description provided for @chatReportSend.
+  ///
+  /// In it, this message translates to:
+  /// **'Invia segnalazione'**
+  String get chatReportSend;
+
+  /// No description provided for @chatReportThanks.
+  ///
+  /// In it, this message translates to:
+  /// **'Grazie per la segnalazione.'**
+  String get chatReportThanks;
+
+  /// No description provided for @chatReportEmailSubject.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnalazione risposta Eliza'**
+  String get chatReportEmailSubject;
+
+  /// No description provided for @chatReportEmailReason.
+  ///
+  /// In it, this message translates to:
+  /// **'Motivo'**
+  String get chatReportEmailReason;
+
+  /// No description provided for @chatReportEmailResponse.
+  ///
+  /// In it, this message translates to:
+  /// **'Risposta segnalata'**
+  String get chatReportEmailResponse;
+
+  /// No description provided for @chatReportEmailHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi qui eventuali dettagli.'**
+  String get chatReportEmailHint;
 }
 
 class _AppLocalizationsDelegate
