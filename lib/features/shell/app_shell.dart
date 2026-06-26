@@ -26,8 +26,8 @@ class _AppShellState extends State<AppShell> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.person_outline),
-          tooltip: l10n.navProfile,
+          icon: const Icon(Icons.settings_outlined),
+          tooltip: l10n.settings,
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const SettingsPage()),
           ),

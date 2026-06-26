@@ -131,10 +131,10 @@ void main() {
     expect(find.byType(AppBar), findsOneWidget); // niente doppia AppBar
   });
 
-  testWidgets('header ha le icone Profilo e Statistiche (con tooltip)', (tester) async {
+  testWidgets('header ha le icone Impostazioni e Statistiche (con tooltip)', (tester) async {
     await tester.pumpWidget(harness());
     await tester.pump();
-    expect(find.byTooltip('Profilo'), findsOneWidget);
+    expect(find.byTooltip('Impostazioni'), findsOneWidget);
     expect(find.byTooltip('Statistiche'), findsOneWidget);
   });
 
@@ -146,7 +146,7 @@ void main() {
     expect(find.text('Progressi'), findsOneWidget);
   });
 
-  testWidgets('toccando Profilo si apre Impostazioni', (tester) async {
+  testWidgets('toccando Impostazioni apre la pagina Impostazioni', (tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(ProviderScope(
         overrides: [
@@ -163,7 +163,7 @@ void main() {
         ),
       ));
       await tester.pump();
-      await tester.tap(find.byTooltip('Profilo'));
+      await tester.tap(find.byTooltip('Impostazioni'));
       await tester.pump();
       // Wait for SettingsPage._loadProfile() async Hive I/O to complete
       await Future<void>.delayed(const Duration(milliseconds: 200));
