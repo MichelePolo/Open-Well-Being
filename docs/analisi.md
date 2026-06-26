@@ -62,7 +62,7 @@ di librerie per audio in background e notifiche locali.
 ## 4. Decisioni (ADR)
 
 ### ADR-001 — Prodotto completamente gratuito (no monetizzazione)
-**Contesto:** l'app di riferimento (Liven) è criticata per pricing opaco e disdette difficili.
+**Contesto:** le app commerciali di riferimento del settore sono criticate per pricing opaco e disdette difficili.
 **Decisione:** rimuovere ogni modulo di pagamento (paywall, IAP, Stripe, entitlement Premium/Free).
 **Conseguenze:** ✅ niente backend di permessi né integrazioni billing; ✅ meno attrito utente;
 ✅ reputazione/trasparenza; ⚠️ serve un modello di sostenibilità dei costi AI (vedi rischi).
