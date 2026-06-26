@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'Open Well-Being';
+  String get appTitle => 'Eliza';
 
   @override
   String get navHome => 'Home';
@@ -305,7 +305,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sembra che tu stia attraversando un momento molto difficile.';
 
   @override
-  String get chatHint => 'Scrivi un messaggio…';
+  String get chatHint => 'Scrivi a Eliza…';
 
   @override
   String get chatSend => 'Invia';

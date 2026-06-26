@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/gradient_button.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../l10n/app_localizations.dart';
@@ -82,6 +83,8 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
                     emoji: _moodEmoji[score]!,
                     label: moodLabel(l10n, score),
                     selected: _saved?.moodScore == score,
+                    // a selezione fatta, le non-scelte si ingrigiscono/offuscano
+                    dimmed: _saved != null && _saved!.moodScore != score,
                     enabled: true, // sempre modificabile
                     onTap: () => _select(score),
                   ),
@@ -111,10 +114,11 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
           ),
           if (_saved!.moodScore == MoodScore.bad || _saved!.moodScore == MoodScore.no) ...[
             const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                title: Text(l10n.moodTalkToEliza),
-                onTap: widget.onTalkToEliza,
+            SizedBox(
+              width: double.infinity,
+              child: GradientButton(
+                label: l10n.moodTalkToEliza,
+                onPressed: widget.onTalkToEliza,
               ),
             ),
           ],
@@ -131,6 +135,7 @@ class _MoodOption extends StatelessWidget {
     required this.emoji,
     required this.label,
     required this.selected,
+    required this.dimmed,
     required this.enabled,
     required this.onTap,
   });
@@ -138,8 +143,17 @@ class _MoodOption extends StatelessWidget {
   final String emoji;
   final String label;
   final bool selected;
+  final bool dimmed;
   final bool enabled;
   final VoidCallback onTap;
+
+  // Matrice di desaturazione (greyscale) per le emoji non selezionate.
+  static const ColorFilter _greyscale = ColorFilter.matrix(<double>[
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0, 0, 0, 1, 0,
+  ]);
 
   @override
   Widget build(BuildContext context) {
@@ -168,23 +182,31 @@ class _MoodOption extends StatelessWidget {
                   ],
                 )
               : null,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(emoji, style: const TextStyle(fontSize: 28)),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: selected ? AppColors.terracotta : scheme.onSurfaceVariant,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+          child: Opacity(
+            opacity: dimmed ? 0.45 : 1.0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                dimmed
+                    ? ColorFiltered(
+                        colorFilter: _greyscale,
+                        child: Text(emoji, style: const TextStyle(fontSize: 28)),
+                      )
+                    : Text(emoji, style: const TextStyle(fontSize: 28)),
+                const SizedBox(height: 6),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: selected ? AppColors.terracotta : scheme.onSurfaceVariant,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Open Well-Being';
+  String get appTitle => 'Eliza';
 
   @override
   String get navHome => 'Home';
@@ -304,7 +304,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It sounds like you\'re going through a really difficult time.';
 
   @override
-  String get chatHint => 'Write a message…';
+  String get chatHint => 'Write to Eliza…';
 
   @override
   String get chatSend => 'Send';
