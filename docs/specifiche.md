@@ -1,7 +1,7 @@
 # Specifiche — Open Well-Being
 
 > **Versione:** FREE / Open (nessuna monetizzazione)
-> **Nome in codice:** Project Liven-Free (Open Well-Being)
+> **Nome in codice:** Eliza
 > Questa specifica **sostituisce** la prima bozza con paywall e abbonamenti (vedi
 > [ADR-001 in `analisi.md`](analisi.md#adr-001--prodotto-completamente-gratuito-no-monetizzazione)).
 
@@ -16,8 +16,8 @@ Principi guida:
 
 - **Gratis al 100%** — nessun paywall, banner, pop-up o countdown promozionale.
 - **Privacy-first** — possibilità d'uso totalmente locale (dati solo sul dispositivo).
-- **Trasparenza** — risolve alla radice le criticità reputazionali dell'app di riferimento
-  ([Liven](riferimenti/liven.md)): niente attrito su pagamenti e disdette.
+- **Trasparenza** — risolve alla radice le criticità reputazionali tipiche delle app
+  commerciali del settore: niente attrito su pagamenti e disdette.
 
 ## 2. Architettura UI & filosofia
 

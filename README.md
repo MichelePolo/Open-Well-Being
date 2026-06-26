@@ -15,7 +15,7 @@
   - [`home-screen.md`](docs/design/home-screen.md) — Wireframe Home/Dashboard + note di revisione.
   - [`habits-and-audio-library.md`](docs/design/habits-and-audio-library.md) — Creazione abitudini + libreria audio + note di revisione.
 - [`docs/riferimenti/`](docs/riferimenti/) — Analisi di app di riferimento / benchmark competitivi.
-  - [`liven.md`](docs/riferimenti/liven.md) — App Liven (competitor di riferimento).
+  - [`benchmark.md`](docs/riferimenti/benchmark.md) — Benchmark di mercato (app di riferimento del settore).
 
 ## Stato
 
