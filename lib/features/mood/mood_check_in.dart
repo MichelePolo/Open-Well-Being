@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/gradient_button.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../l10n/app_localizations.dart';
@@ -113,10 +114,11 @@ class _MoodCheckInState extends ConsumerState<MoodCheckIn> {
           ),
           if (_saved!.moodScore == MoodScore.bad || _saved!.moodScore == MoodScore.no) ...[
             const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                title: Text(l10n.moodTalkToEliza),
-                onTap: widget.onTalkToEliza,
+            SizedBox(
+              width: double.infinity,
+              child: GradientButton(
+                label: l10n.moodTalkToEliza,
+                onPressed: widget.onTalkToEliza,
               ),
             ),
           ],
