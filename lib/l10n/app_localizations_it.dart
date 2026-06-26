@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'Open Well-Being';
+  String get appTitle => 'Eliza';
 
   @override
   String get navHome => 'Home';

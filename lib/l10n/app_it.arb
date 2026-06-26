@@ -1,6 +1,6 @@
 {
   "@@locale": "it",
-  "appTitle": "Open Well-Being",
+  "appTitle": "Eliza",
   "@appTitle": { "description": "Titolo dell'applicazione" },
 
   "navHome": "Home",

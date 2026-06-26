@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Titolo dell'applicazione
   ///
   /// In it, this message translates to:
-  /// **'Open Well-Being'**
+  /// **'Eliza'**
   String get appTitle;
 
   /// No description provided for @navHome.
