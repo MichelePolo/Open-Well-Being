@@ -764,4 +764,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSetBirthDate => 'Enter date of birth';
+
+  @override
+  String get chatReport => 'Report';
+
+  @override
+  String get chatReportTitle => 'Report response';
+
+  @override
+  String get chatReportIntro =>
+      'Help us improve Eliza. Your email app will open: nothing is sent automatically and you can edit the message before sending.';
+
+  @override
+  String get chatReportReasonOffensive => 'Offensive or inappropriate content';
+
+  @override
+  String get chatReportReasonHarmful => 'Dangerous or harmful content';
+
+  @override
+  String get chatReportReasonInaccurate =>
+      'Inaccurate or misleading information';
+
+  @override
+  String get chatReportReasonOther => 'Other';
+
+  @override
+  String get chatReportSend => 'Send report';
+
+  @override
+  String get chatReportThanks => 'Thanks for your report.';
+
+  @override
+  String get chatReportEmailSubject => 'Eliza response report';
+
+  @override
+  String get chatReportEmailReason => 'Reason';
+
+  @override
+  String get chatReportEmailResponse => 'Reported response';
+
+  @override
+  String get chatReportEmailHint => 'Add any details here.';
 }

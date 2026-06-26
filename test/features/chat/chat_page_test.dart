@@ -268,6 +268,23 @@ home: Scaffold(body: ChatPage())),
     expect(find.text('Inserisci data di nascita'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
   });
+
+  testWidgets('ogni risposta di Eliza ha "Segnala" → apre il dialog (policy GenAI)',
+      (tester) async {
+    final p = _RecordingProvider();
+    await tester.pumpWidget(harness(p));
+    await tester.enterText(find.byType(TextField), 'ciao');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    // L'azione "Segnala" compare solo sotto la risposta di Eliza (non lato utente).
+    expect(find.text('Segnala'), findsOneWidget);
+    await tester.tap(find.text('Segnala'));
+    await tester.pumpAndSettle();
+    expect(find.text('Segnala risposta'), findsOneWidget);
+    expect(find.text('Invia segnalazione'), findsOneWidget);
+    expect(find.text('Contenuto offensivo o inappropriato'), findsOneWidget);
+  });
+
 }
 
 class _DelayedProvider implements AIProvider {

@@ -244,5 +244,18 @@
   "chatAdultOnlyTitle": "Chat for adults only",
   "chatAdultOnlyBody": "The chat with Eliza is available only to users aged 18 or older. The rest of the app stays accessible.",
   "chatAgeUnknownBody": "To use the chat with Eliza, please enter your date of birth: it's reserved for adults (18+).",
-  "chatSetBirthDate": "Enter date of birth"
+  "chatSetBirthDate": "Enter date of birth",
+  "chatReport": "Report",
+  "chatReportTitle": "Report response",
+  "chatReportIntro": "Help us improve Eliza. Your email app will open: nothing is sent automatically and you can edit the message before sending.",
+  "chatReportReasonOffensive": "Offensive or inappropriate content",
+  "chatReportReasonHarmful": "Dangerous or harmful content",
+  "chatReportReasonInaccurate": "Inaccurate or misleading information",
+  "chatReportReasonOther": "Other",
+  "chatReportSend": "Send report",
+  "chatReportThanks": "Thanks for your report.",
+  "chatReportEmailSubject": "Eliza response report",
+  "chatReportEmailReason": "Reason",
+  "chatReportEmailResponse": "Reported response",
+  "chatReportEmailHint": "Add any details here."
 }
