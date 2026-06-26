@@ -10,6 +10,7 @@ import '../profile/profile_page.dart';
 import 'data_portability.dart';
 import 'info_page.dart';
 import 'privacy_page.dart';
+import 'why_eliza_page.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -180,6 +181,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
           _ModelStatusSection(),
           const Divider(),
+          // Perché Eliza (pagina educativa)
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(l10n.settingsWhyEliza),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const WhyElizaPage()),
+            ),
+          ),
           // Info page
           ListTile(
             title: Text(l10n.settingsInfoProject),

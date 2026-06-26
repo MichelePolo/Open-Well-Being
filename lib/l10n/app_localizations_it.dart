@@ -715,4 +715,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeDiaryBadge => 'Wellness Diary';
+
+  @override
+  String get settingsWhyEliza => 'Perché Eliza';
+
+  @override
+  String get whyElizaIntro =>
+      'Il nome «Eliza» ha radici profonde, che intrecciano informatica, teatro e mito antico.';
+
+  @override
+  String get whyElizaChatbotTitle => 'ELIZA, il primo chatbot';
+
+  @override
+  String get whyElizaChatbotBody =>
+      'Creato da Joseph Weizenbaum al MIT tra il 1964 e il 1966, ELIZA è uno dei primissimi chatbot della storia. Il suo copione più celebre, DOCTOR, imitava un psicoterapeuta rispondendo con domande aperte. Pur essendo semplice, molte persone si confidavano con lei come con un essere umano: un primo, sorprendente segno del legame emotivo tra noi e le macchine.';
+
+  @override
+  String get whyElizaShawTitle => 'Eliza Doolittle e il «Pigmalione» di Shaw';
+
+  @override
+  String get whyElizaShawBody =>
+      'Weizenbaum scelse il nome ispirandosi a Eliza Doolittle, protagonista di «Pigmalione» (1913) di George Bernard Shaw: una giovane fioraia che, attraverso l\'apprendimento, impara a esprimersi sempre meglio e si trasforma. Come lei, anche il chatbot poteva «essere educato» a conversare in modo via via più ricco.';
+
+  @override
+  String get whyElizaOvidTitle => 'Pigmalione e Galatea (Ovidio)';
+
+  @override
+  String get whyElizaOvidBody =>
+      'Shaw a sua volta riprende il mito narrato da Ovidio nelle «Metamorfosi»: lo scultore Pigmalione crea una statua d\'avorio così perfetta da innamorarsene; la dea Venere le dona la vita ed essa diventa Galatea. È l\'archetipo della creazione che prende vita — lo stesso filo che unisce un mito antico a un chatbot moderno, fino a Eliza.';
+
+  @override
+  String get whyElizaOpenWikipedia => 'Apri su Wikipedia';
 }
