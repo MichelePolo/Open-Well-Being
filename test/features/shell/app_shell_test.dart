@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +9,7 @@ import 'package:open_well_being/app/providers.dart';
 import 'package:open_well_being/data/habit_repository.dart';
 import 'package:open_well_being/data/mood_repository.dart';
 import 'package:open_well_being/data/profile_repository.dart';
+import 'package:open_well_being/domain/models/user_profile.dart';
 import 'package:open_well_being/features/chat/ai_provider.dart';
 import 'package:open_well_being/features/chat/gemma_model_controller.dart';
 import 'package:open_well_being/features/chat/llm_engine.dart';
@@ -23,6 +25,8 @@ class _FakeAi implements AIProvider {
 }
 
 /// Modello "pronto" così l'input chat è abilitato nei test.
+final _adultProfile = UserProfile.guest().copyWith(birthDate: DateTime(1990, 1, 1));
+
 class _ReadyModel extends GemmaModelController {
   @override
   GemmaModelState build() =>
@@ -56,6 +60,9 @@ void main() {
         overrides: [
           moodRepositoryProvider.overrideWithValue(repo),
           habitRepositoryProvider.overrideWithValue(habitRepo),
+          // La chat (montata in IndexedStack) legge il profilo per il gate età.
+          currentProfileProvider
+              .overrideWith((ref) => SynchronousFuture<UserProfile>(_adultProfile)),
         ],
         child: const MaterialApp(
           locale: Locale('it'),
@@ -91,6 +98,8 @@ void main() {
         habitRepositoryProvider.overrideWithValue(habitRepo),
         aiProviderProvider.overrideWithValue(_FakeAi()),
         gemmaModelControllerProvider.overrideWith(_ReadyModel.new),
+        currentProfileProvider.overrideWith(
+            (ref) => SynchronousFuture<UserProfile>(_adultProfile)),
       ],
       child: const MaterialApp(
         locale: Locale('it'),

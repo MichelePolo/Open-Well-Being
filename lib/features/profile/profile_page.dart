@@ -44,6 +44,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
             occupation: d.occupation,
           );
     await ref.read(profileRepositoryProvider).save(updated);
+    ref.invalidate(currentProfileProvider); // aggiorna saluto Home + gate chat
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context)
