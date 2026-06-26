@@ -1,20 +1,24 @@
-# Informativa sulla privacy — Open Well-Being
+# Informativa sulla privacy — Eliza
 
-_Ultimo aggiornamento: 2026-06-23 · versione bozza (pre-rilascio)_
+_Ultimo aggiornamento: 2026-06-26_
 
-> ⚠️ **Da completare prima della pubblicazione:** identità del Titolare del trattamento e
-> indirizzo di contatto (vedi §9). Questa informativa descrive il comportamento reale dell'app
-> alla data odierna; va riallineata se in futuro verranno aggiunti account, sync cloud o analytics.
+> Eliza è l'app del progetto open-source "Open Well-Being". Questa informativa descrive il
+> comportamento reale dell'app e verrà aggiornata se in futuro verranno aggiunti account, sync
+> cloud o analytics.
+>
+> _Versione pubblicata anche in HTML: <https://michelepolo.github.io/Open-Well-Being/privacy-policy.html>_
 
 ## 1. In breve
-Open Well-Being è un'app **local-first**: i tuoi dati (umore, diario, abitudini, profilo,
+Eliza è un'app **local-first**: i tuoi dati (umore, diario, abitudini, profilo,
 conversazioni con l'assistente) restano **sul tuo dispositivo**. Non c'è un account obbligatorio,
 non c'è pubblicità, non c'è alcun tracciamento. L'assistente AI funziona **interamente sul
 dispositivo**: i messaggi della chat non vengono inviati a server esterni.
 
 ## 2. Titolare del trattamento
-[TITOLARE — da compilare]. Contatto: [email di contatto — da compilare].
-Open Well-Being è un progetto open-source e gratuito.
+Eliza è un progetto open-source e gratuito, sviluppato da **Michele Polo** (sviluppatore
+indipendente). Contatto: **michele.polo@gmail.com**.
+Poiché l'app non raccoglie né trasmette dati personali (vedi §3 e §4), lo sviluppatore **non ha
+accesso ad alcun dato** dell'utente.
 
 ## 3. Quali dati trattiamo e dove
 Tutti i seguenti dati sono salvati **localmente** sul dispositivo, in un archivio cifrato
@@ -65,9 +69,12 @@ I dati restano sul dispositivo finché non li elimini. Puoi cancellarli in quals
   Titolare non ha accesso ai tuoi dati locali).
 
 ## 9. Minori
-L'app contiene contenuti educativi adatti anche a un pubblico giovane, ma non è destinata alla
-raccolta di dati da minori. I dati anagrafici sono **facoltativi** e restano sul dispositivo.
-[Verificare la soglia d'età e gli obblighi applicabili prima della pubblicazione.]
+La **chat con l'assistente Eliza è riservata agli utenti maggiorenni (18+)**: durante l'onboarding
+viene richiesta la data di nascita e l'accesso alla chat è bloccato per chi non risulta maggiorenne
+(o non ha indicato la data). Il resto dell'app (umore, abitudini, libreria di contenuti, diario) è
+adatto anche a un pubblico più giovane. I dati anagrafici, inclusa la data di nascita, sono
+**facoltativi** e restano **solo sul dispositivo**: non vengono trasmessi ad alcun server. L'app non
+raccoglie consapevolmente dati da minori.
 
 ## 10. Sicurezza
 I dati locali sono cifrati a riposo (AES-256); la chiave è custodita nello storage sicuro del
@@ -80,4 +87,4 @@ aggiornamento. L'introduzione di funzioni opzionali (account, sync cloud) compor
 aggiornamento sostanziale prima della loro attivazione.
 
 ## 12. Contatti
-Per domande sulla privacy: [email di contatto — da compilare].
+Per domande sulla privacy: **michele.polo@gmail.com**.
