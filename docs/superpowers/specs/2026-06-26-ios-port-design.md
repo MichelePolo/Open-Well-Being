@@ -40,13 +40,19 @@ modifica alla UI o alla logica funzionale.
 - **Icone & splash iOS:** `ios: true` in `flutter_launcher_icons` e `flutter_native_splash` nel
   `pubspec.yaml`, poi rigenerare (`dart run flutter_launcher_icons`,
   `dart run flutter_native_splash:create`). Icona già senza alpha → nessun rework grafico.
-- **Deployment target:** verificare il minimo iOS richiesto da `flutter_gemma_litertlm` e
-  allinearlo su `ios/Runner.xcodeproj/project.pbxproj` + `Podfile` (una volta generato) +
-  `ios/Flutter/AppFrameworkInfo.plist`. Oggi 13.0; probabile bump.
+- **Deployment target → iOS 16.0:** `flutter_gemma` richiede **iOS 16.0** minimo. Allinearlo su
+  `ios/Runner.xcodeproj/project.pbxproj` + `Podfile` (`platform :ios, '16.0'`) +
+  `ios/Flutter/AppFrameworkInfo.plist` (oggi 13.0).
+- **Memory entitlements (modelli grandi):** creare `ios/Runner/Runner.entitlements` con
+  `com.apple.developer.kernel.extended-virtual-addressing`,
+  `com.apple.developer.kernel.increased-memory-limit`,
+  `com.apple.developer.kernel.increased-debugging-memory-limit`; cablarlo in `project.pbxproj`.
+- **Podfile:** `use_frameworks! :linkage => :static` (richiesto da `flutter_gemma`).
 - **`ios/Runner/Info.plist`:**
   - `UIBackgroundModes` → `audio` (per `audio_service` / controlli lock-screen).
   - `ITSAppUsesNonExemptEncryption` → `false` (solo keychain + HTTPS, crittografia esente → evita
     il prompt export ad ogni upload).
+  - `UIFileSharingEnabled` → `true` e `NSLocalNetworkUsageDescription` (richiesti da `flutter_gemma`).
   - Nessuna usage-string fotocamera/microfono/posizione: l'app non li usa.
 - **Notifiche locali:** verificare in `AppDelegate.swift` la registrazione
   `UNUserNotificationCenter` e la richiesta permesso runtime di `flutter_local_notifications` su
