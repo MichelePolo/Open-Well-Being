@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/gradient_button.dart';
 import '../../domain/models/user_profile.dart';
 import '../../l10n/app_localizations.dart';
 import 'ai_provider.dart';
@@ -141,9 +142,70 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     );
   }
 
+  /// Apre il date picker e salva la data di nascita sul profilo (per chi ha già
+  /// fatto l'onboarding senza inserirla); il gate si aggiorna via invalidate.
+  Future<void> _setBirthDate(UserProfile profile) async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime(now.year - 18),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (picked == null) return;
+    await ref
+        .read(profileRepositoryProvider)
+        .save(profile.copyWith(birthDate: picked));
+    ref.invalidate(currentProfileProvider);
+  }
+
+  /// Schermata sostitutiva quando l'utente non è maggiorenne (o età ignota):
+  /// la chat con Eliza è riservata ai 18+.
+  Widget _ageGate(
+      BuildContext context, AppLocalizations l10n, UserProfile profile) {
+    final t = Theme.of(context).textTheme;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final hasDob = profile.birthDate != null;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.lock_outline, size: 56, color: AppColors.terracotta),
+            const SizedBox(height: 16),
+            Text(l10n.chatAdultOnlyTitle,
+                textAlign: TextAlign.center,
+                style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 10),
+            Text(hasDob ? l10n.chatAdultOnlyBody : l10n.chatAgeUnknownBody,
+                textAlign: TextAlign.center,
+                style: t.bodyMedium?.copyWith(color: muted, height: 1.4)),
+            if (!hasDob) ...[
+              const SizedBox(height: 24),
+              GradientButton(
+                label: l10n.chatSetBirthDate,
+                icon: Icons.cake_outlined,
+                onPressed: () => _setBirthDate(profile),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // GATE età: la chat con Eliza è riservata ai maggiorenni (18+).
+    final profile = ref.watch(currentProfileProvider).valueOrNull;
+    if (profile == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (!profile.isAdultOn(DateTime.now())) {
+      return _ageGate(context, l10n, profile);
+    }
     final model = ref.watch(gemmaModelControllerProvider);
     final modelReady = model.status == LlmModelStatus.ready;
     return Column(

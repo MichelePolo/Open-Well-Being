@@ -29,11 +29,23 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   int _step = 0;
   final TextEditingController _name = TextEditingController();
   final Set<Goal> _selected = {};
+  DateTime? _birthDate;
 
   @override
   void dispose() {
     _name.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickBirthDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _birthDate ?? DateTime(now.year - 18),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (picked != null) setState(() => _birthDate = picked);
   }
 
   Future<void> _finish() async {
@@ -45,8 +57,10 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
     );
     final name = _name.text.trim();
     if (name.isNotEmpty) profile = profile.copyWith(firstName: name);
+    if (_birthDate != null) profile = profile.copyWith(birthDate: _birthDate);
     await repo.save(profile);
     ref.invalidate(appStartProvider);
+    ref.invalidate(currentProfileProvider);
   }
 
   @override
@@ -58,6 +72,8 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
               step: 0,
               child: _Phase1Welcome(
                 nameController: _name,
+                birthDate: _birthDate,
+                onPickBirthDate: _pickBirthDate,
                 onNext: () => setState(() => _step = 1),
               ),
             ),
@@ -215,9 +231,19 @@ class _CapsLabel extends StatelessWidget {
 // ───────────────────────────────────────────────────────────────── Fase 1
 
 class _Phase1Welcome extends StatelessWidget {
-  const _Phase1Welcome({required this.nameController, required this.onNext});
+  const _Phase1Welcome({
+    required this.nameController,
+    required this.birthDate,
+    required this.onPickBirthDate,
+    required this.onNext,
+  });
   final TextEditingController nameController;
+  final DateTime? birthDate;
+  final VoidCallback onPickBirthDate;
   final VoidCallback onNext;
+
+  static String _fmtDate(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
   @override
   Widget build(BuildContext context) {
@@ -296,6 +322,27 @@ class _Phase1Welcome extends StatelessWidget {
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           ),
         ),
+        const SizedBox(height: 18),
+        _CapsLabel(l10n.onbBirthQuestion),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.cake_outlined),
+          label: Text(birthDate == null
+              ? l10n.profilePickDate
+              : '${l10n.profileBirthDate}: ${_fmtDate(birthDate!)}'),
+          onPressed: onPickBirthDate,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(double.infinity, 52),
+            alignment: Alignment.centerLeft,
+            foregroundColor: AppColors.textDark,
+            side: const BorderSide(color: Color(0xFFE7E1DB)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(l10n.onbBirthHint,
+            style: t.bodySmall
+                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 20),
         GradientButton(label: l10n.onbStartCta, onPressed: onNext),
       ],

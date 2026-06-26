@@ -238,5 +238,11 @@
   "whyElizaShawBody": "Weizenbaum picked the name after Eliza Doolittle, the heroine of George Bernard Shaw's “Pygmalion” (1913): a young flower girl who, through learning, speaks ever more refinedly and transforms. Like her, the chatbot could be “taught” to converse in richer and richer ways.",
   "whyElizaOvidTitle": "Pygmalion and Galatea (Ovid)",
   "whyElizaOvidBody": "Shaw in turn draws on the myth told by Ovid in the “Metamorphoses”: the sculptor Pygmalion carves an ivory statue so perfect he falls in love with it; the goddess Venus brings it to life and it becomes Galatea. It is the archetype of creation coming alive — the same thread linking an ancient myth to a modern chatbot, all the way to Eliza.",
-  "whyElizaOpenWikipedia": "Open on Wikipedia"
+  "whyElizaOpenWikipedia": "Open on Wikipedia",
+  "onbBirthQuestion": "Date of birth",
+  "onbBirthHint": "Private and on-device only: used solely to enable the chat with Eliza (reserved for ages 18+).",
+  "chatAdultOnlyTitle": "Chat for adults only",
+  "chatAdultOnlyBody": "The chat with Eliza is available only to users aged 18 or older. The rest of the app stays accessible.",
+  "chatAgeUnknownBody": "To use the chat with Eliza, please enter your date of birth: it's reserved for adults (18+).",
+  "chatSetBirthDate": "Enter date of birth"
 }

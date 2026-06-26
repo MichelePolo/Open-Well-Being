@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:open_well_being/features/chat/chat_page.dart';
 import 'package:open_well_being/features/chat/gemma_model_controller.dart';
 import 'package:open_well_being/features/chat/llm_engine.dart';
 import 'package:open_well_being/features/chat/phone_dialer.dart';
+import 'package:open_well_being/domain/models/user_profile.dart';
 
 /// Forza lo stato del modello a "pronto" (default sarebbe absent → input disabilitato).
 class _ReadyModel extends GemmaModelController {
@@ -19,6 +21,11 @@ class _ReadyModel extends GemmaModelController {
 }
 
 final _modelReady = gemmaModelControllerProvider.overrideWith(_ReadyModel.new);
+
+/// Profilo maggiorenne: sblocca il gate età della chat.
+final _adultProfile = UserProfile.guest().copyWith(birthDate: DateTime(1990, 1, 1));
+final _adult = currentProfileProvider
+    .overrideWith((ref) => SynchronousFuture<UserProfile>(_adultProfile));
 
 class _RecordingProvider implements AIProvider {
   int calls = 0;
@@ -50,7 +57,7 @@ class _RecordingDialer implements PhoneDialer {
 
 void main() {
   Widget harness(_RecordingProvider p) => ProviderScope(
-        overrides: [aiProviderProvider.overrideWithValue(p), _modelReady],
+        overrides: [aiProviderProvider.overrideWithValue(p), _modelReady, _adult],
         child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -86,6 +93,7 @@ home: Scaffold(body: ChatPage())),
         aiProviderProvider.overrideWithValue(aiProvider),
         phoneDialerProvider.overrideWithValue(dialer),
         _modelReady,
+        _adult,
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -107,7 +115,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('PII redaction: bubble mostra originale, AI riceve testo redatto', (tester) async {
     final p = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(p), _modelReady],
+      overrides: [aiProviderProvider.overrideWithValue(p), _modelReady, _adult],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -127,7 +135,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('il messaggio corrente NON è duplicato nella history', (tester) async {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady],
+      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady, _adult],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -151,7 +159,7 @@ home: Scaffold(body: ChatPage())),
   testWidgets('la history inviata all\'AI è redatta', (tester) async {
     final rec = _CapturingProvider();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady],
+      overrides: [aiProviderProvider.overrideWithValue(rec), _modelReady, _adult],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -174,7 +182,7 @@ home: Scaffold(body: ChatPage())),
       (tester) async {
     final completer = Completer<AiReply>();
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer)), _modelReady],
+      overrides: [aiProviderProvider.overrideWithValue(_DelayedProvider(completer)), _modelReady, _adult],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -203,7 +211,7 @@ home: Scaffold(body: ChatPage())),
     final p = _RecordingProvider();
     // Nessun override del modello → stato di default "absent".
     await tester.pumpWidget(ProviderScope(
-      overrides: [aiProviderProvider.overrideWithValue(p)],
+      overrides: [aiProviderProvider.overrideWithValue(p), _adult],
       child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -225,6 +233,40 @@ home: Scaffold(body: ChatPage())),
     expect(sendBtn.onPressed, isNull);
     // L'AI non è stata chiamata.
     expect(p.calls, 0);
+  });
+
+  testWidgets('GATE: minorenne → chat bloccata, niente input', (tester) async {
+    final minor = currentProfileProvider.overrideWith((ref) =>
+        SynchronousFuture<UserProfile>(
+            UserProfile.guest().copyWith(birthDate: DateTime(2015, 1, 1))));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(_RecordingProvider()), _modelReady, minor],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+        home: Scaffold(body: ChatPage())),
+    ));
+    await tester.pump();
+    expect(find.text('Chat riservata ai maggiorenni'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+  });
+
+  testWidgets('GATE: data di nascita assente → invito a inserirla, niente input',
+      (tester) async {
+    final unknown = currentProfileProvider.overrideWith(
+        (ref) => SynchronousFuture<UserProfile>(UserProfile.guest()));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiProviderProvider.overrideWithValue(_RecordingProvider()), _modelReady, unknown],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('it'),
+        home: Scaffold(body: ChatPage())),
+    ));
+    await tester.pump();
+    expect(find.text('Inserisci data di nascita'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
   });
 }
 

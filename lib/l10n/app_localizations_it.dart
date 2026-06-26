@@ -746,4 +746,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whyElizaOpenWikipedia => 'Apri su Wikipedia';
+
+  @override
+  String get onbBirthQuestion => 'Data di nascita';
+
+  @override
+  String get onbBirthHint =>
+      'Riservata e solo sul dispositivo: serve unicamente per abilitare la chat con Eliza (riservata ai 18+).';
+
+  @override
+  String get chatAdultOnlyTitle => 'Chat riservata ai maggiorenni';
+
+  @override
+  String get chatAdultOnlyBody =>
+      'La chat con Eliza è disponibile solo per gli utenti maggiorenni (18+). Il resto dell\'app rimane accessibile.';
+
+  @override
+  String get chatAgeUnknownBody =>
+      'Per usare la chat con Eliza inserisci la tua data di nascita: è riservata ai maggiorenni (18+).';
+
+  @override
+  String get chatSetBirthDate => 'Inserisci data di nascita';
 }

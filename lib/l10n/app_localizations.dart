@@ -1423,6 +1423,42 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Apri su Wikipedia'**
   String get whyElizaOpenWikipedia;
+
+  /// No description provided for @onbBirthQuestion.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di nascita'**
+  String get onbBirthQuestion;
+
+  /// No description provided for @onbBirthHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Riservata e solo sul dispositivo: serve unicamente per abilitare la chat con Eliza (riservata ai 18+).'**
+  String get onbBirthHint;
+
+  /// No description provided for @chatAdultOnlyTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Chat riservata ai maggiorenni'**
+  String get chatAdultOnlyTitle;
+
+  /// No description provided for @chatAdultOnlyBody.
+  ///
+  /// In it, this message translates to:
+  /// **'La chat con Eliza è disponibile solo per gli utenti maggiorenni (18+). Il resto dell\'app rimane accessibile.'**
+  String get chatAdultOnlyBody;
+
+  /// No description provided for @chatAgeUnknownBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Per usare la chat con Eliza inserisci la tua data di nascita: è riservata ai maggiorenni (18+).'**
+  String get chatAgeUnknownBody;
+
+  /// No description provided for @chatSetBirthDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci data di nascita'**
+  String get chatSetBirthDate;
 }
 
 class _AppLocalizationsDelegate

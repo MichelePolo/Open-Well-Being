@@ -111,6 +111,21 @@ class UserProfile {
     );
   }
 
+  /// Età in anni compiuti alla data [now]; null se la data di nascita è assente.
+  int? ageInYears(DateTime now) {
+    final b = birthDate;
+    if (b == null) return null;
+    var age = now.year - b.year;
+    final hadBirthdayThisYear =
+        now.month > b.month || (now.month == b.month && now.day >= b.day);
+    if (!hadBirthdayThisYear) age--;
+    return age;
+  }
+
+  /// True se l'utente è maggiorenne (≥18) alla data [now].
+  /// Età ignota (data assente) ⇒ false (fail-safe: niente accesso ai contenuti 18+).
+  bool isAdultOn(DateTime now) => (ageInYears(now) ?? -1) >= 18;
+
   Map<String, dynamic> toJson() => {
         'userId': userId,
         'onboardingCompleted': onboardingCompleted,
