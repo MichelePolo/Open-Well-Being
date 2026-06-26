@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/widgets/gradient_button.dart';
 import '../../app/providers.dart';
 import '../../domain/models/habit.dart';
 import '../../domain/schema.dart';
@@ -210,9 +211,9 @@ class _AddHabitScreenState extends ConsumerState<AddHabitScreen> {
               onTap: _pickTime,
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          GradientButton(
+            label: l10n.save,
             onPressed: _canSave ? _save : null,
-            child: Text(l10n.save),
           ),
         ],
       ),

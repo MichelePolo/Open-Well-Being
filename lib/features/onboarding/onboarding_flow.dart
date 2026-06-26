@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/gradient_button.dart';
 import '../../domain/vocab/goal.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -169,64 +170,6 @@ class _StepHeader extends StatelessWidget {
   }
 }
 
-/// Pulsante primario a gradiente arancio→rosso.
-class _GradientButton extends StatelessWidget {
-  const _GradientButton({required this.label, required this.onPressed, this.icon});
-  final String label;
-  final VoidCallback onPressed;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 54,
-      decoration: BoxDecoration(
-        gradient: AppColors.ctaGradient,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.ctaEnd.withValues(alpha: 0.30),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onPressed,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, color: Colors.white, size: 18),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: false,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Pulsante secondario (es. "Indietro") in tinta neutra.
 class _SecondaryButton extends StatelessWidget {
   const _SecondaryButton({required this.label, required this.onPressed});
@@ -354,7 +297,7 @@ class _Phase1Welcome extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        _GradientButton(label: l10n.onbStartCta, onPressed: onNext),
+        GradientButton(label: l10n.onbStartCta, onPressed: onNext),
       ],
     );
   }
@@ -405,7 +348,7 @@ class _Phase2Goals extends StatelessWidget {
           children: [
             _SecondaryButton(label: l10n.onbBack, onPressed: onBack),
             const SizedBox(width: 12),
-            Expanded(child: _GradientButton(label: l10n.continueLabel, onPressed: onNext)),
+            Expanded(child: GradientButton(label: l10n.continueLabel, onPressed: onNext)),
           ],
         ),
       ],
@@ -511,7 +454,7 @@ class _Phase3Sync extends StatelessWidget {
             _SecondaryButton(label: l10n.onbBack, onPressed: onBack),
             const SizedBox(width: 12),
             Expanded(
-              child: _GradientButton(
+              child: GradientButton(
                 label: l10n.onbProceedLocal,
                 icon: Icons.auto_awesome,
                 onPressed: onProceed,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/gradient_button.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/user_profile.dart';
@@ -106,10 +107,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => _save(profile),
-                    child: Text(l10n.save),
-                  ),
+                  child: GradientButton(label: l10n.save, onPressed: () => _save(profile)),
                 ),
                 const SizedBox(height: 16),
                 const Divider(),

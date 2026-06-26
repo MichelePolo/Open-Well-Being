@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
+import '../../core/widgets/gradient_button.dart';
 import '../../domain/models/mood_entry.dart';
 import '../../domain/vocab/mood_score.dart';
 import '../../domain/vocab/trigger_tag.dart';
@@ -98,7 +99,7 @@ class _AddDetailsScreenState extends ConsumerState<AddDetailsScreen> {
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(onPressed: _save, child: Text(l10n.save)),
+            child: GradientButton(label: l10n.save, onPressed: _save),
           ),
         ],
       ),
