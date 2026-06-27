@@ -26,6 +26,16 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>audio</string>
+		</array>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
+		<key>UIFileSharingEnabled</key>
+		<true/>
+		<key>NSLocalNetworkUsageDescription</key>
+		<string>Usato solo in fase di sviluppo per il debug locale; l'app non comunica in rete in produzione.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>
