@@ -46,7 +46,7 @@ flutter_native_splash:
     color: "#FDFBF7"
     image: assets/icon/icon.png
   android: true
-  ios: false
+  ios: true
   web: false
 
 flutter:
@@ -71,7 +71,7 @@ flutter:
 # image_path resta come fallback legacy (Android < 8).
 flutter_launcher_icons:
   android: true
-  ios: false
+  ios: true
   image_path: "assets/icon/icon.png"
   adaptive_icon_background: "assets/icon/icon.png"
   adaptive_icon_foreground: "assets/icon/icon_fg.png"
