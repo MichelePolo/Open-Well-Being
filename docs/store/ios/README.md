@@ -4,24 +4,23 @@
 > Piano di riferimento: `docs/superpowers/plans/2026-06-26-ios-port.md` (Task 9).
 
 ## Screenshot (`screenshots/`)
-App Store richiede screenshot in formati specifici. Set minimo: **iPhone 6.9"/6.7"** (obbligatorio).
-Consigliato anche **6.5"**. Catturati dal **simulatore** in build **debug/release** (niente debug banner),
-in **IT** (lingua primaria) e **EN**.
+Set committato: **12 PNG a 1320×2868** (iPhone 17 Pro Max, **6.9"** — il formato richiesto da
+App Store Connect), in **IT** (lingua primaria) e **EN**, **senza debug banner**.
 
-Flussi da catturare (come per Android): onboarding, Home (umore+abitudini+suggerimento),
-Libreria (articoli/esercizi filtrabili), lettore di un contenuto (con disclaimer).
+6 schermate per lingua: `01-onboarding`, `02-goals`, `03-sync`, `04-home`, `05-library`, `06-reader`.
+Naming: `<lingua>-<nn>-<schermata>.png` → es. `it-04-home.png`, `en-06-reader.png`.
 
-Naming: `<lingua>-<pollici>-<nn>.png` → es. `it-67-01.png`, `en-65-03.png`.
-
-### Come catturare dal simulatore
+### Come rigenerarli (harness `integration_test`)
+Gli screenshot sono prodotti in modo riproducibile, navigando i flussi reali. Nessuna cattura manuale:
 ```bash
 export PATH="$PATH:$HOME/development/flutter/bin"
-xcrun simctl boot "iPhone 17 Pro Max"   # 6.9"
-flutter run -d "iPhone 17 Pro Max" --dart-define-from-file=config.json
-# in-app: naviga al flusso, poi Cmd+S nel Simulatore (o: xcrun simctl io booted screenshot out.png)
+xcrun simctl boot "iPhone 17 Pro Max"
+flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/screenshots_test.dart \
+  -d "iPhone 17 Pro Max" --dart-define=SHOT_LOCALE=it   # poi =en
 ```
-Per cambiare lingua del simulatore: Settings → General → Language & Region, oppure avviare con
-`flutter run` e impostare la locale dal device.
+La lingua è imposta via `--dart-define=SHOT_LOCALE` (il test forza `locale:` nel MaterialApp); i dati
+sono in-memory (onboarding sempre mostrato). Per un altro formato, cambiare il device `-d`.
 
 ## Metadata
 - **Nome**: Eliza · **Sottotitolo/keyword**: riusare descrizione e keyword IT+EN dal Play Store
