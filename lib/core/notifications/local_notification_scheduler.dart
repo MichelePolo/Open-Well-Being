@@ -27,6 +27,13 @@ class LocalNotificationScheduler implements NotificationScheduler {
     final plugin = FlutterLocalNotificationsPlugin();
     const init = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      // iOS: niente prompt all'init (coerente con il modello "just-in-time");
+      // il permesso si chiede in [ensurePermission].
+      iOS: DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      ),
     );
     await plugin.initialize(init);
     return LocalNotificationScheduler(plugin);
@@ -36,9 +43,21 @@ class LocalNotificationScheduler implements NotificationScheduler {
   Future<bool> ensurePermission() async {
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
-    if (android == null) return true; // piattaforma senza il gate (es. < Android 13)
-    final granted = await android.requestNotificationsPermission();
-    return granted ?? true;
+    if (android != null) {
+      final granted = await android.requestNotificationsPermission();
+      return granted ?? true;
+    }
+    final ios = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    if (ios != null) {
+      final granted = await ios.requestPermissions(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
+      return granted ?? true;
+    }
+    return true; // piattaforma senza il gate (es. < Android 13)
   }
 
   static const MethodChannel _channel = MethodChannel('owb/notifications');
